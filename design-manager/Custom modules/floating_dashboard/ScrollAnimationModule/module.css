@@ -1,0 +1,234 @@
+/* Scroll Animation Module Styles */
+.scroll-animation-module {
+  margin: 40px 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animation base states */
+.scroll-animation-module {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.scroll-animation-module.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animation variations */
+.fade-up-animation.animate {
+  transform: translateY(0);
+}
+
+.slide-left-animation {
+  transform: translateX(-60px);
+}
+
+.slide-left-animation.animate {
+  transform: translateX(0);
+}
+
+.slide-right-animation {
+  transform: translateX(60px);
+}
+
+.slide-right-animation.animate {
+  transform: translateX(0);
+}
+
+.scale-animation {
+  transform: scale(0.8);
+}
+
+.scale-animation.animate {
+  transform: scale(1);
+}
+
+.rotate-animation {
+  transform: rotate(-5deg);
+}
+
+.rotate-animation.animate {
+  transform: rotate(0deg);
+}
+
+/* Layout styles */
+.module-content.content-with-side-image {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.layout-left .content-with-side-image {
+  flex-direction: row;
+}
+
+.layout-right .content-with-side-image {
+  flex-direction: row-reverse;
+}
+
+.side-image-container {
+  flex: 0 0 40%;
+}
+
+.text-content {
+  flex: 1;
+}
+
+/* Image styles */
+.module-image,
+.side-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.module-image:hover,
+.side-image:hover {
+  transform: scale(1.02);
+}
+
+/* Typography */
+.module-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.module-subtitle {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.module-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* Features list */
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+  padding: 15px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateX(10px);
+  background: rgba(255,255,255,0.2);
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  color: #ff7a59;
+  margin-top: 2px;
+}
+
+.feature-content {
+  flex: 1;
+}
+
+.feature-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.feature-description {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* CTA Button */
+.cta-container {
+  margin-top: 2rem;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff7a59;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 122, 89, 0.3);
+}
+
+.cta-button:hover {
+  background: #e6654a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 122, 89, 0.4);
+  color: white;
+  text-decoration: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .module-content.content-with-side-image {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .layout-right .content-with-side-image {
+    flex-direction: column;
+  }
+  
+  .side-image-container {
+    flex: none;
+  }
+  
+  .module-title {
+    font-size: 2rem;
+  }
+  
+  .module-subtitle {
+    font-size: 1.3rem;
+  }
+  
+  .feature-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .feature-item:hover {
+    transform: none;
+  }
+}
+
+/* Mobile specific */
+@media (max-width: 480px) {
+  .scroll-animation-module {
+    margin: 20px 0;
+    padding: 20px !important;
+  }
+  
+  .module-title {
+    font-size: 1.8rem;
+  }
+  
+  .cta-button {
+    width: 100%;
+    text-align: center;
+  }
+}

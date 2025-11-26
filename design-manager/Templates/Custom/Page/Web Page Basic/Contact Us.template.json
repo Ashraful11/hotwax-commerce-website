@@ -1,0 +1,520 @@
+{
+  "isAvailableForNewContent" : true,
+  "templateType" : 4,
+  "attachedStylesheets" : [ {
+    "type" : "cos_extension_resource",
+    "path" : "/Coded files/Custom/page/css/Vast-style.css"
+  } ],
+  "attachedJs" : [ ],
+  "customHead" : "",
+  "customFooter" : "",
+  "bodyClass" : "site-page two-column",
+  "bodyCss" : "",
+  "bodyEditable" : false,
+  "layoutData" : {
+    "x" : 0,
+    "w" : 12,
+    "name" : "",
+    "label" : "",
+    "type" : "cell",
+    "params" : { },
+    "rows" : [ {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "hubtheme Theme/Header",
+        "label" : "hubtheme Theme/Header",
+        "type" : "global_group",
+        "params" : {
+          "wrapping_html" : "",
+          "html" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "css_class" : "",
+          "path" : "/Global content/Global Groups/hubtheme Theme/hubtheme Theme/Header.template.json"
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "",
+        "label" : "",
+        "type" : "section_delimiter",
+        "params" : { },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_93397152809183646110727538600292205895",
+        "label" : "Page Center",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "page-center padding60tb",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : ""
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_143970013972763279895185760930657252318",
+            "label" : "Header",
+            "type" : "header",
+            "params" : {
+              "header_tag" : "h2",
+              "css_class" : "text-center accentColor1",
+              "value" : "Drop us a line. We'd love to chat.",
+              "overrideable" : true,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        }, {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_77232026077465432938323293753303505457",
+            "label" : "Sub Headline",
+            "type" : "text",
+            "params" : {
+              "css_class" : "sub-headline text-center",
+              "overrideable" : true,
+              "value" : "We're never too busy to talk to someone as nice as you.",
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        }, {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_102963335008715942014772006587935219178",
+            "label" : "Group Padding",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "padding40tb",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 4,
+                "name" : "wizard_module_138457458391057509562123410158900590303",
+                "label" : "Well Module",
+                "type" : "custom_widget",
+                "params" : {
+                  "well_text_editor" : "<div style=\"text-align: center;\"><span style=\"font-size: 72px;\">[fa icon=\"envelope\"]</span></div>\n                                <h3 style=\"text-align: center;\">Email us:</h3>\n                                <p style=\"text-align: center;\"><a href=\"mailto:support@company.com\">support@company.com</a></p>\n                                <p style=\"text-align: center; padding-bottom: 10px;\"><a href=\"sales@company.com\">sales@company.com</a></p>",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : "",
+                  "css_class" : "",
+                  "widget_name" : "Well Module",
+                  "well_size" : "small",
+                  "type_of_well" : "plain"
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "4" : {
+                "x" : 4,
+                "w" : 4,
+                "name" : "wizard_module_325079636043398007034516459020659829660",
+                "label" : "Well Module",
+                "type" : "custom_widget",
+                "params" : {
+                  "well_text_editor" : "<div style=\"text-align: center;\"><span style=\"font-size: 72px;\">[fa icon=\"phone\"]</span></div>\n                                <h3 style=\"text-align: center;\">Call us:</h3>\n                                <p style=\"text-align: center;\">555-0100</p>\n                                <p style=\"text-align: center; padding-bottom: 10px;\">Mon-Fri 9 am-5 pm (EST)</p>",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : "",
+                  "css_class" : "",
+                  "widget_name" : "Well Module",
+                  "well_size" : "small",
+                  "type_of_well" : "plain"
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "8" : {
+                "x" : 8,
+                "w" : 4,
+                "name" : "wizard_module_23324447025148837720634337676751230287",
+                "label" : "Well Module",
+                "type" : "custom_widget",
+                "params" : {
+                  "well_text_editor" : "<div style=\"text-align: center;\"><span style=\"font-size: 72px;\">[fa icon=\"home\"]</span></div>\n                                <h3 style=\"text-align: center;\">Find us:</h3>\n                                <p style=\"text-align: center;\">123 Fake Street</p>\n                                <p style=\"text-align: center; padding-bottom: 10px;\">Anytown, USA</p>",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : "",
+                  "css_class" : "",
+                  "widget_name" : "Well Module",
+                  "well_size" : "small",
+                  "type_of_well" : "plain"
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_256554915383092075586499122953809886854",
+        "label" : "Google Map Embed Code",
+        "type" : "raw_html",
+        "params" : {
+          "overrideable" : true,
+          "value" : "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2947.723949750537!2d-71.07802099999996!3d42.36972199999993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e370bc261e50e5%3A0xf3cba8437d505a26!2sHubSpot!5e0!3m2!1sen!2sus!4v1404174326409\" width=\"100%\" height=\"450\" frameborder=\"0\" style=\"border:0\"></iframe>"
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_93220327765404482626087103417285017941",
+        "label" : "Page Center, Content Wrapper",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "page-center content-wrapper padding60tb",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : ""
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 8,
+            "name" : "wizard_module_189221807769810709535363869326712807053",
+            "label" : "Main Content",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "main-content",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_271087314367622659830952444765054803253",
+                "label" : "Left Column",
+                "type" : "widget_container",
+                "params" : {
+                  "wrapping_html" : "",
+                  "value" : "",
+                  "css_id" : "",
+                  "overrideable" : false,
+                  "css_style" : "",
+                  "per_widget_wrapper_html" : "",
+                  "css_class" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ {
+                  "x" : 0,
+                  "w" : 12,
+                  "name" : "wizard_module_139021742646671700593178261920740929645",
+                  "label" : "Rich Text",
+                  "type" : "rich_text",
+                  "params" : {
+                    "html" : "<h3>Contact Us</h3>\n                            <p><span>We're always happy to chat about what we do, why, and how. Get in touch with us and start the conversation. We'd love to hear from you.</span></p>\n                            <p>&nbsp;</p>\n                            <h3><span>Company</span></h3>\n                            <p><span><span style=\"font-size: 20px;\"><i class=\"fa fa-home\" style=\"font-size: undefined; color: undefined;\"></i></span>&nbsp; Anytown, USA&nbsp;</span></p>\n                            <p><span><span style=\"font-size: 20px;\"><i class=\"fa fa-phone\" style=\"font-size: undefined; color: undefined;\"></i>&nbsp;</span> 1-555-0100</span></p>\n                            <p><span style=\"font-size: 20px;\"><i class=\"fa fa-envelope-o\" style=\"font-size: undefined; color: undefined;\"></i>&nbsp;</span> <a href=\"mailto:yourname@company.com\">yourname@company.com</a></p>\n                            <p>&nbsp;</p>\n                            <h3>Social</h3>\n                            <p><span style=\"font-size: 40px;\">\n                                <a href=\"#\"><i class=\"fa fa-facebook-square\" style=\"font-size: undefined; color: undefined;\"></i><span class=\"hs-screen-reader-text\">Facebook</span></a>\n                                <a href=\"#\"><i class=\"fa fa-linkedin-square\" style=\"font-size: undefined; color: undefined;\"></i><span class=\"hs-screen-reader-text\">Linkedin</span></a>\n                                <a href=\"#\"><i class=\"fa fa-twitter-square\" style=\"font-size: undefined; color: undefined;\"></i><span class=\"hs-screen-reader-text\">Twitter</span></a>\n                            </span></p>",
+                    "overrideable" : true
+                  },
+                  "rows" : [ ],
+                  "rowMetaData" : [ ],
+                  "cells" : [ ],
+                  "cssId" : "",
+                  "cssClass" : "",
+                  "cssStyle" : "",
+                  "styles" : null,
+                  "widgets" : [ ]
+                } ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          },
+          "8" : {
+            "x" : 8,
+            "w" : 4,
+            "name" : "wizard_module_86418320031000138189140854148573749443",
+            "label" : "Sidebar, Right",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "sidebar right",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_174024117639269699336725372359854280225",
+                "label" : "Right Column",
+                "type" : "widget_container",
+                "params" : {
+                  "overrideable" : false
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ {
+                  "x" : 0,
+                  "w" : 12,
+                  "name" : "wizard_module_334384311030094004131668394683047398043",
+                  "label" : "Sidebar Form",
+                  "type" : "form",
+                  "params" : {
+                    "overrideable" : true
+                  },
+                  "rows" : [ ],
+                  "rowMetaData" : [ ],
+                  "cells" : [ ],
+                  "cssId" : "",
+                  "cssClass" : "",
+                  "cssStyle" : "",
+                  "styles" : null,
+                  "widgets" : [ ]
+                }, {
+                  "x" : 0,
+                  "w" : 12,
+                  "name" : "wizard_module_144987827741610556954392337662371340763",
+                  "label" : "Call-to-Action",
+                  "type" : "cta",
+                  "params" : {
+                    "overrideable" : false
+                  },
+                  "rows" : [ ],
+                  "rowMetaData" : [ ],
+                  "cells" : [ ],
+                  "cssId" : "",
+                  "cssClass" : "",
+                  "cssStyle" : "",
+                  "styles" : null,
+                  "widgets" : [ ]
+                } ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ {
+              "x" : 0,
+              "w" : 12,
+              "name" : "wizard_module_317919364589910222470176826320478569447",
+              "label" : "Call-to-Action",
+              "type" : "cta",
+              "params" : {
+                "overrideable" : false
+              },
+              "rows" : [ ],
+              "rowMetaData" : [ ],
+              "cells" : [ ],
+              "cssId" : "",
+              "cssClass" : "",
+              "cssStyle" : "",
+              "styles" : null,
+              "widgets" : [ ]
+            }, {
+              "x" : 8,
+              "w" : 4,
+              "name" : "wizard_module_276271449312723399177156986414031432443",
+              "label" : "Form",
+              "type" : "form",
+              "params" : {
+                "overrideable" : true
+              },
+              "rows" : [ ],
+              "rowMetaData" : [ ],
+              "cells" : [ ],
+              "cssId" : "",
+              "cssClass" : "",
+              "cssStyle" : "",
+              "styles" : null,
+              "widgets" : [ ]
+            } ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "hubtheme Theme/Full Width Blog Subscription Module",
+        "label" : "hubtheme Theme/Full Width Blog Subscription Module",
+        "type" : "global_group",
+        "params" : {
+          "path" : "/Global content/Global Groups/hubtheme Theme/hubtheme Theme/Full Width Blog Subscription Module.template.json",
+          "overrideable" : false
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "",
+        "label" : "",
+        "type" : "section_delimiter",
+        "params" : { },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "hubtheme Theme/Footer",
+        "label" : "hubtheme Theme/Footer",
+        "type" : "global_group",
+        "params" : {
+          "path" : "/Global content/Global Groups/hubtheme Theme/hubtheme Theme/Footer.template.json",
+          "overrideable" : false
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    } ],
+    "rowMetaData" : [ ],
+    "cells" : [ ],
+    "cssId" : "",
+    "cssClass" : "",
+    "cssStyle" : "",
+    "styles" : null,
+    "widgets" : [ ]
+  }
+}

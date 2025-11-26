@@ -1,0 +1,220 @@
+/* ===== Custom Slider Overrides (with Zoom + Pan) ===== */
+
+/* Root variables for scaling */
+:root {
+  --space-xs: clamp(4px, 0.4vw, 8px);
+  --space-sm: clamp(8px, 0.8vw, 14px);
+  --space-md: clamp(12px, 1.2vw, 24px);
+  --space-lg: clamp(16px, 2vw, 40px);
+
+  --fz-sub: clamp(14px, 2.2vw, 32px);   /* subheading font */
+  --lh-sub: clamp(18px, 3vw, 38px);
+
+  --fz-head: clamp(28px, 6vw, 80px);    /* heading font */
+  --lh-head: clamp(34px, 7.5vw, 100px);
+
+  --fz-btn: clamp(12px, 1.6vw, 16px);   /* button font */
+  --btn-pad-y: clamp(8px, 1.2vw, 14px);
+  --btn-pad-x: clamp(14px, 2.2vw, 24px);
+  --btn-radius: clamp(20px, 4vw, 30px);
+}
+
+/* --- Banner height override --- */
+#rev_slider_19_1_wrapper,
+#rev_slider_19_1 {
+  height: 600px !important;      /* adjust this for desktop */
+  max-height: 600px;
+}
+
+@media (max-width: 1024px) {
+  #rev_slider_19_1_wrapper,
+  #rev_slider_19_1 {
+    height: 480px !important;    /* tablet height */
+    max-height: 480px;
+  }
+}
+@media (max-width: 767px) {
+  #rev_slider_19_1_wrapper,
+  #rev_slider_19_1 {
+    height: 400px !important;    /* mobile height */
+    max-height: 400px;
+  }
+}
+
+/* --- Subheading --- */
+.rs-layer.rev-subheading {
+  font-size: var(--fz-sub) !important;
+  line-height: var(--lh-sub) !important;
+  width: min(90vw, 660px) !important;
+  margin-inline: auto;
+  padding-bottom: var(--space-xs) !important;
+}
+
+/* --- Heading --- */
+.rs-layer.rev-heading {
+  font-size: var(--fz-head) !important;
+  line-height: var(--lh-head) !important;
+  width: min(94vw, 1076px) !important;
+  margin-inline: auto;
+}
+
+/* --- Button --- */
+.rev-btn.rev-cta {
+  font-weight: 700;
+  font-size: var(--fz-btn) !important;
+  padding: var(--btn-pad-y) var(--btn-pad-x) !important;
+  border-radius: var(--btn-radius) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.rev-btn.rev-cta i {
+  font-size: 1em;
+  line-height: 1;
+}
+
+/* --- Logo band (keep or remove if unused) --- */
+.hm_slider .bt_image {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 162, 225, 0) 0%, rgba(0, 162, 225, 1) 170px),
+    url('{{ module.pattern_image.src }}');        /* or: url('/path/to/pattern.png') */
+  background-repeat: no-repeat, repeat;
+  background-size: cover, auto;
+
+  /* 1st value for gradient, 2nd from the editor field */
+  background-position: center,
+    {{ module.pattern_position|default('center -250px') }};
+
+  margin-top: clamp(-220px, -18vw, -270px);
+  padding-top: clamp(80px, 8vw, 140px);
+  padding-bottom: clamp(30px, 5vw, 50px);
+  position: relative;
+  z-index: 99;
+}
+
+.hm_slider .bt_logo_image {
+  padding-top: clamp(40px, 8vw, 80px);
+  margin-bottom: clamp(20px, 5vw, 35px);
+}
+.hm_slider .bt_logo_image img {
+  max-width: 80vw;
+  height: auto;
+  display: block;
+}
+
+/* --- Image layer responsiveness + transform hook --- */
+/* Defaults for zoom/pan (CSS variables live on the wrapper) */
+#rev_slider_19_1_wrapper {
+  --img-scale: 1;
+  --img-x: 0px;   /* horizontal offset */
+  --img-y: 0px;   /* vertical offset */
+}
+
+/* Target your image layer (.rs-pxl-6 img) */
+rs-slide .rs-pxl-6 img {
+  max-width: min(70vw, 649px);
+  height: auto !important;
+
+  /* Centered scaling & panning */
+  transform-origin: center center;
+  transform: translate(var(--img-x), var(--img-y)) scale(var(--img-scale));
+  transition: transform 160ms ease;
+}
+
+/* --- Arrow tweaks for mobile --- */
+@media (max-width: 480px) {
+  #rev_slider_19_1_wrapper .zeus.tparrows {
+    min-width: 52px;
+    min-height: 52px;
+  }
+  #rev_slider_19_1_wrapper .zeus.tparrows:before {
+    line-height: 52px;
+  }
+}
+
+/* --- Fix logo block padding on small screens --- */
+@media (max-width: 767px) {
+  .hm_slider .bt_logo_image {
+    padding: 80px 5px 20px;
+  }
+}
+
+/* --- Three-row heading tweak on very small screens --- */
+@media (max-width: 480px) {
+  .three-row-heading .rev-subheading {
+    padding-top: 40px;
+  }
+}
+
+/* ===== Zoom + Pan Controls UI ===== */
+.slider-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 120;                 /* above arrows; tweak if needed */
+  backdrop-filter: blur(6px);
+  flex-wrap: wrap;              /* lets items wrap on smaller screens */
+}
+
+.slider-zoom-controls button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.slider-zoom-controls input[type="range"] {
+  width: 140px;
+  accent-color: #ff3a2d;        /* matches your CTA */
+}
+
+.slider-zoom-controls .zoom-pct {
+  width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+  font-size: 12px;
+}
+
+/* Pan “D-pad” layout */
+.controls-pad {
+  display: grid;
+  grid-template-columns: 32px 32px 32px;
+  grid-template-rows: 28px 28px 28px;
+  gap: 4px;
+  justify-items: center;
+  align-items: center;
+}
+.controls-pad .empty { visibility: hidden; }
+.controls-pad button { width: 32px; height: 28px; padding: 0; }
+
+/* Reset button */
+.btn-reset { font-size: 12px; padding: 4px 8px; }
+
+/* Small screen nudge */
+@media (max-width: 480px) {
+  .slider-zoom-controls {
+    right: 8px;
+    bottom: 8px;
+    transform: scale(0.95);
+  }
+}
+@media (max-width: 480px){
+  #rev_slider_19_1 .rev-heading{
+    max-width: 320px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}

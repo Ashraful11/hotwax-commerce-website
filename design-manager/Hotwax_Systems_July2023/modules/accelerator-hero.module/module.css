@@ -1,0 +1,177 @@
+/* HotWax Accelerator - Hero Module */
+.ha_hero {
+  background-color: #ffffff;
+  padding: 80px 24px;
+}
+
+.ha_hero_inr {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ha_hero_content {
+  margin-bottom: 48px;
+}
+
+.ha_hero_headline {
+  font-size: 48px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.ha_hero_subheadline {
+  font-size: 18px;
+  color: #374151;
+  max-width: 640px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+.ha_hero_buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ha_hero_btn {
+  display: inline-block;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ha_hero_btn--primary {
+  color: #ffffff;
+}
+
+.ha_hero_btn--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.ha_hero_btn--secondary {
+  color: #111827;
+  border: 2px solid #111827;
+  background-color: transparent;
+}
+
+.ha_hero_btn--secondary:hover {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+/* Visual Section */
+.ha_hero_visual {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ha_hero_dashboard {
+  position: relative;
+}
+
+.ha_hero_main_img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  position: relative;
+  z-index: 8;
+}
+
+/* Floating Images */
+.ha_hero_float {
+  position: absolute;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.ha_hero_float--1 {
+  left: -64px;
+  top: 25%;
+  width: 128px;
+  z-index: 10;
+}
+
+.ha_hero_float--2 {
+  right: -64px;
+  top: 25%;
+  width: 128px;
+  z-index: 5;
+}
+
+.ha_hero_float--3 {
+  left: -48px;
+  top: 66%;
+  width: 112px;
+  z-index: 10;
+}
+
+.ha_hero_float--4 {
+  right: -80px;
+  top: 66%;
+  width: 112px;
+  z-index: 5;
+}
+
+/* Responsive Styles */
+@media (min-width: 768px) {
+  .ha_hero_headline {
+    font-size: 60px;
+  }
+
+  .ha_hero_float--1,
+  .ha_hero_float--2 {
+    width: 160px;
+  }
+
+  .ha_hero_float--3,
+  .ha_hero_float--4 {
+    width: 144px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ha_hero {
+    padding: 60px 16px;
+  }
+
+  .ha_hero_headline {
+    font-size: 32px;
+  }
+
+  .ha_hero_subheadline {
+    font-size: 16px;
+  }
+
+  .ha_hero_float {
+    display: none;
+  }
+
+  .ha_hero_buttons {
+    flex-direction: column;
+  }
+
+  .ha_hero_btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ha_hero_headline {
+    font-size: 28px;
+  }
+}

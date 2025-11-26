@@ -1,0 +1,100 @@
+<!--
+  templateType: "none"
+  isAvailableForNewContent: false
+-->
+<!-- Custom Scroll Animation Module -->
+<div class="scroll-animation-module 
+           {{ module.layout_options.animation_style }}-animation
+           {{ module.advanced_settings.custom_css_class }}
+           layout-{{ module.layout_options.image_position }}"
+     style="background-color: {{ module.styling_options.background_color.color }};
+            color: {{ module.styling_options.text_color.color }};
+            border-radius: {{ module.styling_options.border_radius }}px;
+            padding: {{ module.styling_options.padding }}px;
+            text-align: {{ module.layout_options.text_alignment }};
+            {% if not module.advanced_settings.show_on_mobile %}@media (max-width: 768px) { display: none; }{% endif %}"
+     data-animation-delay="{{ module.advanced_settings.animation_delay }}"
+     data-animation-duration="{{ module.advanced_settings.animation_duration }}">
+
+  {% if module.layout_options.image_position == 'top' and module.feature_image.src %}
+    <div class="module-image-container">
+      <img src="{{ module.feature_image.src }}" 
+           alt="{{ module.feature_image.alt }}" 
+           class="module-image"
+           loading="lazy">
+    </div>
+  {% endif %}
+
+  <div class="module-content {% if module.layout_options.image_position in ['left', 'right'] %}content-with-side-image{% endif %}">
+    
+    {% if module.layout_options.image_position == 'left' and module.feature_image.src %}
+      <div class="side-image-container">
+        <img src="{{ module.feature_image.src }}" 
+             alt="{{ module.feature_image.alt }}" 
+             class="side-image"
+             loading="lazy">
+      </div>
+    {% endif %}
+
+    <div class="text-content">
+      {% if module.module_title %}
+        <h2 class="module-title">{{ module.module_title }}</h2>
+      {% endif %}
+      
+      {% if module.module_subtitle %}
+        <h3 class="module-subtitle">{{ module.module_subtitle }}</h3>
+      {% endif %}
+      
+      {% if module.description_text %}
+        <div class="module-description">
+          {{ module.description_text }}
+        </div>
+      {% endif %}
+      
+      {% if module.features_list %}
+        <ul class="features-list">
+          {% for feature in module.features_list %}
+            <li class="feature-item">
+              {% if feature.feature_icon %}
+                <i class="fas fa-{{ feature.feature_icon.name }} feature-icon"></i>
+              {% endif %}
+              <div class="feature-content">
+                <h4 class="feature-title">{{ feature.feature_title }}</h4>
+                <p class="feature-description">{{ feature.feature_description }}</p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      
+      {% if module.cta_button.url.href %}
+        <div class="cta-container">
+          <a href="{{ module.cta_button.url.href }}" 
+             class="cta-button"
+             {% if module.cta_button.open_in_new_tab %}target="_blank"{% endif %}
+             {% if module.cta_button.no_follow %}rel="nofollow"{% endif %}>
+            {{ module.cta_button.text or "Learn More" }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if module.layout_options.image_position == 'right' and module.feature_image.src %}
+      <div class="side-image-container">
+        <img src="{{ module.feature_image.src }}" 
+             alt="{{ module.feature_image.alt }}" 
+             class="side-image"
+             loading="lazy">
+      </div>
+    {% endif %}
+  </div>
+
+  {% if module.layout_options.image_position == 'bottom' and module.feature_image.src %}
+    <div class="module-image-container">
+      <img src="{{ module.feature_image.src }}" 
+           alt="{{ module.feature_image.alt }}" 
+           class="module-image"
+           loading="lazy">
+    </div>
+  {% endif %}
+</div>

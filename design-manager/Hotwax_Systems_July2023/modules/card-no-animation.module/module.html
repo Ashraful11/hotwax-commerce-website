@@ -1,0 +1,261 @@
+<!-- REV Slider: no logo strip below -->
+<script type="text/javascript">
+function setREVStartSize(e){
+  window.RSIW = window.RSIW===undefined ? window.innerWidth : window.RSIW;
+  window.RSIH = window.RSIH===undefined ? window.innerHeight : window.RSIH;
+  try {
+    var pw = document.getElementById(e.c).parentNode.offsetWidth, newh;
+    pw = pw===0 || isNaN(pw) ? window.RSIW : pw;
+    e.tabw = e.tabw===undefined ? 0 : parseInt(e.tabw);
+    e.thumbw = e.thumbw===undefined ? 0 : parseInt(e.thumbw);
+    e.tabh = e.tabh===undefined ? 0 : parseInt(e.tabh);
+    e.thumbh = e.thumbh===undefined ? 0 : parseInt(e.thumbh);
+    e.tabhide = e.tabhide===undefined ? 0 : parseInt(e.tabhide);
+    e.thumbhide = e.thumbhide===undefined ? 0 : parseInt(e.thumbhide);
+    e.mh = e.mh===undefined || e.mh==="" || e.mh==="auto" ? 0 : parseInt(e.mh,0);
+
+    if(e.layout==="fullscreen" || e.l==="fullscreen") {
+      newh = Math.max(e.mh, Math.max(window.RSIH, 420));
+    } else {
+      e.gw = Array.isArray(e.gw) ? e.gw : [e.gw];
+      for (var i in e.rl) if (e.gw[i]===undefined || e.gw[i]===0) e.gw[i] = e.gw[i-1];
+      e.gh = e.el===undefined || e.el==="" || (Array.isArray(e.el) && e.el.length==0)? e.gh : e.el;
+      e.gh = Array.isArray(e.gh) ? e.gh : [e.gh];
+      for (var i2 in e.rl) if (e.gh[i2]===undefined || e.gh[i2]===0) e.gh[i2] = e.gh[i2-1];
+
+      var nl = new Array(e.rl.length), ix = 0, sl;
+      e.tabw = e.tabhide>=pw ? 0 : e.tabw;
+      e.thumbw = e.thumbhide>=pw ? 0 : e.thumbw;
+      e.tabh = e.tabhide>=pw ? 0 : e.tabh;
+      e.thumbh = e.thumbhide>=pw ? 0 : e.thumbh;
+      for (var j in e.rl) nl[j] = e.rl[j]<window.RSIW ? 0 : e.rl[j];
+      sl = nl[0];
+      for (var k in nl) if (sl>nl[k] && nl[k]>0) { sl = nl[k]; ix=k; }
+      var m = pw>(e.gw[ix]+e.tabw+e.thumbw) ? 1 : (pw-(e.tabw+e.thumbw)) / (e.gw[ix]);
+      newh =  (e.gh[ix] * m) + (e.tabh + e.thumbh);
+    }
+    if(window.rs_init_css===undefined) window.rs_init_css = document.head.appendChild(document.createElement("style"));
+    document.getElementById(e.c).height = newh+"px";
+    window.rs_init_css.innerHTML += "#"+e.c+"_wrapper { height: "+newh+"px }";
+  } catch(e){
+    console.log("Failure at Presize of Slider:" + e)
+  }
+};
+</script>
+
+<div class="hm_slider">
+  <section id="main_slider_section">
+    <div id="main_slider">
+      <p class="rs-p-wp-fix"></p>
+      <rs-module-wrap id="rev_slider_19_1_wrapper" data-source="gallery" style="background:#000000;padding:0;">
+        <rs-module id="rev_slider_19_1" data-version="6.2.10">
+          <rs-slides>
+            {% for item in module.slider_items %}
+            <rs-slide data-title="Slide" data-thumb="{{ item.thumb_image.src }}" data-duration="6000" data-anim="ei:d;eo:d;s:d;r:0;t:slidingoverlayhorizontal;sl:d;">
+              <img src="{{ item.slider_image.src }}" alt="{{ item.slider_image.alt }}" width="1920" height="1560" data-parallax="5" class="rev-slidebg" data-no-retina>
+
+              <!-- overlay -->
+              <rs-layer class="tp-shape tp-shapewrapper"
+                        data-type="shape" data-xy="x:c;y:c;"
+                        data-dim="w:100%;h:100%;" data-basealign="slide"
+                        data-frame_1="e:power2.inOut;sp:1000;sR:10;"
+                        data-frame_999="o:0;e:nothing;st:w;sp:1000;sR:4990;"
+                        style="z-index:5;background-color:rgba({{ item.overlay_color.color|convert_rgb }}, {{ item.overlay_color.opacity/100 }});">
+              </rs-layer>
+
+              <!-- subheading -->
+              <rs-layer class="rs-pxl-3 rev-subheading"
+                        data-type="text" data-color="#ffffff" data-rsp_ch="on"
+                        data-xy="{{ item.module_settings.sub_heading_top_position }}"
+                        data-text="w:normal;fw:600;a:center;"
+                        data-dim="w:660px;"
+                        data-frame_0="y:50px;"
+                        data-frame_1="st:200;sp:1500;sR:200;"
+                        data-frame_999="y:50px;o:0;st:w;sp:1000;sR:4300;"
+                        style="z-index:8;font-family:Montserrat;">
+                {{ item.subheading }}
+              </rs-layer>
+
+              <!-- image -->
+              <rs-layer class="rs-pxl-6"
+                        data-type="image" data-rsp_ch="on"
+                        data-xy="x:c;y:c;" data-dim="w:649px;h:594px;"
+                        data-frame_0="y:50px;"
+                        data-frame_1="sp:1500;sR:10;"
+                        data-frame_999="y:50px;o:0;st:w;sp:1000;sR:4490;"
+                        style="z-index:6;">
+                <img src="{{ item.image.src }}" alt="{{ item.slider_image.alt }}" width="1621" height="1542" data-no-retina>
+              </rs-layer>
+
+              <!-- heading -->
+              <rs-layer  class="rs-pxl-3 rev-heading"
+  data-type="text" data-color="#ffffff" data-rsp_ch="on"
+  data-xy="{{ item.module_settings.heading_top_position }}"
+  data-text="w:normal;s:80,64,48,34;l:100,84,64,40;fw:900;a:center;"
+  data-dim="w:1076px,900px,720px,320px"
+                        data-frame_0="y:50px;"
+                        data-frame_1="st:100;sp:1500;sR:100;"
+                        data-frame_999="y:50px;o:0;st:w;sp:1000;sR:4400;"
+                        style="z-index:7;font-family:Playfair Display;">
+                {{ item.heading }}
+              </rs-layer>
+
+
+              {% set href = item.button_link.url.href %}
+              {% if item.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+                {% set href = "mailto:" + href %}
+              {% endif %}
+
+              <!-- button -->
+              <rs-layer
+                    id="slider-19-slide-36-layer-23" 
+                    class="rev-btn rev-withicon"
+                    data-type="button"
+                    data-color="#ffffff"
+                    data-xy="{{item.module_settings.button_top_position}}"
+                    data-text="s:12;l:12;fw:700;a:inherit;"
+                    data-actions='o:click;a:simplelink;target:{% if item.button_link.open_in_new_tab %}_blank{% else %}_self{% endif %};url:{{ href }};'
+                    data-rsp_bd="off"
+                    data-padding="t:7;r:20;b:7;l:20;"
+                    data-border="bos:solid;boc:rgba(0,0,0,1);bow:1,1,1,1;bor:30px,30px,30px,30px;"
+                    data-frame_999="o:0;st:w;sR:5700;"
+                    data-frame_hover="c:#000;bgc:#fff;boc:#000;bor:30px,30px,30px,30px;bos:solid;bow:1,1,1,1;oX:50;oY:50;sp:0;e:none;"
+                    style="z-index:9;background-color:#ff3a2d;font-family:Montserrat;cursor:pointer;outline:none;box-shadow:none;box-sizing:border-box;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;"
+                    >{{ item.button_text }}<i class="fa-chevron-right"></i> 
+            </rs-layer>
+            </rs-slide>
+            {% endfor %}
+          </rs-slides>
+        </rs-module>
+        <div class="slider-zoom-controls" role="group" aria-label="Image size">
+  <button type="button" class="zoom-dec" aria-label="Zoom out">−</button>
+  <input type="range" class="zoom-range" min="50" max="150" value="100" step="1" aria-label="Zoom percentage">
+  <button type="button" class="zoom-inc" aria-label="Zoom in">+</button>
+  <span class="zoom-pct">100%</span>
+</div>
+       
+<script>
+setREVStartSize({
+  c:'rev_slider_19_1',
+  rl:[1240,1024,778,480],
+  el:[560,520,480,520],           // was 380 on mobile
+  gw:[1240,1024,778,480],         // provide per-breakpoint widths
+  gh:[560,520,480,520],
+  type:'standard',
+  layout:'auto',
+  mh:"520"                        // ensure a floor on height
+});
+  var revapi19, tpj;
+  jQuery(function(){
+    tpj = jQuery;
+    revapi19 = tpj("#rev_slider_19_1");
+    if(!revapi19 || !revapi19.revolution){
+      revslider_showDoubleJqueryError("rev_slider_19_1");
+    } else {
+      revapi19.revolution({ sliderLayout: "auto" });
+
+      // ---- ZOOM + PAN CONTROLS (run after slider fully loads) ----
+      tpj('#rev_slider_19_1').one('revolution.slide.onloaded', function () {
+        var WRAP_ID = 'rev_slider_19_1_wrapper';
+
+        // Limits (tweak to taste)
+        var Z_MIN = 0.50, Z_MAX = 1.50;
+        var STEP_Z = 0.05;
+
+        // Pan limits in px (relative to image center)
+        var P_MIN_X = -300, P_MAX_X = 300;
+        var P_MIN_Y = -300, P_MAX_Y = 300;
+        var STEP_P  = 15; // px per click
+
+        var wrapper = document.getElementById(WRAP_ID);
+        if (!wrapper) return;
+
+        var controls = wrapper.querySelector('.slider-zoom-controls');
+        if (!controls) return;
+
+        var root   = wrapper; // store CSS vars here
+
+        // Elements
+        var range  = controls.querySelector('.zoom-range');
+        var incBtn = controls.querySelector('.zoom-inc');
+        var decBtn = controls.querySelector('.zoom-dec');
+        var pctEl  = controls.querySelector('.zoom-pct');
+
+        var upBtn    = controls.querySelector('.pan-up');
+        var downBtn  = controls.querySelector('.pan-down');
+        var leftBtn  = controls.querySelector('.pan-left');
+        var rightBtn = controls.querySelector('.pan-right');
+        var resetBtn = controls.querySelector('.btn-reset');
+
+        // Helpers
+        var clamp = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
+
+        // State (load saved if any)
+        var zSaved = parseFloat(localStorage.getItem('revZoomScale'));
+        var pSaved = JSON.parse(localStorage.getItem('revPanXY') || '{"x":0,"y":0}');
+        var scale  = isNaN(zSaved) ? 1 : clamp(zSaved, Z_MIN, Z_MAX);
+        var panX   = clamp(pSaved.x || 0, P_MIN_X, P_MAX_X);
+        var panY   = clamp(pSaved.y || 0, P_MIN_Y, P_MAX_Y);
+
+        function applyTransform() {
+          root.style.setProperty('--img-scale', scale);
+          root.style.setProperty('--img-x', panX + 'px');
+          root.style.setProperty('--img-y', panY + 'px');
+          if (pctEl) pctEl.textContent = Math.round(scale * 100) + '%';
+          if (range) range.value = Math.round(scale * 100);
+          localStorage.setItem('revZoomScale', String(scale));
+          localStorage.setItem('revPanXY', JSON.stringify({x: panX, y: panY}));
+        }
+
+        // Zoom events
+        if (range) {
+          range.addEventListener('input', function (e) {
+            var pct = parseInt(e.target.value, 10) || 100;
+            scale = clamp(pct / 100, Z_MIN, Z_MAX);
+            applyTransform();
+          });
+        }
+        if (incBtn) incBtn.addEventListener('click', function () {
+          scale = clamp(scale + STEP_Z, Z_MIN, Z_MAX);
+          applyTransform();
+        });
+        if (decBtn) decBtn.addEventListener('click', function () {
+          scale = clamp(scale - STEP_Z, Z_MIN, Z_MAX);
+          applyTransform();
+        });
+
+        // Pan events
+        if (upBtn)    upBtn.addEventListener('click',    function(){ panY = clamp(panY - STEP_P, P_MIN_Y, P_MAX_Y); applyTransform(); });
+        if (downBtn)  downBtn.addEventListener('click',  function(){ panY = clamp(panY + STEP_P, P_MIN_Y, P_MAX_Y); applyTransform(); });
+        if (leftBtn)  leftBtn.addEventListener('click',  function(){ panX = clamp(panX - STEP_P, P_MIN_X, P_MAX_X); applyTransform(); });
+        if (rightBtn) rightBtn.addEventListener('click', function(){ panX = clamp(panX + STEP_P, P_MIN_X, P_MAX_X); applyTransform(); });
+
+        // Reset
+        if (resetBtn) resetBtn.addEventListener('click', function(){
+          scale = 1; panX = 0; panY = 0; applyTransform();
+        });
+
+        // Keyboard arrows (optional)
+        controls.addEventListener('keydown', function(e){
+          var k = e.key;
+          var used = false;
+          if (k === 'ArrowUp')    { panY = clamp(panY - STEP_P, P_MIN_Y, P_MAX_Y); used = true; }
+          if (k === 'ArrowDown')  { panY = clamp(panY + STEP_P, P_MIN_Y, P_MAX_Y); used = true; }
+          if (k === 'ArrowLeft')  { panX = clamp(panX - STEP_P, P_MIN_X, P_MAX_X); used = true; }
+          if (k === 'ArrowRight') { panX = clamp(panX + STEP_P, P_MIN_X, P_MAX_X); used = true; }
+          if (used) { e.preventDefault(); applyTransform(); }
+        });
+        controls.tabIndex = 0; // make group focusable for keyboard
+
+        // Initial apply + keep consistent on slide change
+        applyTransform();
+        tpj('#rev_slider_19_1').on('revolution.slide.onchange', applyTransform);
+      });
+      // ---- /ZOOM + PAN CONTROLS ----
+    }
+  });
+</script>
+      </rs-module-wrap>
+    </div>
+  </section>
+</div>

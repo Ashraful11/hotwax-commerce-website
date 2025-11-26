@@ -1,0 +1,30 @@
+{% set gradient_rgb = module.gradient_color.color|convert_rgb %}
+
+<section class="ha_stats" style="background: linear-gradient(to bottom, rgba({{ gradient_rgb }}, 0) 0%, rgba({{ gradient_rgb }}, 0.08) 25%, rgba({{ gradient_rgb }}, 0.15) 50%, rgba({{ gradient_rgb }}, 0.25) 75%, rgba({{ gradient_rgb }}, {{ module.gradient_color.opacity / 100 }}) 100%);">
+  <div class="ha_stats_fade_top"></div>
+
+  <div class="ha_stats_inr page-center">
+    {% if module.section_headline %}
+      <div class="ha_stats_headline">
+        {{ module.section_headline }}
+      </div>
+    {% endif %}
+
+    <div class="ha_stats_grid">
+      {% for stat in module.stats_items %}
+        <div class="ha_stats_item">
+          <div class="ha_stats_value">{{ stat.stat_value }}</div>
+          <p class="ha_stats_desc">{{ stat.stat_description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if module.show_curved_bottom %}
+    <div class="ha_stats_curve">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="ha_stats_curve_svg">
+        <path d="M0,60 C300,120 900,0 1200,60 L1200,120 L0,120 Z" fill="#f9fafb"></path>
+      </svg>
+    </div>
+  {% endif %}
+</section>

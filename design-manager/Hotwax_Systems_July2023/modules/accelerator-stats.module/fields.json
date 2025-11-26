@@ -1,0 +1,78 @@
+[
+  {
+    "id": "45ca5994-01c9-4488-84e8-3b77157200b9",
+    "name": "section_headline",
+    "label": "Section Headline",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "display_width": null,
+    "default": "<h2 style=\"text-align: center;\">Revolutionize and scale with ERP is<br>shaping down your business?</h2>"
+  },
+  {
+    "id": "f0710067-2680-4cae-be0e-43732ee8f496",
+    "name": "stats_items",
+    "label": "Stats Items",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": "0c888b7f-d0a5-48d0-b053-bb23d4af8674",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "0c888b7f-d0a5-48d0-b053-bb23d4af8674",
+        "name": "stat_value",
+        "label": "Stat Value",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "60+"
+      },
+      {
+        "id": "3b6119aa-2c05-4741-a75e-ce8f334fffa1",
+        "name": "stat_description",
+        "label": "Stat Description",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Description of this stat"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
+  },
+  {
+    "id": "50c6c661-dea8-46aa-a1f0-417fc3508453",
+    "name": "gradient_color",
+    "label": "Gradient Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#D54E24",
+      "opacity": 35
+    }
+  },
+  {
+    "id": "342b9c5e-77b8-445e-98a6-006cbcd92255",
+    "name": "show_curved_bottom",
+    "label": "Show Curved Bottom",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "toggle",
+    "display_width": null,
+    "default": true
+  }
+]

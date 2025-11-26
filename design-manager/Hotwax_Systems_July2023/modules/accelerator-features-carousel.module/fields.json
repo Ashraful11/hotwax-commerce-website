@@ -1,0 +1,218 @@
+[
+  {
+    "id": "bf03fdac-3c07-4cba-9a1f-c52244b10ee1",
+    "name": "headline",
+    "label": "Section Headline",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Getting your products to customers faster"
+  },
+  {
+    "id": "fcb056ea-ec62-471f-8625-2d3c1223bf05",
+    "name": "description",
+    "label": "Section Description",
+    "required": false,
+    "locked": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Katana supports your workflows, regardless of industry, with the features and seamless integrations needed to do business your way."
+  },
+  {
+    "id": "ac9d31b1-36ec-4635-a733-55ac9053b3e2",
+    "name": "feature_cards",
+    "label": "Feature Cards",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 10,
+      "sorting_label_field": "b5845022-b1ae-47c6-bdf5-929c3d421823",
+      "default": 5
+    },
+    "children": [
+      {
+        "id": "b5845022-b1ae-47c6-bdf5-929c3d421823",
+        "name": "tab_name",
+        "label": "Tab Name",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Feature Tab"
+      },
+      {
+        "id": "e165222b-5565-4a27-a396-76270cbdb4e7",
+        "name": "card_title",
+        "label": "Card Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Feature Title"
+      },
+      {
+        "id": "a7358545-2685-42cc-9c08-8dc11d796dc5",
+        "name": "card_description",
+        "label": "Card Description",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Feature description goes here."
+      },
+      {
+        "id": "be44cd6a-1479-45f7-9db7-faca5c7447ec",
+        "name": "card_image",
+        "label": "Card Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": false,
+        "type": "image",
+        "display_width": null,
+        "default": {
+          "size_type": "auto",
+          "src": "",
+          "alt": "Feature image",
+          "loading": "lazy"
+        }
+      },
+      {
+        "id": "399c15ef-ff65-4ccf-b56d-6fba7155a2c0",
+        "name": "read_more_link",
+        "label": "Read More Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "id": "d7d5ed12-b069-47da-b711-9a3faed54554",
+        "name": "read_more_text",
+        "label": "Read More Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Read more"
+      },
+      {
+        "id": "b1909113-8b26-4dac-a806-fe08373dbe31",
+        "name": "feature_tags",
+        "label": "Feature Tags (comma separated)",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Feature 1, Feature 2, Feature 3"
+      },
+      {
+        "id": "6d075e84-7651-4661-a592-e1ace1493fd4",
+        "name": "background_color",
+        "label": "Card Background Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#f3f4f6",
+          "opacity": 100
+        }
+      },
+      {
+        "id": "6b966614-fd1d-4cba-8f22-9c18f01155ab",
+        "name": "border_color",
+        "label": "Tag Border Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#d1d5db",
+          "opacity": 100
+        }
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
+  },
+  {
+    "id": "da493934-0315-4a41-9900-582093e5e782",
+    "name": "enable_auto_scroll",
+    "label": "Enable Auto Scroll",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "toggle",
+    "display_width": null,
+    "default": true
+  },
+  {
+    "id": "6ebf862e-fded-434e-bca0-640abda84678",
+    "name": "auto_scroll_interval",
+    "label": "Auto Scroll Interval (ms)",
+    "required": false,
+    "locked": false,
+    "display": "text",
+    "step": 500,
+    "type": "number",
+    "display_width": null,
+    "min": 1000,
+    "max": 10000,
+    "default": 4000
+  },
+  {
+    "id": "777292e5-7ffe-428d-bbb9-e1a2069712f5",
+    "name": "accent_color",
+    "label": "Accent Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#9333ea",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "2da4220d-3961-4f4c-810b-f635eacdf95d",
+    "name": "section_background",
+    "label": "Section Background Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#f9fafb",
+      "opacity": 100
+    }
+  }
+]

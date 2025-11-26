@@ -1,0 +1,13 @@
+{
+  "content_tags" : [ {
+    "name" : "BANNER",
+    "source" : "USER"
+  } ],
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE" ],
+  "categories" : [ "DESIGN" ],
+  "host_template_types" : [ "PAGE" ],
+  "module_id" : 240398831298,
+  "label" : "home-slider-testing",
+  "is_available_for_new_content" : true
+}

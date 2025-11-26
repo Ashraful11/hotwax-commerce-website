@@ -1,0 +1,43 @@
+<!--
+  templateType: "email"
+  isAvailableForNewContent: true
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style type="text/css" id="hs-inline-css">
+    /*<![CDATA[*/
+    /* everything in this node will be inlined */
+        body {
+            font-family:{{primary_font}};
+            color:{{primary_font_color}};
+            font-size:{{primary_font_size}};
+        }
+        
+        .footer a {
+            color:{{secondary_font_color}};
+        }
+    /*]]>*/
+    </style>
+</head>
+
+<body class="hs_plain_email">
+<div id="preview_text" style="display:none;font-size:1px;color:{{background_color}};line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">{% text "preview_text" label="Preview Text", value="", no_wrapper=True %}</div>
+{% content_attribute "email_body" %}
+{{default_email_body}}
+{% end_content_attribute %}
+<div class="footer" data-widget-type="email_can_spam">
+<p><span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 12px;"><strong>Ben Johnson</strong><span style="font-size: 10px;">&nbsp;|&nbsp;Director of Sales</span>
+<br>
+<span color="#f15a24" face="arial, helvetica, sans-serif" style="color: #f15a24; font-family: arial, helvetica, sans-serif; font-size: 12px;"><a href="http://www.hotwax.co/" target="_blank" style="color: #f15a24;">HotWax Commerce</a></span>&nbsp;<span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 10px;">by</span>&nbsp;<span color="#ed1c24;" face="arial, helvetica, sans-serif" style="color: #ff0000; font-family: arial, helvetica, sans-serif; font-size: 12px;"><a href="http://www.hotwaxsystems.com/" target="_blank" data-saferedirecturl="https://www.google.com/url?hl=en&amp;q=http://www.hotwaxsystems.com/&amp;source=gmail&amp;ust=1495576601854000&amp;usg=AFQjCNFeRW3n8PNWV38_EIHqd2iHFuVWUA" style="color: #ff0000;">{{ site_settings.company_name }}</a></span><br>
+<span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 10px;">{{ site_settings.company_street_address_1 }},
+&nbsp;{{ site_settings.company_city }},&nbsp;{{ site_settings.company_state }}&nbsp;{{ site_settings.company_zip }}</span><br>
+<span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 10px;">main: 877.736.4080 x 403&nbsp;|&nbsp;direct: 801.528.1618</span></p></div>
+<div><span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 12px;">HotWax Systems&nbsp;recently received 8 mentions&nbsp;in&nbsp;<i><strong>The Gartner Digital Commerce Vendor Guide, 2016&nbsp;</strong></i>by&nbsp;Gartner, Inc., the&nbsp;world's leading IT research and advisory company.&nbsp;Learn more about our research&nbsp;<a href="https://www.gartner.com/technology/media-products/newsletters/HotWax/1-2UVLP6M/index.html" target="_blank" data-saferedirecturl="https://www.google.com/url?hl=en&amp;q=https://www.gartner.com/technology/media-products/newsletters/HotWax/1-2UVLP6M/index.html&amp;source=gmail&amp;ust=1495576601854000&amp;usg=AFQjCNEjNlbrdpaZnTVk6UcUp63l-AYCYA"><span color="#f15a24" face="arial, helvetica, sans-serif" style="color: #f15a24; font-family: arial, helvetica, sans-serif; font-size: 12px;"><u>here</u></span></a><span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 12px;">.</span></span></div>
+<div><a href="http://www.hotwax.co/" target="_blank" ><img src="https://cdn2.hubspot.net/hubfs/2265943/HWC%20-%20Branding%20Images/HWC%20on%20Light@1x%20(1).png" style="width: 150px;"></a></div>
+<span color="#666666" face="arial, helvetica, sans-serif" style="color: #666666; font-family: arial, helvetica, sans-serif; font-size: 10px;">
+Update your <a href="{{unsubscribe_link}}"><span color="#f15a24" face="arial, helvetica, sans-serif" style="color: #f15a24; font-family: arial, helvetica, sans-serif; font-size: 10px;"><u>email preferences</u></span></a> to choose the types of emails you receive.
+</span>
+</div>
+</body>
+</html>

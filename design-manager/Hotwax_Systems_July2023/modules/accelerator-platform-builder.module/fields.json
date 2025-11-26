@@ -1,0 +1,230 @@
+[
+  {
+    "id": "fdf62ea9-be5d-40c4-b190-3b8a2825bea1",
+    "name": "eyebrow_text",
+    "label": "Eyebrow Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Platform Builder"
+  },
+  {
+    "id": "30f91ffd-74b4-4ba7-b16c-89d1921ec81c",
+    "name": "headline",
+    "label": "Section Headline",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Build your perfect stack with HotWax"
+  },
+  {
+    "id": "75a32bfc-0345-468c-9c54-b590b6105883",
+    "name": "description",
+    "label": "Section Description",
+    "required": false,
+    "locked": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Combine Apache NiFi, Solr, and Superset to create the complete HotWax Accelerator platform."
+  },
+  {
+    "id": "d8ad9178-5c71-4357-841e-0ce57bbf9773",
+    "name": "products",
+    "label": "Products",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 6,
+      "sorting_label_field": "c1cae39b-7ec6-4c90-8bcb-7edbed3161c7",
+      "default": 3
+    },
+    "children": [
+      {
+        "id": "c1cae39b-7ec6-4c90-8bcb-7edbed3161c7",
+        "name": "product_name",
+        "label": "Product Name",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Apache NiFi"
+      },
+      {
+        "id": "25eb47e7-4cea-4d81-820c-db61d1d891a9",
+        "name": "product_subtitle",
+        "label": "Product Subtitle",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Data Integration Platform"
+      },
+      {
+        "id": "00d440ca-ef22-4386-8b9b-bf00218ab04a",
+        "name": "notification_title",
+        "label": "Notification Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Apache NiFi Ready"
+      },
+      {
+        "id": "f41a0b9f-ac6c-4809-a902-5145c0bd1ee5",
+        "name": "notification_body",
+        "label": "Notification Body",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Data Flow & Smooth Integration enabled"
+      },
+      {
+        "id": "ab92e698-e8be-41e4-b6a1-3afbdac4351f",
+        "name": "connected_features",
+        "label": "Connected Features (comma separated)",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Data Flow, Integration"
+      },
+      {
+        "id": "01c079bd-4b4d-4c56-b9d7-95d1eeb6fbb0",
+        "name": "default_selected",
+        "label": "Selected by Default",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "display_width": null,
+        "default": true
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
+  },
+  {
+    "id": "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "name": "features",
+    "label": "Features (Tags)",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 10,
+      "sorting_label_field": "f1e2d3c4-b5a6-9870-8765-4321fedcba98",
+      "default": 6
+    },
+    "children": [
+      {
+        "id": "f1e2d3c4-b5a6-9870-8765-4321fedcba98",
+        "name": "feature_name",
+        "label": "Feature Name",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Data Flow"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
+  },
+  {
+    "id": "6d323251-3ff6-4e84-a35f-a76449988897",
+    "name": "card_title",
+    "label": "Card Title (All Selected)",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "HotWax Accelerator"
+  },
+  {
+    "id": "82fd2673-c3a6-4964-b798-55134da98ca5",
+    "name": "card_subtitle",
+    "label": "Card Subtitle (All Selected)",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Complete Platform"
+  },
+  {
+    "id": "6d06487e-4636-4419-9f3e-bc95d80affac",
+    "name": "deploy_button_text",
+    "label": "Deploy Button Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Deploy Stack"
+  },
+  {
+    "id": "41a1cd14-a72e-4435-b0ce-bf24fb36726b",
+    "name": "deploying_text",
+    "label": "Deploying Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Deploying..."
+  },
+  {
+    "id": "654d7e4c-540c-4dc3-92a8-be7bb0e75cf5",
+    "name": "desktop_url",
+    "label": "Desktop Mockup URL",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "app.hotwax.co/accelerator"
+  },
+  {
+    "id": "8f668c0a-638b-4045-85cf-223608987aa5",
+    "name": "show_badge",
+    "label": "Show Badge",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "toggle",
+    "display_width": null,
+    "default": true
+  },
+  {
+    "id": "b72f2c38-4a45-4475-822d-31e15333ae53",
+    "name": "badge_text",
+    "label": "Badge Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "HotWax Accelerator - Complete Platform"
+  }
+]

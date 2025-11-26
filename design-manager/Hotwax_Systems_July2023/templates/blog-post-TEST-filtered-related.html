@@ -1,0 +1,212 @@
+<!--
+templateType: blog_post
+isAvailableForNewContent: false
+label: Blog Post TEST - Filtered Related Posts
+screenshotPath: ../images/template-previews/blog-post1.png
+-->
+{% extends './layouts/base.html' %}
+
+{% block template_stylesheets %}
+<link type="text/css" rel="stylesheet" href="{{ get_asset_url('../css/templates/_blog.css') }}">
+{% endblock template_stylesheets %}
+
+{% block body %}
+{# TEST TEMPLATE - DO NOT USE IN PRODUCTION #}
+<main id="main-content" class="body-container-wrapper">
+   <div class="body-container body-container--blog-post hotwaxsystems-blog-post">
+
+      {# Banner Section #}
+      {% module "blog_banner" path="../modules/blog-banner", label="blog-banner",
+      advanced_customization = {
+      "css_class_selector" : "hotwaxsystems-blogpost-banner",
+      },
+		animation_section={
+          "animation_settings" : {
+            "animation" : false
+          }
+        },
+        breadcrumb_section={
+          "add_breadcrumb_menu" : false
+        },
+        standard_banner_settings={
+        "override_default_description" : true,
+          "banner_background_settings" : {
+            "image" : {
+              "alt" : "bg-train-blue",
+              "height" : 1152,
+              "max_height" : 1152,
+              "max_width" : 1920,
+              "src" : "https://2265943.fs1.hubspotusercontent-na1.net/hubfs/2265943/Hotwax_Systems_July2023/images/bg-train-blue.jpg",
+              "width" : 1920
+            }
+          },
+          "number_of_columns" : "full"
+        },
+        style={
+          "content_styling" : {
+            "alignment" : {
+              "text_align" : "CENTER"
+            },
+            "spacing_field" : {
+              "padding" : {
+                "bottom" : {
+                  "units" : "px",
+                  "value" : 0
+                },
+                "left" : { },
+                "right" : { },
+                "top" : {
+                  "units" : "px",
+                  "value" : 0
+                }
+              }
+            }
+          },
+          "override_section_style" : true,
+          "override_style" : true,
+          "section_style" : {
+            "spacing_field" : {
+              "padding" : {
+                "bottom" : {
+                  "units" : "px",
+                  "value" : 150
+                },
+                "left" : {
+                  "units" : "px",
+                  "value" : 0
+                },
+                "right" : {
+                  "units" : "px",
+                  "value" : 0
+                },
+                "top" : {
+                  "units" : "px",
+                  "value" : 180
+                }
+              }
+            }
+          }
+        }
+		  %}
+
+      {# Main Content Area #}
+      <div class="page-center">
+         <div class="cst-main-post">
+            <div class="cst-main-body">
+               <div class="cst-main-body-inner">
+
+                  {# Featured Image #}
+                  {% if content.featured_image %}
+                  <div class="detail_post_media">
+                     <div class="pic">
+                        <img src="{{content.featured_image}}" alt="{{content.name|striptags}}">
+                        <div class="hover-effect"></div>
+                     </div>
+                  </div>
+                  {% endif %}
+
+                  {# Post Content #}
+                  <div class="post_post_content_wrapper">
+                     <div class="blog_post_body">
+                        {{ content.post_body }}
+                     </div>
+                     <hr class="posts_grid_divider">
+
+                     {# Date, Author, Tags #}
+                     <div class="post_post_header">
+                        <div class="date">
+                           <span class="first_word">DATE:   </span>{{ content.publish_date_local_time.strftime('%b') }} {{ content.publish_date_local_time.strftime('%d') }}, {{ content.publish_date_local_time.strftime('%Y') }}
+                        </div>
+                        {% if content.blog_post_author %}
+                        <div class="info">
+                           <div class="info_container"><span class="first_word">AUTHOR:   </span> {{ content.blog_author.display_name}}</div>
+                        </div>
+                        {% endif %}
+                     </div>
+                     <div class="post_post_terms post_terms">
+                        {% for tag in content.tag_list %}
+                        <a href="{{ blog_tag_url(group.id, tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %},{% endif %}
+                        {% endfor %}
+                     </div>
+                  </div>
+               </div>
+
+               {# Comments #}
+               {% if group.allow_comments %}
+               <div class="blog-comments comments-area">
+                  {% module 'blog_comments'
+            path='@hubspot/blog_comments',
+            label="Blog comments"
+          %}
+               </div>
+               {% endif %}
+            </div>
+
+            {# Sidebar #}
+            <div class="post-sidebar-wrap">
+               {% module "sidebar" path="../modules/sidebar-with-search", label="Sidebar" %}
+            </div>
+         </div>
+      </div>
+
+   </div>
+</main>
+
+{# ============================================ #}
+{# TEST: RELATED POSTS WITH DATE FILTERING     #}
+{# ============================================ #}
+
+<div class="related-posts-test-section">
+
+   {# TEST Module - Filtered Related Posts #}
+   {% module "related_posts_filtered_test"
+      path="../modules/related-posts-filtered-test",
+      label="Related Posts (TEST - Date Filtered)",
+
+      top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Explore more recent insights from HotWax Systems (2020+)</p>",
+
+      date_filter_section={
+         "enable_date_filter": true,
+         "min_year": 2020
+      },
+
+      post_count=3,
+      matching_strategy="topics",
+      fallback_to_recent=true,
+
+      posts_display_settings={
+         "show_featured_image": true,
+         "show_title": true,
+         "show_description": true,
+         "description_length": 150,
+         "show_author": true,
+         "show_date": true,
+         "show_topics": false,
+         "show_read_more": true,
+         "read_more_text": "Read More"
+      },
+
+      layout_settings={
+         "column_layout": "col-md-4",
+         "container_width": "tw"
+      },
+
+      advanced_customization={
+         "css_class_selector": "hotwax-related-test",
+         "css_id_selector": ""
+      }
+   %}
+
+</div>
+
+{# Add debug notice if in preview mode #}
+{% if request.query_dict.hs_preview %}
+<div style="position: fixed; bottom: 20px; right: 20px; background: #e70000; color: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 9999; font-family: Arial, sans-serif;">
+   <strong>🧪 TEST TEMPLATE ACTIVE</strong>
+   <p style="margin: 5px 0 0 0; font-size: 12px;">
+      Add <code style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 3px;">?debug=true</code> to URL for debug info
+   </p>
+</div>
+{% endif %}
+
+{% endblock body %}

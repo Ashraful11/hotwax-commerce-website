@@ -1,0 +1,168 @@
+[
+  {
+    "id": "6fb55a11-ce91-4723-9302-544ec8d1972a",
+    "name": "headline",
+    "label": "Headline",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Let's explore how HotWax Accelerator can transform your business"
+  },
+  {
+    "id": "0ba7cc50-c679-409b-9dda-9652f61971f6",
+    "name": "primary_button_text",
+    "label": "Primary Button Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Get started"
+  },
+  {
+    "id": "73173d98-944a-4f24-8b91-6daefb8f296d",
+    "name": "primary_button_link",
+    "label": "Primary Button Link",
+    "required": false,
+    "locked": false,
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG"
+    ],
+    "show_advanced_rel_options": false,
+    "type": "link",
+    "display_width": null,
+    "default": {
+      "url": {
+        "content_id": null,
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "cabfbc4a-5970-4aeb-b20c-a4bf5a0ba797",
+    "name": "secondary_button_text",
+    "label": "Secondary Button Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Book a demo"
+  },
+  {
+    "id": "6317fec2-5049-47a5-b91d-d4c2462fe362",
+    "name": "secondary_button_link",
+    "label": "Secondary Button Link",
+    "required": false,
+    "locked": false,
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG"
+    ],
+    "show_advanced_rel_options": false,
+    "type": "link",
+    "display_width": null,
+    "default": {
+      "url": {
+        "content_id": null,
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "fceddb9c-c04b-42ff-bba7-a42c5447ee35",
+    "name": "show_image",
+    "label": "Show Image",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "toggle",
+    "display_width": null,
+    "default": true
+  },
+  {
+    "id": "833858c0-95f2-4e18-8cc1-40a7aa781403",
+    "name": "cta_image",
+    "label": "Dashboard/Device Image",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "HotWax Accelerator Dashboard",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "eff4f903-45ea-498a-a76d-82a3746f64e0",
+    "name": "background_color",
+    "label": "Background Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#48A0DB",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "f7b3e113-278b-4eb5-a238-1ac48fa7664c",
+    "name": "text_color",
+    "label": "Text Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#ffffff",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "c2ecd566-2815-455c-b119-649bdea3fa60",
+    "name": "primary_button_bg",
+    "label": "Primary Button Background",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#ffffff",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "37a24c9f-c9cc-457a-8a89-b07f99a2d2fa",
+    "name": "primary_button_text_color",
+    "label": "Primary Button Text Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#48A0DB",
+      "opacity": 100
+    }
+  }
+]

@@ -1,0 +1,176 @@
+<section class="ha_features" style="background-color: {{ module.section_background.color }};">
+  <div class="ha_features_inr page-center">
+    {% if module.headline %}
+      <h2 class="ha_features_headline">{{ module.headline }}</h2>
+    {% endif %}
+
+    {% if module.description %}
+      <p class="ha_features_desc">{{ module.description }}</p>
+    {% endif %}
+
+    <div class="ha_features_carousel"
+         data-auto-scroll="{{ module.enable_auto_scroll }}"
+         data-interval="{{ module.auto_scroll_interval }}">
+
+      <div class="ha_features_track">
+        {% for card in module.feature_cards %}
+          <div class="ha_features_card"
+               style="background-color: {{ card.background_color.color }};"
+               data-index="{{ loop.index0 }}">
+            <div class="ha_features_card_grid">
+              <div class="ha_features_card_content">
+                {% if card.card_title %}
+                  <h3 class="ha_features_card_title">{{ card.card_title }}</h3>
+                {% endif %}
+
+                {% if card.card_description %}
+                  <p class="ha_features_card_text">{{ card.card_description }}</p>
+                {% endif %}
+
+                {% if card.read_more_text %}
+                  {% set link_href = card.read_more_link.url.href %}
+                  {% if card.read_more_link.url.type is equalto "EMAIL_ADDRESS" %}
+                    {% set link_href = "mailto:" + link_href %}
+                  {% endif %}
+                  <a href="{{ link_href }}"
+                     class="ha_features_card_link"
+                     style="color: {{ module.accent_color.color }};"
+                     {% if card.read_more_link.open_in_new_tab %}target="_blank"{% endif %}
+                     {% if card.read_more_link.no_follow %}rel="nofollow"{% endif %}>
+                    {{ card.read_more_text }}
+                    <svg class="ha_features_arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                {% endif %}
+
+                {% if card.feature_tags %}
+                  <div class="ha_features_tags">
+                    {% set tags = card.feature_tags|split(',') %}
+                    {% for tag in tags %}
+                      <span class="ha_features_tag" style="border-color: {{ card.border_color.color }};">
+                        {{ tag|trim }}
+                      </span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="ha_features_card_visual">
+                {% if card.card_image.src %}
+                  <img src="{{ card.card_image.src }}"
+                       alt="{{ card.card_image.alt }}"
+                       class="ha_features_card_img"
+                       loading="{{ card.card_image.loading }}">
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="ha_features_indicators">
+        {% for card in module.feature_cards %}
+          <button class="ha_features_indicator{% if loop.first %} ha_features_indicator--active{% endif %}"
+                  data-index="{{ loop.index0 }}"
+                  aria-label="Go to {{ card.tab_name }}"
+                  style="--accent-color: {{ module.accent_color.color }};"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% require_js %}
+<script>
+(function() {
+  var carousels = document.querySelectorAll('.ha_features_carousel');
+
+  carousels.forEach(function(carousel) {
+    var track = carousel.querySelector('.ha_features_track');
+    var cards = carousel.querySelectorAll('.ha_features_card');
+    var indicators = carousel.querySelectorAll('.ha_features_indicator');
+    var autoScroll = carousel.dataset.autoScroll === 'true';
+    var interval = parseInt(carousel.dataset.interval) || 4000;
+    var currentIndex = 0;
+    var autoScrollTimer = null;
+    var isPaused = false;
+    var totalCards = cards.length;
+
+    function scrollToCard(index) {
+      if (index < 0) index = 0;
+      if (index >= totalCards) index = totalCards - 1;
+
+      currentIndex = index;
+      var cardWidth = track.offsetWidth;
+      track.scrollTo({
+        left: index * cardWidth,
+        behavior: 'smooth'
+      });
+
+      updateIndicators();
+    }
+
+    function updateIndicators() {
+      indicators.forEach(function(ind, idx) {
+        if (idx === currentIndex) {
+          ind.classList.add('ha_features_indicator--active');
+        } else {
+          ind.classList.remove('ha_features_indicator--active');
+        }
+      });
+    }
+
+    function handleScroll() {
+      var scrollLeft = track.scrollLeft;
+      var cardWidth = track.offsetWidth;
+      var newIndex = Math.round(scrollLeft / cardWidth);
+      if (newIndex !== currentIndex && newIndex >= 0 && newIndex < totalCards) {
+        currentIndex = newIndex;
+        updateIndicators();
+      }
+    }
+
+    function startAutoScroll() {
+      if (!autoScroll || isPaused) return;
+      stopAutoScroll();
+      autoScrollTimer = setInterval(function() {
+        var nextIndex = (currentIndex + 1) % totalCards;
+        scrollToCard(nextIndex);
+      }, interval);
+    }
+
+    function stopAutoScroll() {
+      if (autoScrollTimer) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+      }
+    }
+
+    function handleUserInteraction() {
+      isPaused = true;
+      stopAutoScroll();
+      setTimeout(function() {
+        isPaused = false;
+        startAutoScroll();
+      }, 10000);
+    }
+
+    track.addEventListener('scroll', handleScroll, { passive: true });
+
+    indicators.forEach(function(indicator) {
+      indicator.addEventListener('click', function() {
+        handleUserInteraction();
+        var index = parseInt(this.dataset.index);
+        scrollToCard(index);
+      });
+    });
+
+    track.addEventListener('mousedown', handleUserInteraction);
+    track.addEventListener('touchstart', handleUserInteraction, { passive: true });
+
+    startAutoScroll();
+  });
+})();
+</script>
+{% end_require_js %}

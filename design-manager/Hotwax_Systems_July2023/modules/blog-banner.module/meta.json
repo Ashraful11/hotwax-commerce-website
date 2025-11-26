@@ -1,0 +1,8 @@
+{
+  "global" : false,
+  "content_types" : [ "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "host_template_types" : [ "PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "module_id" : 190917854017,
+  "label" : "blog-banner",
+  "is_available_for_new_content" : true
+}

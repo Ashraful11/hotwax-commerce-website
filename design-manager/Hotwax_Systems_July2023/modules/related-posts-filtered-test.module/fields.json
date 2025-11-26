@@ -1,0 +1,286 @@
+[
+  {
+    "id": "top_content",
+    "name": "top_content",
+    "label": "Top Content (Heading & Description)",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "default": "<h2 style=\"text-align: center;\"><strong>Related Blogs</strong></h2>\n<p style=\"text-align: center;\">Explore more insights from HotWax Systems.</p>"
+  },
+  {
+    "id": "date_filter_section",
+    "name": "date_filter_section",
+    "label": "Date Filter Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "enable_date_filter",
+        "name": "enable_date_filter",
+        "label": "Enable Date Filter",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true,
+        "help_text": "Only show posts published after a certain year"
+      },
+      {
+        "id": "min_year",
+        "name": "min_year",
+        "label": "Minimum Year",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "default": 2020,
+        "help_text": "Only show posts published in or after this year (e.g., 2020)",
+        "visibility": {
+          "controlling_field": "enable_date_filter",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  {
+    "id": "post_count",
+    "name": "post_count",
+    "label": "Number of Posts to Display",
+    "required": false,
+    "locked": false,
+    "display": "text",
+    "step": 1,
+    "type": "number",
+    "default": 3,
+    "help_text": "How many related posts to show (will fetch more and filter)"
+  },
+  {
+    "id": "matching_strategy",
+    "name": "matching_strategy",
+    "label": "Matching Strategy",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      ["topics", "By Topics/Tags (Recommended)"],
+      ["recent", "Recent Posts Only"],
+      ["same_author", "Same Author"]
+    ],
+    "type": "choice",
+    "default": "topics",
+    "help_text": "How to find related posts"
+  },
+  {
+    "id": "fallback_to_recent",
+    "name": "fallback_to_recent",
+    "label": "Fallback to Recent Posts",
+    "required": false,
+    "locked": false,
+    "display": "checkbox",
+    "type": "boolean",
+    "default": true,
+    "help_text": "If no topic matches found, show recent posts instead"
+  },
+  {
+    "id": "posts_display_settings",
+    "name": "posts_display_settings",
+    "label": "Post Display Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "show_featured_image",
+        "name": "show_featured_image",
+        "label": "Show Featured Image",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "show_title",
+        "name": "show_title",
+        "label": "Show Title",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "show_description",
+        "name": "show_description",
+        "label": "Show Description",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "description_length",
+        "name": "description_length",
+        "label": "Description Length (characters)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "default": 150,
+        "visibility": {
+          "controlling_field": "show_description",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "id": "show_author",
+        "name": "show_author",
+        "label": "Show Author",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "show_date",
+        "name": "show_date",
+        "label": "Show Publish Date",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "show_topics",
+        "name": "show_topics",
+        "label": "Show Topics/Tags",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "id": "show_read_more",
+        "name": "show_read_more",
+        "label": "Show Read More Button",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "read_more_text",
+        "name": "read_more_text",
+        "label": "Read More Button Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": "Read More",
+        "visibility": {
+          "controlling_field": "show_read_more",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  {
+    "id": "layout_settings",
+    "name": "layout_settings",
+    "label": "Layout Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "column_layout",
+        "name": "column_layout",
+        "label": "Column Layout",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          ["col-md-12", "1 Column (Full Width)"],
+          ["col-md-6", "2 Columns"],
+          ["col-md-4", "3 Columns"],
+          ["col-md-3", "4 Columns"]
+        ],
+        "type": "choice",
+        "default": "col-md-4"
+      },
+      {
+        "id": "container_width",
+        "name": "container_width",
+        "label": "Container Width",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          ["tw", "Theme Width"],
+          ["cw", "Custom Width"],
+          ["fw", "Full Width"]
+        ],
+        "type": "choice",
+        "default": "tw"
+      },
+      {
+        "id": "container_max_width",
+        "name": "container_max_width",
+        "label": "Custom Max Width (px)",
+        "required": false,
+        "locked": false,
+        "display": "text",
+        "step": 1,
+        "type": "number",
+        "default": 1200,
+        "visibility": {
+          "controlling_field": "container_width",
+          "controlling_value_regex": "cw",
+          "operator": "EQUAL"
+        }
+      }
+    ]
+  },
+  {
+    "id": "advanced_customization",
+    "name": "advanced_customization",
+    "label": "Advanced Customization",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "css_class_selector",
+        "name": "css_class_selector",
+        "label": "CSS Class",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "css_id_selector",
+        "name": "css_id_selector",
+        "label": "CSS ID",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": ""
+      }
+    ]
+  }
+]

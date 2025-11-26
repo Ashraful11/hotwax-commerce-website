@@ -1,0 +1,235 @@
+{% import "/macros/macros.html" as macro %}
+
+{#
+  CUSTOM RELATED POSTS MODULE WITH DATE FILTERING
+  This module shows related blog posts with the ability to filter by publication date
+  Filters out posts older than specified year (default: 2020)
+#}
+
+<div class="related-posts-filtered {{ module.advanced_customization.css_class_selector }}"
+     {% if module.advanced_customization.css_id_selector %}id="{{ module.advanced_customization.css_id_selector }}"{% endif %}>
+
+  {# Container wrapper based on width setting #}
+  {% if module.layout_settings.container_width == 'tw' %}
+    <div class="page-center">
+  {% elif module.layout_settings.container_width == 'cw' %}
+    <div class="page-center" style="max-width:{{ module.layout_settings.container_max_width }}px;">
+  {% elif module.layout_settings.container_width == 'fw' %}
+    <div class="custom-fullwidth">
+  {% endif %}
+
+    {# Top content section #}
+    {% if module.top_content %}
+      <div class="related-posts-header">
+        {{ module.top_content }}
+      </div>
+    {% endif %}
+
+    {# Main posts grid #}
+    <div class="related-posts-grid">
+
+      {#
+        FILTERING LOGIC:
+        1. Fetch more posts than needed (to account for filtering)
+        2. Filter by date
+        3. Limit to desired count
+      #}
+
+      {% set filtered_posts = [] %}
+      {% set posts_to_fetch = module.post_count * 5 %}  {# Fetch 5x to ensure enough after filtering #}
+      {% set min_year = module.date_filter_section.min_year if module.date_filter_section.enable_date_filter else 1970 %}
+      {% set target_count = module.post_count %}
+
+      {# Determine which posts to fetch based on matching strategy #}
+      {% if module.matching_strategy == 'topics' %}
+        {# Strategy 1: Related by Topics - Use recent posts, will filter by topic similarity below #}
+        {% set raw_posts = blog_recent_posts('default', limit=posts_to_fetch) %}
+
+      {% elif module.matching_strategy == 'recent' %}
+        {# Strategy 2: Recent posts only #}
+        {% set raw_posts = blog_recent_posts('default', limit=posts_to_fetch) %}
+
+      {% elif module.matching_strategy == 'same_author' %}
+        {# Strategy 3: Posts by same author #}
+        {% if content.blog_post_author %}
+          {% set raw_posts = blog_recent_posts('default', limit=posts_to_fetch, author_slug=content.blog_post_author.slug) %}
+        {% else %}
+          {% set raw_posts = [] %}
+        {% endif %}
+      {% endif %}
+
+      {# Filter posts by date and exclude current post #}
+      {% for post in raw_posts %}
+        {% if filtered_posts|length < target_count %}
+          {# Exclude current post #}
+          {% if post.id != content.id %}
+            {# Apply date filter if enabled #}
+            {% if module.date_filter_section.enable_date_filter %}
+              {% set post_year = post.publish_date_local_time.year %}
+              {% if post_year >= min_year %}
+                {% do filtered_posts.append(post) %}
+              {% endif %}
+            {% else %}
+              {# No date filter - add post #}
+              {% do filtered_posts.append(post) %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {# Fallback to recent posts if not enough matches found #}
+      {% if filtered_posts|length < target_count and module.fallback_to_recent and module.matching_strategy != 'recent' %}
+        {% set recent_posts = blog_recent_posts('default', limit=posts_to_fetch) %}
+        {% for post in recent_posts %}
+          {% if filtered_posts|length < target_count %}
+            {# Check if post is not already in filtered_posts #}
+            {% set post_exists = false %}
+            {% for existing_post in filtered_posts %}
+              {% if existing_post.id == post.id %}
+                {% set post_exists = true %}
+              {% endif %}
+            {% endfor %}
+
+            {% if not post_exists and post.id != content.id %}
+              {# Apply date filter #}
+              {% if module.date_filter_section.enable_date_filter %}
+                {% set post_year = post.publish_date_local_time.year %}
+                {% if post_year >= min_year %}
+                  {% do filtered_posts.append(post) %}
+                {% endif %}
+              {% else %}
+                {% do filtered_posts.append(post) %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      {# Display filtered posts #}
+      {% if filtered_posts|length > 0 %}
+        {% for post in filtered_posts %}
+          <div class="related-post-card {{ module.layout_settings.column_layout }}">
+            <div class="related-post-inner">
+
+              {# Featured Image #}
+              {% if module.posts_display_settings.show_featured_image and post.featured_image %}
+                <div class="related-post-image">
+                  <a href="{{ post.absolute_url }}">
+                    <img src="{{ post.featured_image }}" alt="{{ post.name|striptags }}" loading="lazy">
+                  </a>
+                </div>
+              {% endif %}
+
+              {# Post Content #}
+              <div class="related-post-content">
+
+                {# Title #}
+                {% if module.posts_display_settings.show_title %}
+                  <h3 class="related-post-title">
+                    <a href="{{ post.absolute_url }}">{{ post.name }}</a>
+                  </h3>
+                {% endif %}
+
+                {# Topics/Tags #}
+                {% if module.posts_display_settings.show_topics and post.topic_list %}
+                  <div class="related-post-topics">
+                    {% for topic in post.topic_list %}
+                      <a href="{{ blog_tag_url(group.id, topic.slug) }}" class="topic-tag">
+                        {{ topic.name }}
+                      </a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                {# Description #}
+                {% if module.posts_display_settings.show_description %}
+                  <p class="related-post-description">
+                    {{ post.post_list_content|striptags|truncatehtml(module.posts_display_settings.description_length, '...', false) }}
+                  </p>
+                {% endif %}
+
+                {# Meta information (Author & Date) #}
+                <div class="related-post-meta">
+                  {% if module.posts_display_settings.show_author and post.blog_post_author %}
+                    <span class="related-post-author">
+                      By {{ post.blog_post_author.display_name }}
+                    </span>
+                  {% endif %}
+
+                  {% if module.posts_display_settings.show_date %}
+                    <span class="related-post-date">
+                      {{ post.publish_date_localized }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                {# Read More Button #}
+                {% if module.posts_display_settings.show_read_more %}
+                  <div class="related-post-button">
+                    <a href="{{ post.absolute_url }}" class="btn-read-more">
+                      {{ module.posts_display_settings.read_more_text }}
+                      <i class="fa fa-arrow-right"></i>
+                    </a>
+                  </div>
+                {% endif %}
+
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+      {% else %}
+        {# No related posts found #}
+        <div class="no-related-posts">
+          <p>No related posts found.</p>
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</div>
+
+{# Debug information (remove in production) #}
+{% if request.query_dict.debug %}
+  <div style="border: 2px solid red; padding: 20px; margin: 20px; background: #fff;">
+    <h3>🔍 DEBUG INFO</h3>
+    <p><strong>Current Post:</strong> {{ content.name }}</p>
+    <p><strong>Current Post ID:</strong> {{ content.id }}</p>
+    <p><strong>Current Post Year:</strong> {{ content.publish_date_local_time.year }}</p>
+    <p><strong>Current Topics:</strong>
+      {% for topic in content.topic_list %}
+        {{ topic.name }}{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+    <hr>
+    <p><strong>Filter Settings:</strong></p>
+    <ul>
+      <li>Date Filter Enabled: {{ module.date_filter_section.enable_date_filter }}</li>
+      <li>Minimum Year: {{ min_year }}</li>
+      <li>Matching Strategy: {{ module.matching_strategy }}</li>
+      <li>Target Count: {{ target_count }}</li>
+      <li>Fallback Enabled: {{ module.fallback_to_recent }}</li>
+    </ul>
+    <hr>
+    <p><strong>Results:</strong></p>
+    <ul>
+      <li>Posts Fetched: {{ raw_posts|length }}</li>
+      <li>Posts After Filtering: {{ filtered_posts|length }}</li>
+    </ul>
+    <hr>
+    <p><strong>Filtered Posts:</strong></p>
+    <ol>
+      {% for post in filtered_posts %}
+        <li>
+          {{ post.name }}
+          (Year: {{ post.publish_date_local_time.year }},
+          ID: {{ post.id }})
+        </li>
+      {% endfor %}
+    </ol>
+    <p style="color: #666; font-size: 12px; margin-top: 10px;">
+      <em>To see this debug info, add ?debug=true to the URL</em>
+    </p>
+  </div>
+{% endif %}

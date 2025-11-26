@@ -1,0 +1,1567 @@
+{
+  "isAvailableForNewContent" : true,
+  "templateType" : 4,
+  "attachedStylesheets" : [ {
+    "type" : "cos_extension_resource",
+    "path" : "/Coded files/Custom/page/css/Vast-style.css"
+  } ],
+  "attachedJs" : [ ],
+  "customHead" : "",
+  "customFooter" : "",
+  "bodyClass" : "site-page one-column homepage",
+  "bodyCss" : "",
+  "bodyEditable" : false,
+  "layoutData" : {
+    "x" : 0,
+    "w" : 12,
+    "name" : "",
+    "label" : "",
+    "type" : "cell",
+    "params" : { },
+    "rows" : [ {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "hubtheme Theme/Header",
+        "label" : "hubtheme Theme/Header",
+        "type" : "global_group",
+        "params" : {
+          "wrapping_html" : "",
+          "html" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "css_class" : "",
+          "path" : "/Global content/Global Groups/hubtheme Theme/hubtheme Theme/Header.template.json"
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "",
+        "label" : "",
+        "type" : "section_delimiter",
+        "params" : { },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_112212398024268113218142589138267991853",
+        "label" : "background Image",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : "<div id=\"banner-background-image\">{{ html }}</div>"
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_48916215052656813318997746286052122092",
+            "label" : "background Image",
+            "type" : "linked_image",
+            "params" : {
+              "src" : "https://static.hsappstatic.net/content_shared_assets/static-1.4021/img/banner-image.jpg",
+              "wrapping_html" : "",
+              "link" : "",
+              "css_style" : "",
+              "width" : "950",
+              "css_class" : "background-image",
+              "alt" : "banner-image.jpg",
+              "overrideable" : true,
+              "open_in_new_tab" : false,
+              "height" : "621"
+            },
+            "rows" : [ ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        }, {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_137022051783050349613508368905269561203",
+            "label" : "Page Center",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "page-center",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_164162514231674050914335634030849519401",
+                "label" : "Main Headline",
+                "type" : "header",
+                "params" : {
+                  "header_tag" : "h1",
+                  "css_class" : "",
+                  "value" : "Begin Here. Go Anywhere.",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            }, {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_90855394322549402452224020956561035199",
+                "label" : "Sub-main Headline",
+                "type" : "header",
+                "params" : {
+                  "header_tag" : "h3",
+                  "css_class" : "",
+                  "value" : "Get started on the HubSpot COS with this simple, powerful theme. Customize your site with drag-and-drop modules or code it by hand. Once you get started, there's no telling where you might go.",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            }, {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_262528788179507740109345147379606474575",
+                "label" : "Call-to-Action",
+                "type" : "cta",
+                "params" : {
+                  "embed_code" : "",
+                  "css_class" : "",
+                  "image_html" : "",
+                  "cta_name" : "Learn More",
+                  "overrideable" : true,
+                  "guid" : "97cc5c16-2090-4c6c-9fcc-724f95204638",
+                  "image_src" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        }, {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_297081567708210456166921949221159765831",
+            "label" : "Subscribe Form",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "subscribe-form",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : "<div class=\"homepage\">{{ html }}</div>"
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_305210422896127410053468379435270062381",
+                "label" : "Page Center",
+                "type" : "cell",
+                "params" : {
+                  "css_class" : "page-center",
+                  "value" : "",
+                  "css_id" : "",
+                  "overrideable" : false,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_210180480820202821466013878560004473121",
+                    "label" : "One Line of Text",
+                    "type" : "text",
+                    "params" : {
+                      "css_class" : "text-center title",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "value" : "Your website. Your blog. Your HubTheme.",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_112191771203919525734636824459982814762",
+                    "label" : "One Line of Text",
+                    "type" : "text",
+                    "params" : {
+                      "css_class" : "text-center",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "value" : "Blog subscribers get email updates daily, weekly, or monthly. Automagically.",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_84874985960477361312217918900459388273",
+                    "label" : "Blog Email Subscription",
+                    "type" : "blog_subscribe",
+                    "params" : {
+                      "select_blog" : "default",
+                      "wrapping_html" : "",
+                      "overrideable" : false,
+                      "css_style" : "",
+                      "title" : "",
+                      "css_class" : "text-center padding10tb",
+                      "edit_form_link" : "<a href=\"#\" target=\"_blank\">Edit Subscription Form</a>",
+                      "response_message" : "Thanks for Subscribing!"
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        }, {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_110337365434686547073013252306738220508",
+            "label" : "Page Center",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "page-center",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : "<div class=\"social-media\">{{ html }}</div>"
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 6,
+                "name" : "wizard_module_271670442228830921268242371272532381213",
+                "label" : "Rich Text",
+                "type" : "rich_text",
+                "params" : {
+                  "css_class" : "social-tagline",
+                  "html" : "<span>Like what you see? Tell the world.</span>",
+                  "overrideable" : true,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "6" : {
+                "x" : 6,
+                "w" : 6,
+                "name" : "wizard_module_129136519667834323267764013821495759667",
+                "label" : "Social Sharing Bar",
+                "type" : "raw_jinja",
+                "params" : {
+                  "overrideable" : false,
+                  "value" : "<div class=\"social-share-data\">\n        <a class=\"twitter-share-button\" data-lang=\"en\" data-related=\n        \"YOUR_COMPANY_HERE\" data-url=\"{{ content.absolute_url }}\" data-via=\n        \"YOUR_TWITTER_HERE\" href=\"https://twitter.com/share\">Tweet</a> <script>\n!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=\"https://platform.twitter.com/widgets.js\";fjs.parentNode.insertBefore(js,fjs);}}(document,\"script\",\"twitter-wjs\");\n        </script>\n        <div class=\"linked-in-share\" style=\"display:inline-block;\">\n            <script src=\"//platform.linkedin.com/in.js\" type=\"text/javascript\"></script> <script data-counter=\"right\" data-url=\"{{ content.absolute_url }}\"\n            type=\"IN/Share\"></script>\n        </div>\n        <div class=\"fb-like\" data-font=\"lucida grande\" data-href=\n        \"{{ content.absolute_url }}\" data-layout=\"button_count\"\n        data-show-faces=\"true\" data-width=\"450\"></div>\n        <div class=\"g-plusone\" data-size=\"medium\" data-width=\"300\" style=\n        \"display:inline-block;\"></div>\n<div id=\"fb-root\"></div><script>\n                    (function(d, s, id) {\n                                var js, fjs = d.getElementsByTagName(s)[0];\n                                if (d.getElementById(id)) return;\n                                js = d.createElement(s); js.id = id;\n                                js.src = \"//connect.facebook.net/en_US/all.js#xfbml=1&appId=158578010837062\";\n                                fjs.parentNode.insertBefore(js, fjs);\n                            }(document, 'script', 'facebook-jssdk'));\n\n        </script> <script type=\"text/javascript\">\n                    (function() {\n                            var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;\n                            po.src = 'https://apis.google.com/js/plusone.js';\n                            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);\n                            })();\n\n        </script>\n </div>"
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_338086994137475988783246143205568564254",
+        "label" : "Gray Bar",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "logo-bar-background",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : ""
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_1744402662472707058579642371401353224",
+            "label" : "Gray Bar Placeholder",
+            "type" : "rich_text",
+            "params" : {
+              "html" : "",
+              "overrideable" : true
+            },
+            "rows" : [ ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_40522443041224567569323226115510119777",
+        "label" : "Page Center, Content Wrapper",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "page-center content-wrapper padding40tb",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : ""
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_213101012143224091534707805577652064420",
+            "label" : "Main Content",
+            "type" : "cell",
+            "params" : {
+              "wrapping_html" : "",
+              "per_widget_wrapper_html" : "",
+              "value" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "css_class" : "main-content"
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_119180075433608449776139916352132445447",
+                "label" : "Main Content Header Group",
+                "type" : "cell",
+                "params" : {
+                  "wrapping_html" : "",
+                  "per_widget_wrapper_html" : "",
+                  "value" : "",
+                  "overrideable" : false,
+                  "css_style" : "",
+                  "css_class" : "text-center padding40tb"
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_177035009923937873776373844042976425847",
+                    "label" : "Main Content Header",
+                    "type" : "header",
+                    "params" : {
+                      "header_tag" : "h2",
+                      "overrideable" : true,
+                      "value" : "It's your HubTheme."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_308500919111008738607507648530811877664",
+                    "label" : "Main Content Sub-Header",
+                    "type" : "text",
+                    "params" : {
+                      "css_class" : "sub-headline",
+                      "overrideable" : true,
+                      "value" : "Do whatever your heart desires with it.",
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ {
+                  "x" : 0,
+                  "w" : 12,
+                  "name" : "wizard_module_188163111554198097047914584180740473320",
+                  "label" : "Rich Text",
+                  "type" : "rich_text",
+                  "params" : {
+                    "html" : "<h2>Something Powerful</h2>\n<h3>Tell The Reader More</h3>\n<p>The headline and subheader tells us what you're <a href=\"#\">offering</a>, and the form header closes the deal. Over here you can explain why your offer is so great it's worth filling out a form for.</p>\n<p>Remember:</p>\n<ul>\n    <li>Bullets are great</li>\n    <li>For spelling out <a href=\"#\">benefits</a> and</li>\n    <li>Turning visitors into leads.</li>\n</ul>",
+                    "overrideable" : true
+                  },
+                  "rows" : [ ],
+                  "rowMetaData" : [ ],
+                  "cells" : [ ],
+                  "cssId" : "",
+                  "cssClass" : "",
+                  "cssStyle" : "",
+                  "styles" : null,
+                  "widgets" : [ ]
+                } ]
+              }
+            }, {
+              "0" : {
+                "x" : 0,
+                "w" : 8,
+                "name" : "wizard_module_48810926065298654297844230699122992923",
+                "label" : "Service/Product Description",
+                "type" : "cell",
+                "params" : {
+                  "overrideable" : false
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_111906212358925591452367395813659308878",
+                    "label" : "Service Group",
+                    "type" : "cell",
+                    "params" : {
+                      "css_class" : "padding40tb service-group",
+                      "value" : "",
+                      "css_id" : "",
+                      "overrideable" : false,
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ {
+                      "0" : {
+                        "x" : 0,
+                        "w" : 3,
+                        "name" : "wizard_module_258646099888795286068265956084485505561",
+                        "label" : "Icon Module",
+                        "type" : "custom_widget",
+                        "params" : {
+                          "css_class" : "service-group-icon",
+                          "overrideable" : true,
+                          "widget_name" : "Icon Module",
+                          "css_style" : "",
+                          "wrapping_html" : ""
+                        },
+                        "rows" : [ ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      },
+                      "3" : {
+                        "x" : 3,
+                        "w" : 9,
+                        "name" : "wizard_module_258446483906221206539027360066813969950",
+                        "label" : "Module Group",
+                        "type" : "cell",
+                        "params" : {
+                          "overrideable" : false
+                        },
+                        "rows" : [ {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_292862464292239996107744507260778084412",
+                            "label" : "Service/Product Headline",
+                            "type" : "header",
+                            "params" : {
+                              "header_tag" : "h4",
+                              "css_class" : "accentColor1",
+                              "value" : "Every headline deserves a good home",
+                              "overrideable" : true,
+                              "css_style" : "",
+                              "wrapping_html" : ""
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        }, {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_80804572894177203626238119033569382288",
+                            "label" : "Service/Product Text",
+                            "type" : "rich_text",
+                            "params" : {
+                              "html" : "<span>And so does your marketing copy. Add a few compelling lines of text here and change it as your needs evolve. Customize the icon to the left using one of the 300+ icons in your HubSpot COS images library, or upload your own. You can change as much or as little as you like. Everything should be so easy.</span>",
+                              "overrideable" : true
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        } ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      }
+                    } ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_203813155532842630786356550986547334523",
+                    "label" : "Service/Product Group",
+                    "type" : "cell",
+                    "params" : {
+                      "css_class" : "padding40tb service-group",
+                      "value" : "",
+                      "css_id" : "",
+                      "overrideable" : false,
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ {
+                      "0" : {
+                        "x" : 0,
+                        "w" : 3,
+                        "name" : "wizard_module_213390691202895748265801787408237075504",
+                        "label" : "Icon Module",
+                        "type" : "custom_widget",
+                        "params" : {
+                          "css_class" : "service-group-icon",
+                          "overrideable" : true,
+                          "widget_name" : "Icon Module",
+                          "css_style" : "",
+                          "wrapping_html" : ""
+                        },
+                        "rows" : [ ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      },
+                      "3" : {
+                        "x" : 3,
+                        "w" : 9,
+                        "name" : "wizard_module_314362319239346759560590558007668236901",
+                        "label" : "Module Group",
+                        "type" : "cell",
+                        "params" : {
+                          "overrideable" : false
+                        },
+                        "rows" : [ {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_94209185307031848542250514397788768751",
+                            "label" : "Service/Product Headline",
+                            "type" : "header",
+                            "params" : {
+                              "header_tag" : "h4",
+                              "css_class" : "accentColor1",
+                              "value" : "Every headline deserves a good home",
+                              "overrideable" : true,
+                              "css_style" : "",
+                              "wrapping_html" : ""
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        }, {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_318600371369544926012476502402109355821",
+                            "label" : "Service/Product Text",
+                            "type" : "rich_text",
+                            "params" : {
+                              "html" : "<span>And so does your marketing copy. Add a few compelling lines of text here and change it as your needs evolve. Customize the icon to the left using one of the 300+ icons in your HubSpot COS images library, or upload your own. You can change as much or as little as you like. Everything should be so easy.</span>",
+                              "overrideable" : true
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        } ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      }
+                    } ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "8" : {
+                "x" : 8,
+                "w" : 4,
+                "name" : "wizard_module_216526121706274169283443231005911896298",
+                "label" : "Testimonial",
+                "type" : "custom_widget",
+                "params" : {
+                  "css_class" : "padding40tb",
+                  "overrideable" : true,
+                  "widget_name" : "Testimonial",
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            }, {
+              "0" : {
+                "x" : 0,
+                "w" : 8,
+                "name" : "wizard_module_122220984776763256283455031909346738077",
+                "label" : "Service/Product Description",
+                "type" : "cell",
+                "params" : {
+                  "css_class" : "",
+                  "value" : "",
+                  "css_id" : "",
+                  "overrideable" : false,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_23485672331111257116261528690000275359",
+                    "label" : "Service/Product Group",
+                    "type" : "cell",
+                    "params" : {
+                      "css_class" : "padding40tb service-group",
+                      "value" : "",
+                      "css_id" : "",
+                      "overrideable" : false,
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ {
+                      "0" : {
+                        "x" : 0,
+                        "w" : 3,
+                        "name" : "wizard_module_208630924820118473272621186006925413759",
+                        "label" : "Icon Module",
+                        "type" : "custom_widget",
+                        "params" : {
+                          "css_class" : "service-group-icon",
+                          "overrideable" : true,
+                          "widget_name" : "Icon Module",
+                          "css_style" : "",
+                          "wrapping_html" : ""
+                        },
+                        "rows" : [ ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      },
+                      "3" : {
+                        "x" : 3,
+                        "w" : 9,
+                        "name" : "wizard_module_332306110410968877140160679686687162301",
+                        "label" : "Module Group",
+                        "type" : "cell",
+                        "params" : {
+                          "overrideable" : false
+                        },
+                        "rows" : [ {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_39330421786311705231918688574640133573",
+                            "label" : "Product/service Headline",
+                            "type" : "header",
+                            "params" : {
+                              "header_tag" : "h4",
+                              "css_class" : "accentColor1",
+                              "value" : "Every headline deserves a good home",
+                              "overrideable" : true,
+                              "css_style" : "",
+                              "wrapping_html" : ""
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        }, {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_93380799864608152240420098105623699158",
+                            "label" : "Service/Product Text",
+                            "type" : "rich_text",
+                            "params" : {
+                              "html" : "<span>And so does your marketing copy. Add a few compelling lines of text here and change it as your needs evolve. Customize the icon to the left using one of the 300+ icons in your HubSpot COS images library, or upload your own. You can change as much or as little as you like. Everything should be so easy.</span>",
+                              "overrideable" : true
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        } ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      }
+                    } ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_336618162844669175597851390045586601497",
+                    "label" : "Service/Product Group",
+                    "type" : "cell",
+                    "params" : {
+                      "css_class" : "padding40tb service-group",
+                      "value" : "",
+                      "css_id" : "",
+                      "overrideable" : false,
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ {
+                      "0" : {
+                        "x" : 0,
+                        "w" : 3,
+                        "name" : "wizard_module_5774200863799991859692905250637317705",
+                        "label" : "Icon Module",
+                        "type" : "custom_widget",
+                        "params" : {
+                          "css_class" : "service-group-icon",
+                          "overrideable" : true,
+                          "widget_name" : "Icon Module",
+                          "css_style" : "",
+                          "wrapping_html" : ""
+                        },
+                        "rows" : [ ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      },
+                      "3" : {
+                        "x" : 3,
+                        "w" : 9,
+                        "name" : "wizard_module_242687042269245793741339425572477721674",
+                        "label" : "Module Group",
+                        "type" : "cell",
+                        "params" : {
+                          "overrideable" : false
+                        },
+                        "rows" : [ {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_46872386043144503195252905742405056714",
+                            "label" : "Product/service Headline",
+                            "type" : "header",
+                            "params" : {
+                              "header_tag" : "h4",
+                              "css_class" : "accentColor1",
+                              "value" : "Every headline deserves a good home",
+                              "overrideable" : true,
+                              "css_style" : "",
+                              "wrapping_html" : ""
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        }, {
+                          "0" : {
+                            "x" : 0,
+                            "w" : 12,
+                            "name" : "wizard_module_223439569209315611729652554628204844658",
+                            "label" : "Service/Product Text",
+                            "type" : "rich_text",
+                            "params" : {
+                              "html" : "<span>And so does your marketing copy. Add a few compelling lines of text here and change it as your needs evolve. Customize the icon to the left using one of the 300+ icons in your HubSpot COS images library, or upload your own. You can change as much or as little as you like. Everything should be so easy.</span>",
+                              "overrideable" : true
+                            },
+                            "rows" : [ ],
+                            "rowMetaData" : [ ],
+                            "cells" : [ ],
+                            "cssId" : "",
+                            "cssClass" : "",
+                            "cssStyle" : "",
+                            "styles" : null,
+                            "widgets" : [ ]
+                          }
+                        } ],
+                        "rowMetaData" : [ ],
+                        "cells" : [ ],
+                        "cssId" : "",
+                        "cssClass" : "",
+                        "cssStyle" : "",
+                        "styles" : null,
+                        "widgets" : [ ]
+                      }
+                    } ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "8" : {
+                "x" : 8,
+                "w" : 4,
+                "name" : "wizard_module_227324477624730085957883524957912521352",
+                "label" : "Testimonial",
+                "type" : "custom_widget",
+                "params" : {
+                  "css_class" : "padding40tb",
+                  "overrideable" : true,
+                  "widget_name" : "Testimonial",
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ {
+              "x" : 0,
+              "w" : 12,
+              "name" : "wizard_module_2535974966810267615881670981613672889",
+              "label" : "Rich Text",
+              "type" : "rich_text",
+              "params" : {
+                "html" : "<h2>Something Powerful</h2>\n<h3>Tell The Reader More</h3>\n<p>The headline and subheader tells us what you're <a href=\"#\">offering</a>, and the form header closes the deal. Over here you can explain why your offer is so great it's worth filling out a form for.</p>\n<p>Remember:</p>\n<ul>\n    <li>Bullets are great</li>\n    <li>For spelling out <a href=\"#\">benefits</a> and</li>\n    <li>Turning visitors into leads.</li>\n</ul>",
+                "overrideable" : true
+              },
+              "rows" : [ ],
+              "rowMetaData" : [ ],
+              "cells" : [ ],
+              "cssId" : "",
+              "cssClass" : "",
+              "cssStyle" : "",
+              "styles" : null,
+              "widgets" : [ ]
+            } ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_178228733042585935876227011138281694242",
+        "label" : "Image Background",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : "<div id=\"offer-background-image\">{{ html }}</div>"
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_222446983317193530248832095271880641818",
+            "label" : "Page Center",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "page-center padding40tb",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 8,
+                "name" : "wizard_module_265436963644373140854824277340059469177",
+                "label" : "Module Group",
+                "type" : "cell",
+                "params" : {
+                  "css_class" : "",
+                  "value" : "",
+                  "css_id" : "",
+                  "overrideable" : false,
+                  "css_style" : "",
+                  "wrapping_html" : ""
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_198715391600716286341419709398384069251",
+                    "label" : "Offer Image",
+                    "type" : "linked_image",
+                    "params" : {
+                      "src" : "https://static.hsappstatic.net/content_shared_assets/static-1.4021/img/offer-image.jpg",
+                      "wrapping_html" : "",
+                      "link" : "",
+                      "css_style" : "",
+                      "width" : "950",
+                      "css_class" : "offer-image",
+                      "alt" : "offer-image.jpg",
+                      "overrideable" : true,
+                      "open_in_new_tab" : false,
+                      "height" : "378"
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_258632799536514273442939616203852635114",
+                    "label" : "Offer Headline",
+                    "type" : "header",
+                    "params" : {
+                      "header_tag" : "h1",
+                      "overrideable" : true,
+                      "value" : "It's time to make your move."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_223992567163414366643261755440909377260",
+                    "label" : "Offer Sub-Headline",
+                    "type" : "header",
+                    "params" : {
+                      "header_tag" : "h3",
+                      "overrideable" : true,
+                      "value" : "If we've made it this far down the home page of your website, we're ready to consider filling out a form. Make us an offer we can't refuse."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              },
+              "8" : {
+                "x" : 8,
+                "w" : 4,
+                "name" : "wizard_module_22312753027303464602034909633675201773",
+                "label" : "Form",
+                "type" : "form",
+                "params" : {
+                  "overrideable" : true
+                },
+                "rows" : [ ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "wizard_module_177748684492867829978754229467586758953",
+        "label" : "F.A.Q. Background",
+        "type" : "cell",
+        "params" : {
+          "css_class" : "faq-background",
+          "value" : "",
+          "css_id" : "",
+          "overrideable" : false,
+          "css_style" : "",
+          "wrapping_html" : ""
+        },
+        "rows" : [ {
+          "0" : {
+            "x" : 0,
+            "w" : 12,
+            "name" : "wizard_module_194902223319068775480826420829115088296",
+            "label" : "Page Center",
+            "type" : "cell",
+            "params" : {
+              "css_class" : "page-center padding60tb",
+              "value" : "",
+              "css_id" : "",
+              "overrideable" : false,
+              "css_style" : "",
+              "wrapping_html" : ""
+            },
+            "rows" : [ {
+              "0" : {
+                "x" : 0,
+                "w" : 12,
+                "name" : "wizard_module_109432614415804309296777815994433463418",
+                "label" : "Main Content",
+                "type" : "cell",
+                "params" : {
+                  "overrideable" : false
+                },
+                "rows" : [ {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 12,
+                    "name" : "wizard_module_276340371978297060338111154953607904967",
+                    "label" : "Frequently Asked Questions",
+                    "type" : "header",
+                    "params" : {
+                      "header_tag" : "h2",
+                      "css_class" : "text-center padding20tb",
+                      "value" : "Frequently Asked Questions",
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : ""
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 6,
+                    "name" : "wizard_module_304657405736514432011566396563291226600",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  },
+                  "6" : {
+                    "x" : 6,
+                    "w" : 6,
+                    "name" : "wizard_module_233410659770751184021703907728173928085",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 6,
+                    "name" : "wizard_module_314727209698745234683628513094443664477",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  },
+                  "6" : {
+                    "x" : 6,
+                    "w" : 6,
+                    "name" : "wizard_module_331969273487070186206211587190044617049",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                }, {
+                  "0" : {
+                    "x" : 0,
+                    "w" : 6,
+                    "name" : "wizard_module_197304600676125798551358567791214479239",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  },
+                  "6" : {
+                    "x" : 6,
+                    "w" : 6,
+                    "name" : "wizard_module_212812934654766624526904147428605821385",
+                    "label" : "FAQ Module",
+                    "type" : "custom_widget",
+                    "params" : {
+                      "html" : "",
+                      "overrideable" : true,
+                      "css_style" : "",
+                      "wrapping_html" : "",
+                      "css_class" : "",
+                      "faq_question" : "Can I ask you a question?",
+                      "widget_name" : "FAQ Module",
+                      "faq_answer" : "Use the FAQ section of your site to answer those routine questions that always come up and need to be answered. This is a great way to tell us more about what you can offer, fill in some details that might intrigue us, and show us how knowledgeable and helpful you can be."
+                    },
+                    "rows" : [ ],
+                    "rowMetaData" : [ ],
+                    "cells" : [ ],
+                    "cssId" : "",
+                    "cssClass" : "",
+                    "cssStyle" : "",
+                    "styles" : null,
+                    "widgets" : [ ]
+                  }
+                } ],
+                "rowMetaData" : [ ],
+                "cells" : [ ],
+                "cssId" : "",
+                "cssClass" : "",
+                "cssStyle" : "",
+                "styles" : null,
+                "widgets" : [ ]
+              }
+            } ],
+            "rowMetaData" : [ ],
+            "cells" : [ ],
+            "cssId" : "",
+            "cssClass" : "",
+            "cssStyle" : "",
+            "styles" : null,
+            "widgets" : [ ]
+          }
+        } ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "",
+        "label" : "",
+        "type" : "section_delimiter",
+        "params" : { },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    }, {
+      "0" : {
+        "x" : 0,
+        "w" : 12,
+        "name" : "hubtheme Theme/Footer",
+        "label" : "hubtheme Theme/Footer",
+        "type" : "global_group",
+        "params" : {
+          "path" : "/Global content/Global Groups/hubtheme Theme/hubtheme Theme/Footer.template.json",
+          "overrideable" : false
+        },
+        "rows" : [ ],
+        "rowMetaData" : [ ],
+        "cells" : [ ],
+        "cssId" : "",
+        "cssClass" : "",
+        "cssStyle" : "",
+        "styles" : null,
+        "widgets" : [ ]
+      }
+    } ],
+    "rowMetaData" : [ ],
+    "cells" : [ ],
+    "cssId" : "",
+    "cssClass" : "",
+    "cssStyle" : "",
+    "styles" : null,
+    "widgets" : [ ]
+  }
+}

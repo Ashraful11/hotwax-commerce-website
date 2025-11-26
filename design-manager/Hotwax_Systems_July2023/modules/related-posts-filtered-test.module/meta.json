@@ -1,0 +1,13 @@
+{
+  "label": "Related Posts Filtered (TEST)",
+  "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+  "icon": "../../Nixon/images/module-icons/blog-listings.svg",
+  "is_available_for_new_content": true,
+  "smart_type": "NOT_SMART",
+  "module_id": 99999999,
+  "content_tags": [],
+  "css_assets": [],
+  "external_js": [],
+  "js_assets": [],
+  "other_assets": []
+}

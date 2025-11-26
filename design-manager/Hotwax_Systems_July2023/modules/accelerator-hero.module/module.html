@@ -1,0 +1,123 @@
+<section class="ha_hero">
+  <div class="ha_hero_inr page-center">
+    <div class="ha_hero_content">
+      {% if module.headline %}
+        <h1 class="ha_hero_headline">{{ module.headline }}</h1>
+      {% endif %}
+
+      {% if module.subheadline %}
+        <p class="ha_hero_subheadline">{{ module.subheadline }}</p>
+      {% endif %}
+
+      <div class="ha_hero_buttons">
+        {% if module.primary_button_text %}
+          {% set primary_href = module.primary_button_link.url.href %}
+          {% if module.primary_button_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set primary_href = "mailto:" + primary_href %}
+          {% endif %}
+          <a href="{{ primary_href }}"
+             class="ha_hero_btn ha_hero_btn--primary"
+             style="background-color: {{ module.primary_button_color.color }};"
+             {% if module.primary_button_link.open_in_new_tab %}target="_blank"{% endif %}
+             {% if module.primary_button_link.no_follow %}rel="nofollow"{% endif %}>
+            {{ module.primary_button_text }}
+          </a>
+        {% endif %}
+
+        {% if module.secondary_button_text %}
+          {% set secondary_href = module.secondary_button_link.url.href %}
+          {% if module.secondary_button_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set secondary_href = "mailto:" + secondary_href %}
+          {% endif %}
+          <a href="{{ secondary_href }}"
+             class="ha_hero_btn ha_hero_btn--secondary"
+             {% if module.secondary_button_link.open_in_new_tab %}target="_blank"{% endif %}
+             {% if module.secondary_button_link.no_follow %}rel="nofollow"{% endif %}>
+            {{ module.secondary_button_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ha_hero_visual">
+      <div class="ha_hero_dashboard">
+        {% if module.main_image.src %}
+          <img src="{{ module.main_image.src }}"
+               alt="{{ module.main_image.alt }}"
+               class="ha_hero_main_img"
+               loading="{{ module.main_image.loading }}">
+        {% endif %}
+
+        {% if module.floating_image_1.src %}
+          <img src="{{ module.floating_image_1.src }}"
+               alt="{{ module.floating_image_1.alt }}"
+               class="ha_hero_float ha_hero_float--1"
+               data-parallax-speed="0.15"
+               loading="{{ module.floating_image_1.loading }}">
+        {% endif %}
+
+        {% if module.floating_image_2.src %}
+          <img src="{{ module.floating_image_2.src }}"
+               alt="{{ module.floating_image_2.alt }}"
+               class="ha_hero_float ha_hero_float--2"
+               data-parallax-speed="-0.15"
+               loading="{{ module.floating_image_2.loading }}">
+        {% endif %}
+
+        {% if module.floating_image_3.src %}
+          <img src="{{ module.floating_image_3.src }}"
+               alt="{{ module.floating_image_3.alt }}"
+               class="ha_hero_float ha_hero_float--3"
+               data-parallax-speed="0.15"
+               loading="{{ module.floating_image_3.loading }}">
+        {% endif %}
+
+        {% if module.floating_image_4.src %}
+          <img src="{{ module.floating_image_4.src }}"
+               alt="{{ module.floating_image_4.alt }}"
+               class="ha_hero_float ha_hero_float--4"
+               data-parallax-speed="-0.15"
+               loading="{{ module.floating_image_4.loading }}">
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if module.enable_parallax %}
+{% require_js %}
+<script>
+(function() {
+  var heroSection = document.querySelector('.ha_hero');
+  var floatingImages = document.querySelectorAll('.ha_hero_float');
+  var rafId = null;
+  var ticking = false;
+
+  function updateParallax() {
+    var scrollY = window.scrollY || window.pageYOffset;
+    var heroRect = heroSection.getBoundingClientRect();
+    var heroTop = heroRect.top + scrollY;
+    var scrollProgress = scrollY - heroTop + window.innerHeight / 2;
+
+    floatingImages.forEach(function(img) {
+      var speed = parseFloat(img.getAttribute('data-parallax-speed')) || 0;
+      var offset = scrollProgress * speed * 0.5;
+      img.style.transform = 'translate3d(0, ' + offset + 'px, 0)';
+    });
+
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      rafId = window.requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateParallax();
+})();
+</script>
+{% end_require_js %}
+{% endif %}

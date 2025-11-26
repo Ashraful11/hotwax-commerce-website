@@ -1,0 +1,533 @@
+<section class="ha_builder">
+  <div class="ha_builder_inr page-center">
+    <div class="ha_builder_header">
+      {% if module.eyebrow_text %}
+        <p class="ha_builder_eyebrow">{{ module.eyebrow_text }}</p>
+      {% endif %}
+      {% if module.headline %}
+        <h2 class="ha_builder_headline">{{ module.headline }}</h2>
+      {% endif %}
+      {% if module.description %}
+        <p class="ha_builder_desc">{{ module.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="ha_builder_container"
+         data-products='{{ module.products|tojson }}'
+         data-features='{{ module.features|tojson }}'
+         data-card-title="{{ module.card_title }}"
+         data-card-subtitle="{{ module.card_subtitle }}"
+         data-deploy-text="{{ module.deploy_button_text }}"
+         data-deploying-text="{{ module.deploying_text }}"
+         data-desktop-url="{{ module.desktop_url }}"
+         data-show-badge="{{ module.show_badge }}"
+         data-badge-text="{{ module.badge_text }}">
+
+      <!-- Desktop SVG View -->
+      <div class="ha_builder_desktop">
+        <svg class="ha_builder_svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet">
+          <!-- Connection lines will be drawn by JS -->
+          <g class="ha_builder_lines"></g>
+
+          <!-- Left Card -->
+          <foreignObject x="20" y="50" width="280" height="400">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="ha_builder_card_wrap">
+              <div class="ha_builder_card">
+                <div class="ha_builder_card_dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <p class="ha_builder_card_subtitle">{{ module.card_subtitle }}</p>
+                <h3 class="ha_builder_card_title">{{ module.card_title }}</h3>
+
+                <div class="ha_builder_products">
+                  {% for product in module.products %}
+                    <button class="ha_builder_product{% if product.default_selected %} ha_builder_product--active{% endif %}"
+                            data-product-index="{{ loop.index0 }}"
+                            data-product="{{ product.product_name }}"
+                            data-connected="{{ product.connected_features }}">
+                      <span>{{ product.product_name }}</span>
+                      <svg class="ha_builder_check" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </button>
+                  {% endfor %}
+                </div>
+
+                <button class="ha_builder_deploy">
+                  <span class="ha_builder_deploy_text">{{ module.deploy_button_text }}</span>
+                  <svg class="ha_builder_deploy_spinner" fill="none" viewBox="0 0 24 24">
+                    <circle class="ha_builder_spinner_bg" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="ha_builder_spinner_fg" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- Product Nodes (Middle-Left) -->
+          <g class="ha_builder_product_nodes">
+            {% for product in module.products %}
+              {% set yPos = 180 + (loop.index0 * 70) %}
+              <g class="ha_builder_product_node{% if product.default_selected %} ha_builder_product_node--active{% endif %}"
+                 data-product-index="{{ loop.index0 }}"
+                 data-product="{{ product.product_name }}"
+                 data-connected="{{ product.connected_features }}">
+                <rect x="300" y="{{ yPos - 18 }}" width="140" height="36" rx="18" class="ha_builder_node_bg"/>
+                <text x="370" y="{{ yPos + 5 }}" text-anchor="middle" class="ha_builder_node_text">{{ product.product_name }}</text>
+              </g>
+            {% endfor %}
+          </g>
+
+          <!-- Feature Nodes (Middle-Right) -->
+          <g class="ha_builder_feature_nodes">
+            {% for feature in module.features %}
+              {% set yPos = 150 + (loop.index0 * 50) %}
+              <g class="ha_builder_feature_node" data-feature="{{ feature.feature_name }}">
+                <rect x="515" y="{{ yPos - 16 }}" width="120" height="32" rx="16" class="ha_builder_node_bg"/>
+                <text x="575" y="{{ yPos + 4 }}" text-anchor="middle" class="ha_builder_node_text">{{ feature.feature_name }}</text>
+              </g>
+            {% endfor %}
+          </g>
+
+          <!-- Right Desktop Mockup -->
+          <foreignObject x="700" y="40" width="460" height="420">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="ha_builder_mockup_wrap">
+              <div class="ha_builder_mockup_inner">
+                <div class="ha_builder_mockup_bar">
+                  <div class="ha_builder_mockup_dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="ha_builder_mockup_url">{{ module.desktop_url }}</div>
+                </div>
+                <div class="ha_builder_mockup_content">
+                  <div class="ha_builder_mockup_sidebar">
+                    <div class="ha_builder_sidebar_item"></div>
+                    <div class="ha_builder_sidebar_item"></div>
+                    <div class="ha_builder_sidebar_item ha_builder_sidebar_item--active"></div>
+                    <div class="ha_builder_sidebar_item"></div>
+                  </div>
+                  <div class="ha_builder_mockup_main">
+                    <div class="ha_builder_mockup_header">
+                      <h4>Deployment Status</h4>
+                      <span class="ha_builder_status">Ready</span>
+                    </div>
+                    <div class="ha_builder_notifications">
+                      <div class="ha_builder_placeholder">Click Deploy Stack to activate</div>
+                    </div>
+                    <div class="ha_builder_stats">
+                      <div class="ha_builder_stat">
+                        <span class="ha_builder_stat_value">0</span>
+                        <span class="ha_builder_stat_label">Products</span>
+                      </div>
+                      <div class="ha_builder_stat">
+                        <span class="ha_builder_stat_value">0</span>
+                        <span class="ha_builder_stat_label">Features</span>
+                      </div>
+                      <div class="ha_builder_stat">
+                        <span class="ha_builder_stat_value">0%</span>
+                        <span class="ha_builder_stat_label">Coverage</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+
+      <!-- Mobile Fallback -->
+      <div class="ha_builder_mobile">
+        <div class="ha_builder_card">
+          <div class="ha_builder_card_dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="ha_builder_card_subtitle">{{ module.card_subtitle }}</p>
+          <h3 class="ha_builder_card_title">{{ module.card_title }}</h3>
+
+          <div class="ha_builder_products">
+            {% for product in module.products %}
+              <button class="ha_builder_product{% if product.default_selected %} ha_builder_product--active{% endif %}"
+                      data-product-index="{{ loop.index0 }}"
+                      data-product="{{ product.product_name }}"
+                      data-connected="{{ product.connected_features }}">
+                <span>{{ product.product_name }}</span>
+                <svg class="ha_builder_check" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            {% endfor %}
+          </div>
+
+          <button class="ha_builder_deploy">
+            <span class="ha_builder_deploy_text">{{ module.deploy_button_text }}</span>
+            <svg class="ha_builder_deploy_spinner" fill="none" viewBox="0 0 24 24">
+              <circle class="ha_builder_spinner_bg" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="ha_builder_spinner_fg" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ha_builder_mockup_mobile">
+          <div class="ha_builder_mockup_inner">
+            <div class="ha_builder_mockup_bar">
+              <div class="ha_builder_mockup_dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="ha_builder_mockup_url">{{ module.desktop_url }}</div>
+            </div>
+            <div class="ha_builder_mockup_content">
+              <div class="ha_builder_mockup_main">
+                <div class="ha_builder_mockup_header">
+                  <h4>Deployment Status</h4>
+                  <span class="ha_builder_status">Ready</span>
+                </div>
+                <div class="ha_builder_notifications">
+                  <div class="ha_builder_placeholder">Click Deploy Stack to activate</div>
+                </div>
+                <div class="ha_builder_stats">
+                  <div class="ha_builder_stat">
+                    <span class="ha_builder_stat_value">0</span>
+                    <span class="ha_builder_stat_label">Products</span>
+                  </div>
+                  <div class="ha_builder_stat">
+                    <span class="ha_builder_stat_value">0</span>
+                    <span class="ha_builder_stat_label">Features</span>
+                  </div>
+                  <div class="ha_builder_stat">
+                    <span class="ha_builder_stat_value">0%</span>
+                    <span class="ha_builder_stat_label">Coverage</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% if module.show_badge %}
+        <div class="ha_builder_badge" style="display: none;">
+          <svg class="ha_builder_badge_icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>{{ module.badge_text }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% require_js %}
+<script>
+(function() {
+  var containers = document.querySelectorAll('.ha_builder_container');
+
+  containers.forEach(function(container) {
+    var products = [];
+    var features = [];
+    try {
+      products = JSON.parse(container.dataset.products || '[]');
+      features = JSON.parse(container.dataset.features || '[]');
+    } catch(e) {
+      products = [];
+      features = [];
+    }
+
+    var cardTitle = container.dataset.cardTitle;
+    var cardSubtitle = container.dataset.cardSubtitle;
+    var deployText = container.dataset.deployText;
+    var deployingText = container.dataset.deployingText;
+    var showBadge = container.dataset.showBadge === 'true';
+
+    var selectedProducts = new Set();
+    var isDeploying = false;
+
+    // Initialize selected products
+    products.forEach(function(p, index) {
+      if (p.default_selected) {
+        selectedProducts.add(index);
+      }
+    });
+
+    // Get elements
+    var productButtons = container.querySelectorAll('.ha_builder_product');
+    var productNodes = container.querySelectorAll('.ha_builder_product_node');
+    var featureNodes = container.querySelectorAll('.ha_builder_feature_node');
+    var deployButtons = container.querySelectorAll('.ha_builder_deploy');
+    var titleElements = container.querySelectorAll('.ha_builder_card_title');
+    var subtitleElements = container.querySelectorAll('.ha_builder_card_subtitle');
+    var badge = container.querySelector('.ha_builder_badge');
+    var statusElements = container.querySelectorAll('.ha_builder_status');
+    var notificationsContainers = container.querySelectorAll('.ha_builder_notifications');
+    var statsElements = container.querySelectorAll('.ha_builder_stat_value');
+    var linesGroup = container.querySelector('.ha_builder_lines');
+
+    // Get curved path between two points
+    function getCurvedPath(x1, y1, x2, y2, curveRadius) {
+      curveRadius = curveRadius || 12;
+      var midX = x1 + (x2 - x1) / 2;
+      if (y1 === y2) {
+        return 'M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2;
+      }
+      var goingDown = y2 > y1;
+      var r = curveRadius;
+      var yOffset1 = goingDown ? r : -r;
+      var yOffset2 = goingDown ? r : -r;
+      return 'M ' + x1 + ' ' + y1 +
+             ' L ' + (midX - r) + ' ' + y1 +
+             ' Q ' + midX + ' ' + y1 + ' ' + midX + ' ' + (y1 + yOffset1) +
+             ' L ' + midX + ' ' + (y2 - yOffset2) +
+             ' Q ' + midX + ' ' + y2 + ' ' + (midX + r) + ' ' + y2 +
+             ' L ' + x2 + ' ' + y2;
+    }
+
+    function toggleProduct(index) {
+      if (selectedProducts.has(index)) {
+        selectedProducts.delete(index);
+      } else {
+        selectedProducts.add(index);
+      }
+      updateUI();
+    }
+
+    function getActiveFeatures() {
+      var activeFeatures = new Set();
+      selectedProducts.forEach(function(idx) {
+        var product = products[idx];
+        if (product && product.connected_features) {
+          product.connected_features.split(',').forEach(function(f) {
+            activeFeatures.add(f.trim());
+          });
+        }
+      });
+      return activeFeatures;
+    }
+
+    function drawLines() {
+      if (!linesGroup) return;
+      linesGroup.innerHTML = '';
+
+      var activeFeatures = getActiveFeatures();
+      var cardRightX = 300;
+      var desktopLeftX = 700;
+
+      // Lines from card to selected products
+      selectedProducts.forEach(function(idx) {
+        var yPos = 180 + (idx * 70);
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', getCurvedPath(cardRightX, 260, 300, yPos, 15));
+        path.setAttribute('stroke', '#000');
+        path.setAttribute('stroke-width', '1.5');
+        path.setAttribute('fill', 'none');
+        path.classList.add('ha_builder_line');
+        linesGroup.appendChild(path);
+      });
+
+      // Lines from products to features
+      products.forEach(function(product, pIdx) {
+        var isSelected = selectedProducts.has(pIdx);
+        var productY = 180 + (pIdx * 70);
+
+        if (product.connected_features) {
+          product.connected_features.split(',').forEach(function(featureName) {
+            featureName = featureName.trim();
+            features.forEach(function(feature, fIdx) {
+              if (feature.feature_name === featureName) {
+                var featureY = 150 + (fIdx * 50);
+                var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', getCurvedPath(440, productY, 515, featureY, 12));
+                path.setAttribute('stroke', isSelected ? '#000' : '#e5e7eb');
+                path.setAttribute('stroke-width', isSelected ? '1.5' : '1');
+                path.setAttribute('fill', 'none');
+                path.classList.add('ha_builder_line');
+                linesGroup.appendChild(path);
+              }
+            });
+          });
+        }
+      });
+
+      // Lines from active features to desktop
+      features.forEach(function(feature, fIdx) {
+        var featureY = 150 + (fIdx * 50);
+        var isActive = activeFeatures.has(feature.feature_name);
+        if (isActive) {
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', getCurvedPath(635, featureY, desktopLeftX, 250, 15));
+          path.setAttribute('stroke', '#000');
+          path.setAttribute('stroke-width', '1.5');
+          path.setAttribute('fill', 'none');
+          path.classList.add('ha_builder_line');
+          linesGroup.appendChild(path);
+        }
+      });
+    }
+
+    function updateUI() {
+      var activeFeatures = getActiveFeatures();
+
+      // Update product buttons
+      productButtons.forEach(function(btn) {
+        var idx = parseInt(btn.dataset.productIndex);
+        if (selectedProducts.has(idx)) {
+          btn.classList.add('ha_builder_product--active');
+        } else {
+          btn.classList.remove('ha_builder_product--active');
+        }
+      });
+
+      // Update product nodes
+      productNodes.forEach(function(node) {
+        var idx = parseInt(node.dataset.productIndex);
+        if (selectedProducts.has(idx)) {
+          node.classList.add('ha_builder_product_node--active');
+        } else {
+          node.classList.remove('ha_builder_product_node--active');
+        }
+      });
+
+      // Update feature nodes
+      featureNodes.forEach(function(node) {
+        var featureName = node.dataset.feature;
+        if (activeFeatures.has(featureName)) {
+          node.classList.add('ha_builder_feature_node--active');
+        } else {
+          node.classList.remove('ha_builder_feature_node--active');
+        }
+      });
+
+      // Update card title/subtitle
+      var allSelected = selectedProducts.size === products.length;
+      var selectedArray = Array.from(selectedProducts);
+
+      if (allSelected && products.length > 0) {
+        titleElements.forEach(function(el) { el.textContent = cardTitle; });
+        subtitleElements.forEach(function(el) { el.textContent = cardSubtitle; });
+      } else if (selectedProducts.size === 1) {
+        var product = products[selectedArray[0]];
+        if (product) {
+          titleElements.forEach(function(el) { el.textContent = product.product_name; });
+          subtitleElements.forEach(function(el) { el.textContent = product.product_subtitle || ''; });
+        }
+      } else if (selectedProducts.size > 1) {
+        titleElements.forEach(function(el) { el.textContent = 'Custom Stack'; });
+        subtitleElements.forEach(function(el) { el.textContent = selectedProducts.size + ' Products Selected'; });
+      } else {
+        titleElements.forEach(function(el) { el.textContent = 'Build Your Stack'; });
+        subtitleElements.forEach(function(el) { el.textContent = 'Select Products'; });
+      }
+
+      // Update deploy button
+      deployButtons.forEach(function(btn) {
+        btn.disabled = selectedProducts.size === 0 || isDeploying;
+        if (selectedProducts.size === 0) {
+          btn.classList.add('ha_builder_deploy--disabled');
+        } else {
+          btn.classList.remove('ha_builder_deploy--disabled');
+        }
+      });
+
+      // Update badge
+      if (badge && showBadge) {
+        badge.style.display = allSelected && products.length > 0 ? 'inline-flex' : 'none';
+      }
+
+      // Update stats
+      var featureCount = activeFeatures.size;
+      var coverage = products.length > 0 ? Math.round(selectedProducts.size / products.length * 100) : 0;
+
+      var allStats = container.querySelectorAll('.ha_builder_stats');
+      allStats.forEach(function(statsContainer) {
+        var vals = statsContainer.querySelectorAll('.ha_builder_stat_value');
+        if (vals.length >= 3) {
+          vals[0].textContent = selectedProducts.size;
+          vals[1].textContent = featureCount;
+          vals[2].textContent = coverage + '%';
+        }
+      });
+
+      // Draw connection lines
+      drawLines();
+    }
+
+    function deploy() {
+      if (selectedProducts.size === 0 || isDeploying) return;
+
+      isDeploying = true;
+      deployButtons.forEach(function(btn) {
+        btn.classList.add('ha_builder_deploy--loading');
+        var textEl = btn.querySelector('.ha_builder_deploy_text');
+        if (textEl) textEl.textContent = deployingText;
+      });
+
+      setTimeout(function() {
+        isDeploying = false;
+        deployButtons.forEach(function(btn) {
+          btn.classList.remove('ha_builder_deploy--loading');
+          var textEl = btn.querySelector('.ha_builder_deploy_text');
+          if (textEl) textEl.textContent = deployText;
+        });
+
+        notificationsContainers.forEach(function(nc) {
+          var html = '';
+          selectedProducts.forEach(function(idx) {
+            var product = products[idx];
+            if (product) {
+              html += '<div class="ha_builder_notification">' +
+                '<div class="ha_builder_notification_icon">' +
+                '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>' +
+                '</div>' +
+                '<div class="ha_builder_notification_content">' +
+                '<p class="ha_builder_notification_title">' + (product.notification_title || product.product_name + ' Ready') + '</p>' +
+                '<p class="ha_builder_notification_body">' + (product.notification_body || 'Deployed successfully') + '</p>' +
+                '</div></div>';
+            }
+          });
+          nc.innerHTML = html;
+        });
+
+        statusElements.forEach(function(el) {
+          el.textContent = 'Deployed';
+          el.classList.add('ha_builder_status--deployed');
+        });
+
+        setTimeout(function() {
+          notificationsContainers.forEach(function(nc) {
+            nc.innerHTML = '<div class="ha_builder_placeholder">Click Deploy Stack to activate</div>';
+          });
+          statusElements.forEach(function(el) {
+            el.textContent = 'Ready';
+            el.classList.remove('ha_builder_status--deployed');
+          });
+        }, 5000);
+      }, 600);
+    }
+
+    // Event listeners for product buttons
+    productButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var idx = parseInt(this.dataset.productIndex);
+        toggleProduct(idx);
+      });
+    });
+
+    // Event listeners for product nodes (SVG)
+    productNodes.forEach(function(node) {
+      node.style.cursor = 'pointer';
+      node.addEventListener('click', function() {
+        var idx = parseInt(this.dataset.productIndex);
+        toggleProduct(idx);
+      });
+    });
+
+    // Event listeners for deploy buttons
+    deployButtons.forEach(function(btn) {
+      btn.addEventListener('click', deploy);
+    });
+
+    // Initial update
+    updateUI();
+  });
+})();
+</script>
+{% end_require_js %}

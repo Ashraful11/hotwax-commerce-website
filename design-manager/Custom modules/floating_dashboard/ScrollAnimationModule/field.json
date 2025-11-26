@@ -1,0 +1,225 @@
+[
+  {
+    "name": "module_title",
+    "label": "Module Title",
+    "required": false,
+    "locked": false,
+    "type": "text",
+    "default": "Amazing Feature"
+  },
+  {
+    "name": "module_subtitle",
+    "label": "Module Subtitle",
+    "required": false,
+    "locked": false,
+    "type": "text", 
+    "default": "Discover what makes us different"
+  },
+  {
+    "name": "feature_image",
+    "label": "Feature Image",
+    "required": false,
+    "locked": false,
+    "type": "image",
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "Feature image"
+    }
+  },
+  {
+    "name": "description_text",
+    "label": "Description",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "default": "<p>Add your compelling description here that explains the value proposition.</p>"
+  },
+  {
+    "name": "cta_button",
+    "label": "Call-to-Action Button",
+    "required": false,
+    "locked": false,
+    "type": "cta",
+    "default": {
+      "url": {
+        "content_id": null,
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "name": "features_list",
+    "label": "Features List",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "name": "feature_icon",
+        "label": "Feature Icon",
+        "type": "icon",
+        "default": {
+          "name": "check",
+          "unicode": "f00c",
+          "type": "SOLID"
+        }
+      },
+      {
+        "name": "feature_title",
+        "label": "Feature Title",
+        "type": "text",
+        "default": "Feature Name"
+      },
+      {
+        "name": "feature_description",
+        "label": "Feature Description",
+        "type": "text",
+        "default": "Brief description of this feature"
+      }
+    ],
+    "default": [
+      {
+        "feature_title": "Easy Setup",
+        "feature_description": "Get started in minutes"
+      },
+      {
+        "feature_title": "Powerful Analytics",
+        "feature_description": "Track everything that matters"
+      },
+      {
+        "feature_title": "24/7 Support",
+        "feature_description": "We're here when you need us"
+      }
+    ]
+  },
+  {
+    "name": "layout_options",
+    "label": "Layout Options",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "name": "text_alignment",
+        "label": "Text Alignment",
+        "type": "choice",
+        "choices": [
+          ["left", "Left"],
+          ["center", "Center"],
+          ["right", "Right"]
+        ],
+        "default": "center"
+      },
+      {
+        "name": "image_position",
+        "label": "Image Position",
+        "type": "choice",
+        "choices": [
+          ["left", "Left"],
+          ["right", "Right"],
+          ["top", "Top"],
+          ["bottom", "Bottom"]
+        ],
+        "default": "top"
+      },
+      {
+        "name": "animation_style",
+        "label": "Animation Style",
+        "type": "choice",
+        "choices": [
+          ["fade-up", "Fade Up"],
+          ["slide-left", "Slide Left"],
+          ["slide-right", "Slide Right"],
+          ["scale", "Scale"],
+          ["rotate", "Rotate"],
+          ["none", "No Animation"]
+        ],
+        "default": "fade-up"
+      }
+    ]
+  },
+  {
+    "name": "styling_options",
+    "label": "Styling Options",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "name": "background_color",
+        "label": "Background Color",
+        "type": "color",
+        "default": {
+          "color": "#ffffff",
+          "opacity": 100
+        }
+      },
+      {
+        "name": "text_color",
+        "label": "Text Color",
+        "type": "color",
+        "default": {
+          "color": "#2c2c2c",
+          "opacity": 100
+        }
+      },
+      {
+        "name": "border_radius",
+        "label": "Border Radius (px)",
+        "type": "number",
+        "default": 12,
+        "min": 0,
+        "max": 50
+      },
+      {
+        "name": "padding",
+        "label": "Padding (px)",
+        "type": "number",
+        "default": 40,
+        "min": 0,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "name": "advanced_settings",
+    "label": "Advanced Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "name": "custom_css_class",
+        "label": "Custom CSS Class",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "animation_delay",
+        "label": "Animation Delay (ms)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 2000
+      },
+      {
+        "name": "animation_duration",
+        "label": "Animation Duration (ms)",
+        "type": "number",
+        "default": 600,
+        "min": 100,
+        "max": 2000
+      },
+      {
+        "name": "show_on_mobile",
+        "label": "Show on Mobile",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+]

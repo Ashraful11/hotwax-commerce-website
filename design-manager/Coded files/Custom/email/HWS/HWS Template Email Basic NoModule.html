@@ -1,0 +1,140 @@
+<!--
+  templateType: "email"
+  isAvailableForNewContent: true
+-->
+<!doctype html>
+<html>
+    <head>
+        <title>{% if content.html_title and content.html_title != '' %}{{ content.html_title }}{% else %}{{ content.body.subject }}{% endif %}</title>
+        {% if content.meta_description %}<meta name="description" content="{{ content.meta_description }}"/>{% endif %}
+
+        <style type="text/css" id="hs-inline-css">
+            /*<![CDATA[*/
+            /* everything in this style tag will be inlined onto matching elements */
+            
+                /* CLIENT-SPECIFIC STYLES */
+                body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+                table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+                img { -ms-interpolation-mode: bicubic; }
+                
+                /* RESET STYLES */
+                img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+                table { border-collapse: collapse !important; }
+                body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+                
+                /* iOS BLUE LINKS */
+                a[x-apple-data-detectors] {
+                    color: inherit !important;
+                    text-decoration: none !important;
+                    font-size: inherit !important;
+                    font-family: inherit !important;
+                    font-weight: inherit !important;
+                    line-height: inherit !important;
+                }
+                
+                a {
+                    color: #9f2d26;
+                }
+                
+                /* MOBILE STYLES */
+                @media screen and (max-width: 600px) {
+                  .img-max {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    height: auto !important;
+                  }
+                
+                  .max-width {
+                    max-width: 100% !important;
+                  }
+                
+                  .mobile-wrapper {
+                    width: 95% !important;
+                    max-width: 95% !important;
+                  }
+                
+                  .mobile-padding {
+                    padding-left: 5% !important;
+                    padding-right: 5% !important;
+                  }
+                }
+                
+                /* ANDROID CENTER FIX */
+                div[style*="margin: 16px 0;"] { margin: 0 !important; }
+
+            /*]]>*/
+        </style>
+    </head>
+    <body style="margin: 0 !important; padding: 0 !important; background-color: #dadada; font-family: 'Open Sans'; color:#4e4e4e;" bgcolor="#dadada">
+    
+    
+        <!-- HIDDEN PREHEADER TEXT -->
+        <div style="display: none; font-size: 1px; color: #fefefe; line-height: 1px; font-family: 'Open Sans', Helvetica, Arial, sans-serif; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+            {% text "preview_text" label="Preview Text <span class=help-text>This will be used as the preview text that displays in some email clients</span>", value="", no_wrapper=True %}
+        </div>
+
+        <!-- View as webpage link -->
+        {% if content.create_page %}
+            <div style="font-size: 10px; text-align: center; padding-top: 10px; padding-bottom: 10px;">
+                Not rendering correctly? View this email as a web page <a class="hubspot-mergetag" data-viewaswebpage="true" href="{{ view_as_page_url }}">here</a>.
+            </div>
+        {% endif %}
+
+
+        <!-- Insert body here -->
+        
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td align="center" valign="top" width="100%">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td style="background-color: #9f2d26; padding: 10px 20px; text-align: center;" bgcolor="#9f2d26">
+                                {% linked_image "logo_image" label="Logo", link="https://www.hotwaxsystems.com", alt="HotWax Systems", open_in_new_tab=True, src="//cdn2.hubspot.net/hubfs/2265943/HWS%20-%20Email%20Images/HotWax%20Systems%20-%20White.png", style="margin-bottom: -30px;", width="150" height="93" %}
+                            </td>
+                        </tr> 
+                        <tr>
+                            <td style="background-color: #ffffff;" bgcolor="#ffffff">
+                                <img src="//cdn2.hubspot.net/hubfs/2265943/HWS%20-%20Email%20Images/Wide-Transition-RedToWhite.png" alt="" style="margin-bottom: -5px !important;">
+                            </td>
+                        </tr>
+                        <tr style="background: #fff;" bgcolor="#fff">
+                            <td align="left" valign="top" style="font-family: 'Open Sans', Helvetica, Arial, sans-serif; padding: 0 20px 20px;;">
+                                {% rich_text "editor_intro" label="Editor's Intro", html="<h2 style='text-align: center; padding-top: 0;'>From the editor:</h2><p style='color: #4e4e4e; font-size: 16px; line-height: 24px;'>Nulla quis lorem ut libero malesuada feugiat. Donec rutrum congue leo eget malesuada. Donec rutrum congue leo eget malesuada. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quis lorem ut libero malesuada feugiat. Vivamus suscipit tortor eget felis porttitor volutpat. Curabitur aliquet quam id dui posuere blandit. Pellentesque in ipsum id orci porta dapibus. Curabitur aliquet quam id dui posuere blandit. Donec rutrum congue leo eget malesuada.</p>" %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #9f2d26; padding-top: 5px;"></td>
+                        </tr>
+                    </table>
+                                    </td>
+            </tr>
+            <tr>
+                <td align="center" height="100%" valign="top" width="100%" style="padding: 40px 15px;">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600"  class="mobile-wrapper">
+                        
+                        <tr>
+                            <!-- Office location information and unsubscribe links -->
+                            <td align="center" valign="top" style="padding: 0; font-family: Montrestat, Helvetica, Arial, sans-serif; color: #999999;">
+                                <p id="footer" style="text-align: center; font-size: 14px; line-height: 20px;">
+                                    {{ site_settings.company_name }}, {{ site_settings.company_street_address_1 }}, {% if site_settings.company_street_address_2 != '' %}{{ site_settings.company_street_address_2 }},&nbsp;{% endif %}
+                                    {{ site_settings.company_city }}, {{ site_settings.company_state }} {{ site_settings.company_zip }}, {{ site_settings.company_country }}
+                                    <br/>
+                                    You received this email because you are subscribed to {{ subscription_name }} from {{ site_settings.company_name }}.
+                                    <br/>
+                                    Update your <a class="hubspot-mergetag" data-unsubscribe="true" href="{{ unsubscribe_link }}">email preferences</a> to choose the types of emails you receive.
+                                  <br><br>
+                                    <!-- View as webpage link -->
+                                    {% if content.create_page %}
+                                        <a class="hubspot-mergetag" data-viewaswebpage="true" href="{{ view_as_page_url }}" style="color: #99999;">View Online</a>&nbsp; &bull; &nbsp;
+                                    {% endif %}
+                                  
+                                  <a class="hubspot-mergetag" data-unsubscribe="true" href="{{ unsubscribe_link_all }}" target="_blank">Unsubscribe</a>
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>  
+    </body>
+</html>

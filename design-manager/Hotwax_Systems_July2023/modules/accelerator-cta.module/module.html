@@ -1,0 +1,48 @@
+<section class="ha_cta" style="background-color: {{ module.background_color.color }};">
+  <div class="ha_cta_inr page-center">
+    {% if module.headline %}
+      <h2 class="ha_cta_headline" style="color: {{ module.text_color.color }};">
+        {{ module.headline }}
+      </h2>
+    {% endif %}
+
+    <div class="ha_cta_buttons">
+      {% if module.primary_button_text %}
+        {% set primary_href = module.primary_button_link.url.href %}
+        {% if module.primary_button_link.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set primary_href = "mailto:" + primary_href %}
+        {% endif %}
+        <a href="{{ primary_href }}"
+           class="ha_cta_btn ha_cta_btn--primary"
+           style="background-color: {{ module.primary_button_bg.color }}; color: {{ module.primary_button_text_color.color }};"
+           {% if module.primary_button_link.open_in_new_tab %}target="_blank"{% endif %}
+           {% if module.primary_button_link.no_follow %}rel="nofollow"{% endif %}>
+          {{ module.primary_button_text }}
+        </a>
+      {% endif %}
+
+      {% if module.secondary_button_text %}
+        {% set secondary_href = module.secondary_button_link.url.href %}
+        {% if module.secondary_button_link.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set secondary_href = "mailto:" + secondary_href %}
+        {% endif %}
+        <a href="{{ secondary_href }}"
+           class="ha_cta_btn ha_cta_btn--secondary"
+           style="color: {{ module.text_color.color }}; border-color: {{ module.text_color.color }};"
+           {% if module.secondary_button_link.open_in_new_tab %}target="_blank"{% endif %}
+           {% if module.secondary_button_link.no_follow %}rel="nofollow"{% endif %}>
+          {{ module.secondary_button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    {% if module.show_image and module.cta_image.src %}
+      <div class="ha_cta_visual">
+        <img src="{{ module.cta_image.src }}"
+             alt="{{ module.cta_image.alt }}"
+             class="ha_cta_img"
+             loading="{{ module.cta_image.loading }}">
+      </div>
+    {% endif %}
+  </div>
+</section>

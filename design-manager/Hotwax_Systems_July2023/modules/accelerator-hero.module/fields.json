@@ -1,0 +1,211 @@
+[
+  {
+    "id": "57762360-8088-44d9-8273-ae90792ffc57",
+    "name": "headline",
+    "label": "Headline",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Simplify your inventory and scale your business"
+  },
+  {
+    "id": "589d2498-e728-42ec-a016-77f5e1950b4c",
+    "name": "subheadline",
+    "label": "Subheadline",
+    "required": false,
+    "locked": false,
+    "type": "text",
+    "display_width": null,
+    "default": "The only cloud inventory platform you need to manage your manufacturing business with real-time inventory, production, accounting and reporting."
+  },
+  {
+    "id": "89a8e4d5-c87a-4032-b1d0-47e4aacdae4f",
+    "name": "primary_button_text",
+    "label": "Primary Button Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Get started"
+  },
+  {
+    "id": "22526a36-0881-43f1-adf7-c5775ceb59f5",
+    "name": "primary_button_link",
+    "label": "Primary Button Link",
+    "required": false,
+    "locked": false,
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG"
+    ],
+    "show_advanced_rel_options": false,
+    "type": "link",
+    "display_width": null,
+    "default": {
+      "url": {
+        "content_id": null,
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "d64441d0-d10d-47ea-bb76-1716dec85e05",
+    "name": "secondary_button_text",
+    "label": "Secondary Button Text",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Book a demo"
+  },
+  {
+    "id": "9fdeb1cf-9063-4b6c-bd21-11165059d956",
+    "name": "secondary_button_link",
+    "label": "Secondary Button Link",
+    "required": false,
+    "locked": false,
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG"
+    ],
+    "show_advanced_rel_options": false,
+    "type": "link",
+    "display_width": null,
+    "default": {
+      "url": {
+        "content_id": null,
+        "type": "EXTERNAL",
+        "href": "#"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "id": "b92719b2-6631-47f7-95b7-06de3954660a",
+    "name": "main_image",
+    "label": "Main Dashboard Image (Laptop)",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "HotWax Accelerator Dashboard",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "7796cfe4-3fad-4768-8bbe-59d61b3940c6",
+    "name": "floating_image_1",
+    "label": "Floating Image 1 (Left Top)",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "Feature 1",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "0d7be7b3-8f7e-4baf-9874-07d07ff406b6",
+    "name": "floating_image_2",
+    "label": "Floating Image 2 (Right Top)",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "Feature 2",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "372da7ce-d998-4293-a11e-26b270ba4cc0",
+    "name": "floating_image_3",
+    "label": "Floating Image 3 (Left Bottom)",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "Feature 3",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "1503933a-39e4-476f-892e-719de6be86d3",
+    "name": "floating_image_4",
+    "label": "Floating Image 4 (Right Bottom)",
+    "required": false,
+    "locked": false,
+    "responsive": true,
+    "resizable": false,
+    "show_loading": false,
+    "type": "image",
+    "display_width": null,
+    "default": {
+      "size_type": "auto",
+      "src": "",
+      "alt": "Feature 4",
+      "loading": "lazy"
+    }
+  },
+  {
+    "id": "a092f23b-3995-4928-8d97-064896c4ab32",
+    "name": "primary_button_color",
+    "label": "Primary Button Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#D54E24",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "4dc24db9-aed3-46f3-af56-9a956c1d3a4e",
+    "name": "enable_parallax",
+    "label": "Enable Parallax Effect",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "toggle",
+    "display_width": null,
+    "default": true
+  }
+]

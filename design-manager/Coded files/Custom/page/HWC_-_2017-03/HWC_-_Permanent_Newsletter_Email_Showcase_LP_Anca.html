@@ -1,0 +1,309 @@
+<!--
+  templateType: "page"
+  isAvailableForNewContent: true
+-->
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ content.html_title }}</title>
+        <meta name="description" content="{{ content.meta_description }}">
+        {{ standard_header_includes }}
+    </head>
+    <body style="margin: 0 !important; padding: 30px !important; background-color: rgb(242, 242, 242);; font-family: Montserrat;" bgcolor="rgb(242, 242, 242);">
+            <!-- Insert body here -->
+
+
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td align="center" valign="top" width="100%">
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="right" valign="top" style="font-family: Montserrat, Helvetica, Arial, sans-serif; padding: 0px 0px 0px 0px;">
+                                {% rich_text "date_year" label="Date Year", html="<p style='color: #000; font-size: 16px; line-height: 24px;'>June 2017</p>" %}
+                            </td>
+                        </tr> 
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td style="background-color: #000; padding: 10px 20px;" bgcolor="#000">
+                                {% linked_image "logo_image" label="Logo", link="https://www.hotwax.co", alt="HotWax Commerce", open_in_new_tab=True, src="https://cdn2.hubspot.net/hubfs/2265943/HWS_Newsletter_2017/Commerce_HOTFIX_Branding_Elements/commerce_HOTFIX_Thumbnail_Black_width180px.jpg", width="150" height="48" %}
+                            </td>
+                        </tr> 
+                        <tr>
+                            <td style="background-color: #f7931e; padding-top: 5px;"></td>
+                        </tr>
+                        <tr style="background: #fff;" bgcolor="#fff">
+                            <td align="left" valign="top" style="font-family: Montserrat, Helvetica, Arial, sans-serif; padding: 0 20px;">
+                                {% rich_text "editor_intro" label="Editor's Intro", html="<h2 style='text-align: center;'>From the editor:</h2><p style='color: #000; font-size: 16px; line-height: 24px;'>Nulla quis lorem ut libero malesuada feugiat. Donec rutrum congue leo eget malesuada. Donec rutrum congue leo eget malesuada. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quis lorem ut libero malesuada feugiat. Vivamus suscipit tortor eget felis porttitor volutpat. Curabitur aliquet quam id dui posuere blandit. Pellentesque in ipsum id orci porta dapibus. Curabitur aliquet quam id dui posuere blandit. Donec rutrum congue leo eget malesuada.</p>" %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                        </tr>
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_1_image" label="Article 1 Image", alt="Update this", src="//lorempixel.com/600/200/technics/1", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="padding: 20px;">
+                                        {% rich_text "article_1_copy" label="Article 1 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #1</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_2_image" label="Article 2 Image", alt="Update this", src="//lorempixel.com/600/200/technics/2", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 0 0 8px 8px; padding: 20px;">
+                                        {% rich_text "article_2_copy" label="Article 2 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #2</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_3_image" label="Article 3 Image", alt="Update this", src="//lorempixel.com/600/200/technics/3", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 0 0 8px 8px; padding: 20px;">
+                                        {% rich_text "article_3_copy" label="Article 3 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #3</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                                        <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_4_image" label="Article 4 Image", alt="Update this", src="//lorempixel.com/600/200/technics/4", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 0 0 8px 8px; padding: 20px;">
+                                        {% rich_text "article_4_copy" label="Article 4 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #4</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                                        <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_5_image" label="Article 5 Image", alt="Update this", src="//lorempixel.com/600/200/technics/5", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 0 0 8px 8px; padding: 20px;">
+                                        {% rich_text "article_5_copy" label="Article 5 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #5</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="padding: 0 0 25px 0; font-family: Montserrat, Helvetica, Arial, sans-serif;">                           
+                                <tr >
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 8px 8px 0 0;">
+                                        {% image "article_6_image" label="Article 6 Image", alt="Update this", src="//lorempixel.com/600/200/technics/5", width="600", style="display: block; border-radius: 8px 8px 0 0; font-family: sans-serif; font-size: 16px; color: #999999; width: 100%;" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" bgcolor="#ffffff" style="border-radius: 0 0 8px 8px; padding: 20px;">
+                                        {% rich_text "article_6_copy" label="Article 6 Copy", html='<table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                            <tr>
+                                                <td align="left" style="font-family: Montserrat, Helvetica, Arial, sans-serif;">
+                                                    <h2 style="font-size: 24px; color: #f15a24; margin: 0; padding-bottom: 10px;">Newsletter article #6</h2>
+                                                    <p style="color: #000; font-size: 16px; line-height: 24px; margin: 0;">
+                                                      Mandeville carneiro robbins goas ross kelly ragan rodriguez stig jordan hodgekiss merlin yeaman
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 30px 0 0 0;">
+                                                    <table border="0" cellspacing="0" cellpadding="0">
+                                                        <tr>
+                                                            <td align="center" style="border-radius: 0px;" bgcolor="#f15a24">
+                                                                <a href="#" target="_blank" style="font-size: 16px; font-family: Montserrat, Helvetica, Arial, sans-serif; color: #ffffff; text-decoration: none; border-radius: 0px; background-color: #f15a24; padding: 14px 26px; border: 1px solid #f15a24; display: block;">Read more</a>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>' %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="background-color: #f7931e; padding-top: 5px; border-radius: 0 0 8px 8px;"></td>
+                                </tr>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" valign="top" style="font-family: Montserrat, Helvetica, Arial, sans-serif; padding: 20px 0px 0px 0px;">
+                                {% rich_text "continue_blog" label="Continue Blog", html="<p style='color: #000; font-size: 16px; line-height: 24px;'>Continue to the HotWax Commerce Blog</p>" %}
+                            </td>
+                        </tr> 
+                    </table>
+                    
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" class="mobile-wrapper">
+                        <tr>
+                            <td align="center" style="background-color: rgb(242, 242, 242); padding: 0px 0px 0px 0px;" bgcolor="rgb(242, 242, 242);">
+                                {% linked_image "powered_by_image" label="PoweredByHotWax", link="https://www.hotwax.co", alt="Powered by HotWax Commerce", open_in_new_tab=True, src="https://cdn2.hubspot.net/hubfs/2265943/HWC%20-%20Branding%20Images/Powered%20by%20HWC%20on%20Light-Stacked@1.5x.png", width="150" height="48" %}
+                            </td>
+                        </tr>
+                    </table>
+    
+    
+    <body>
+        {{ standard_footer_includes }}
+    </body>
+</html>

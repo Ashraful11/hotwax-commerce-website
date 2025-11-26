@@ -1,0 +1,10 @@
+{
+  "label": "Scroll Animation Feature Module",
+  "description": "A comprehensive module with customizable layouts and scroll animations",
+  "icon": "modules",
+  "is_available_for_new_content": true,
+  "categories": ["content", "animation", "features"],
+  "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING", "LANDING_PAGE"],
+  "smart_type": "NOT_SMART",
+  "is_available_for_business_units": true
+}
