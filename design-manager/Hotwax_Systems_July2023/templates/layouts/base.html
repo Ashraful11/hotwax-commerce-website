@@ -19,12 +19,12 @@ templateType: none
 
     {{ require_css(get_asset_url("../../css/theme-overrides.css")) }}
     {# To see a full list of what is included via standard_header_includes please reference this article: https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables #}
-    {{ require_js(get_asset_url("../../js/revslider.js")) }}
+    {# RevSlider JS (428KB) moved to module-level - only loads on pages with slider modules #}
     {{ require_js(get_asset_url("../../js/child.js")) }}
     {{ standard_header_includes }}
 
     {{ require_css('https://fonts.googleapis.com/css?family=Roboto:900%2C400%7CMontserrat:600%2C700%7CPlayfair+Display:700%2C900') }}
-    {{ require_css(get_public_template_url("../../css/revslider.css")) }}
+    {# RevSlider CSS moved to module-level #}
     {{ require_css(get_public_template_url("../../css/child.css")) }}
     {{ require_css(get_public_template_url("../../css/footer.css")) }}
 
@@ -66,9 +66,8 @@ templateType: none
 
     {{ require_js(get_asset_url("../../js/animate.js")) }}
     {{ require_js(get_asset_url("../../js/simpleParallax.min.js")) }}
-    {{ require_js(get_asset_url('../../js/main.js')) }} 
-    {{ require_js(get_asset_url("../../js/isotope.pkgd.min.js")) }}
-    {{ require_js(get_asset_url("../../js/imagesloaded.pkgd.min.js")) }} 
+    {{ require_js(get_asset_url('../../js/main.js')) }}
+    {# Isotope (35KB) and ImagesLoaded (5.5KB) moved to module-level - only used by portfolio/blog/team modules #} 
 
     {# To see a full list of what is included via standard_footer_includes please reference this article: https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables #}
  

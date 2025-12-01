@@ -1,3 +1,8 @@
+{{ require_js(get_asset_url("../../js/revslider.min.js")) }}
+{% require_css %}
+<link rel="stylesheet" href="{{ get_public_template_url('../../css/revslider.css') }}">
+{% end_require_css %}
+
 <script type="text/javascript">function setREVStartSize(e){
     //window.requestAnimationFrame(function() {				 
     window.RSIW = window.RSIW===undefined ? window.innerWidth : window.RSIW;	
