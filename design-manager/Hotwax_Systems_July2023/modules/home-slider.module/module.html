@@ -1,6 +1,8 @@
 {{ require_js(get_asset_url("../../js/revslider.min.js")) }}
+{{ require_js(get_asset_url("../../js/lazy-loading.js")) }}
 {% require_css %}
 <link rel="stylesheet" href="{{ get_public_template_url('../../css/revslider.css') }}">
+<link rel="stylesheet" href="{{ get_public_template_url('../../css/lazy-loading.css') }}">
 {% end_require_css %}
 
 <script type="text/javascript">function setREVStartSize(e){
@@ -58,7 +60,22 @@
         <rs-slides>
           {% for item in module.slider_items %}
           <rs-slide  data-title="Slide" data-thumb="{{ item.thumb_image.src }}" data-duration="6000" data-anim="ei:d;eo:d;s:d;r:0;t:slidingoverlayhorizontal;sl:d;">
-            <img src="{{ item.slider_image.src }}" alt="{{ item.slider_image.alt }}" title="bg-escalator-blue" width="1920" height="1560" data-parallax="5" class="rev-slidebg" data-no-retina>
+            {% if loop.first %}
+            <!-- First slide - load immediately for LCP -->
+            <img src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=true) }}" 
+                 alt="{{ item.slider_image.alt }}" 
+                 width="1920" height="1080" 
+                 data-parallax="5" class="rev-slidebg" 
+                 loading="eager" data-no-retina>
+            {% else %}
+            <!-- Other slides - lazy load -->
+            <img data-src="{{ resize_image_url(item.slider_image.src, 1920, 1080) }}" 
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3C/svg%3E"
+                 alt="{{ item.slider_image.alt }}" 
+                 width="1920" height="1080" 
+                 data-parallax="5" class="rev-slidebg lazy-slider" 
+                 loading="lazy" data-no-retina>
+            {% endif %}
             <!--
        --><rs-layer
                     id="slider-19-slide-36-layer-1" 
@@ -105,7 +122,11 @@
                     data-frame_1="sp:1500;sR:10;"
                     data-frame_999="y:50px;o:0;st:w;sp:1000;sR:4490;"
                     style="z-index:6;"
-                    ><img src="{{ item.image.src }}" alt="{{ item.slider_image.alt }}" width="1621" height="1542" data-no-retina> 
+                    ><img data-src="{{ resize_image_url(item.image.src, 800, 760) }}" 
+                          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='760'%3E%3C/svg%3E"
+                          alt="{{ item.slider_image.alt }}" 
+                          width="800" height="760" 
+                          loading="lazy" data-no-retina> 
             </rs-layer><!--
 
        --><rs-layer
@@ -204,6 +225,25 @@
           }
 
         });
+
+        // Initialize lazy loading for slider images
+        if (window.reinitLazyLoading) {
+          window.reinitLazyLoading();
+        }
+
+        // Load lazy slider images on slide change
+        revapi19.on('revolution.slide.onchange', function() {
+          setTimeout(function() {
+            const lazyImages = document.querySelectorAll('.lazy-slider[data-src]');
+            lazyImages.forEach(function(img) {
+              if (img.dataset.src) {
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+                img.classList.remove('lazy-slider');
+              }
+            });
+          }, 100);
+        });
       </script>
       <script>
         var htmlDivCss = unescape(".rs-layer.Concept-Content%20a%2C%0A.rs-layer.Concept-Content%20a%3Avisited%20%7B%0A%20%20color%3A%20%23fff%20%21important%3B%0A%20%20border-bottom%3A%201px%20solid%20%23fff%20%21important%3B%0A%20%20font-weight%3A%20700%20%21important%3B%0A%7D%0A%20%20%20%20%20%20%0A.rs-layer.Concept-Content%20a%3Ahover%09%7B%0A%20%20%20border-bottom%3A%201px%20solid%20transparent%20%21important%3B%0A%7D%0A%0A.rs-layer.Concept-Content-Dark%20a%2C%0A.rs-layer.Concept-Content-Dark%20a%3Avisited%20%7B%0A%20%20color%3A%20%23000%20%21important%3B%0A%20%20border-bottom%3A%201px%20solid%20%23000%20%21important%3B%0A%20%20font-weight%3A%20700%20%21important%3B%0A%7D%0A%0A.rs-layer.Concept-Content-Dark%20a%3Ahover%09%7B%0A%20%20%20border-bottom%3A%201px%20solid%20transparent%20%21important%3B%0A%7D");
@@ -245,7 +285,9 @@
   <div class="bt_image">
     <div class="bt_logo_image">
       <div class="page-center">
-        <img src="{{ module.logo_image.src }}" alt="{{ module.logo_image.alt }}" >
+        <img src="{{ resize_image_url(module.logo_image.src, 2000, 111) }}" 
+             alt="{{ module.logo_image.alt }}" 
+             loading="lazy">
       </div>
     </div>
   </div>
