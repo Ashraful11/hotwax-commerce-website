@@ -1,0 +1,61 @@
+/* Critical Performance Optimizations for HotWax Systems */
+
+/* 1. Critical Path CSS - Above the fold content */
+.hero-section, .header-container-wrap, .fixed-header {
+  contain: layout style paint;
+  will-change: auto;
+}
+
+/* 2. Render Blocking Prevention */
+.non-critical {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px;
+}
+
+/* 3. Image Optimization */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* 4. Font Display Optimization */
+@font-face {
+  font-display: swap;
+}
+
+/* 5. Layout Shift Prevention */
+.slider-container {
+  aspect-ratio: 16/9;
+  min-height: 400px;
+}
+
+.rev-slider-wrapper {
+  contain: layout;
+  min-height: 400px;
+}
+
+/* 6. Main Thread Optimization */
+.animated-element {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 7. Intersection Observer Targets */
+.observe-me {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px;
+}
+
+/* 8. Critical Resource Hints */
+.preload-critical {
+  font-display: swap;
+}
