@@ -1,7 +1,13 @@
 {{ require_js(get_asset_url("../../js/revslider.min.js")) }}
 {% require_css %}
 <link rel="stylesheet" href="{{ get_public_template_url('../../css/revslider.css') }}">
+<link rel="stylesheet" href="{{ get_public_template_url('../../css/slider-lcp-fix.css') }}">
 {% end_require_css %}
+
+<!-- Preload critical first slide image -->
+{% if module.slider_items[0] %}
+<link rel="preload" as="image" href="{{ resize_image_url(module.slider_items[0].slider_image.src, 1920, 1080, high_quality=true) }}">
+{% endif %}
 
 <!-- REV Slider: no logo strip below -->
 <script type="text/javascript">

@@ -10,6 +10,10 @@ templateType: none
     <meta name="description" content="{{ page_meta.meta_description }}">
     {{ require_css(get_asset_url("../../css/main.css")) }}
     {{ require_css(get_asset_url("../../css/performance-critical.css")) }}
+    
+    <!-- CRITICAL LCP FIX: Preload hero image -->
+    <link rel="preload" as="image" href="https://www.hotwaxsystems.com/hs-fs/hubfs/Homepage%20Escalator%20station%20BG.png?width=1920&height=1560&name=Homepage%20Escalator%20station%20BG.png">
+    
     {#{ require_css("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css")}#}
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     {% block template_stylesheets %}
