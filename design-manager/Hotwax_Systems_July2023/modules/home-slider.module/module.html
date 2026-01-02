@@ -3,7 +3,13 @@
 {% require_css %}
 <link rel="stylesheet" href="{{ get_public_template_url('../../css/revslider.css') }}">
 <link rel="stylesheet" href="{{ get_public_template_url('../../css/lazy-loading.css') }}">
+<link rel="stylesheet" href="{{ get_public_template_url('../../css/slider-lcp-fix.css') }}">
 {% end_require_css %}
+
+<!-- Preload critical first slide image -->
+{% if module.slider_items[0] %}
+<link rel="preload" as="image" href="{{ resize_image_url(module.slider_items[0].slider_image.src, 1920, 1080, high_quality=true) }}">
+{% endif %}
 
 <script type="text/javascript">function setREVStartSize(e){
     //window.requestAnimationFrame(function() {
@@ -61,20 +67,23 @@
           {% for item in module.slider_items %}
           <rs-slide  data-title="Slide" data-thumb="{{ item.thumb_image.src }}" data-duration="6000" data-anim="ei:d;eo:d;s:d;r:0;t:slidingoverlayhorizontal;sl:d;">
             {% if loop.first %}
-            <!-- First slide - load immediately for LCP -->
+            <!-- First slide - optimized for LCP -->
             <img src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=true) }}" 
                  alt="{{ item.slider_image.alt }}" 
                  width="1920" height="1080" 
                  data-parallax="5" class="rev-slidebg" 
-                 loading="eager" data-no-retina>
+                 loading="eager" 
+                 fetchpriority="high"
+                 data-no-retina>
             {% else %}
-            <!-- Other slides - lazy load -->
+            <!-- Other slides - lazy load with placeholder -->
             <img data-src="{{ resize_image_url(item.slider_image.src, 1920, 1080) }}" 
-                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3C/svg%3E"
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%23000'/%3E%3C/svg%3E"
                  alt="{{ item.slider_image.alt }}" 
                  width="1920" height="1080" 
                  data-parallax="5" class="rev-slidebg lazy-slider" 
-                 loading="lazy" data-no-retina>
+                 loading="lazy" 
+                 data-no-retina>
             {% endif %}
             <!--
        --><rs-layer

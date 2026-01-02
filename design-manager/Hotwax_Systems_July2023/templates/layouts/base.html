@@ -9,6 +9,7 @@ templateType: none
     {% if site_settings.favicon_src %}<link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />{% endif %}
     <meta name="description" content="{{ page_meta.meta_description }}">
     {{ require_css(get_asset_url("../../css/main.css")) }}
+    {{ require_css(get_asset_url("../../css/performance-critical.css")) }}
     {#{ require_css("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css")}#}
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     {% block template_stylesheets %}
@@ -68,6 +69,9 @@ templateType: none
     {{ require_js(get_asset_url("../../js/simpleParallax.min.js")) }}
     {{ require_js(get_asset_url('../../js/main.js')) }}
     {# Isotope (35KB) and ImagesLoaded (5.5KB) moved to module-level - only used by portfolio/blog/team modules #} 
+
+    {# Performance optimizer - critical for LCP improvement #}
+    {{ require_js(get_asset_url("../../js/performance-optimizer.js")) }}
 
     {# To see a full list of what is included via standard_footer_includes please reference this article: https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables #}
  

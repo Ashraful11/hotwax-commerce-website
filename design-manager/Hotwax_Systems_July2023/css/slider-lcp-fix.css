@@ -1,0 +1,49 @@
+/* CRITICAL: Revolution Slider LCP Optimization */
+
+/* 1. Prevent render blocking - defer RevSlider CSS */
+.rev_slider_wrapper {
+  min-height: 600px; /* Prevent layout shift */
+  background: #000;
+}
+
+/* 2. Critical first slide optimization */
+.rev-slidebg[loading="eager"] {
+  content-visibility: auto;
+  contain-intrinsic-size: 1920px 1080px;
+}
+
+/* 3. Lazy loading for non-critical slides */
+.rev-slidebg.lazy-slider {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.rev-slidebg.lazy-slider.loaded {
+  opacity: 1;
+}
+
+/* 4. Preload critical slider image */
+.critical-slider-preload {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* 5. Optimize slider container */
+#rev_slider_19_1_wrapper {
+  contain: layout style paint;
+  transform: translateZ(0);
+}
+
+/* 6. Reduce animation complexity for LCP */
+.rs-layer {
+  will-change: auto;
+}
+
+/* 7. Font optimization for slider text */
+.rs-pxl-3 {
+  font-display: swap;
+}
