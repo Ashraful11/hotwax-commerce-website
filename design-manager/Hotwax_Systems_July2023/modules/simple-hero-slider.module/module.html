@@ -1,0 +1,108 @@
+<!-- Simple Hero Slider - Lightweight Alternative -->
+<div class="simple-hero-slider">
+  {% for item in module.slider_items %}
+  <div class="hero-slide {% if loop.first %}active{% endif %}" data-slide="{{ loop.index0 }}">
+    <!-- Hero Background -->
+    {% if loop.first %}
+    <img src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=true) }}" 
+         alt="{{ item.slider_image.alt }}" 
+         class="hero-bg"
+         loading="eager" 
+         fetchpriority="high">
+    {% else %}
+    <img data-src="{{ resize_image_url(item.slider_image.src, 1920, 1080) }}" 
+         alt="{{ item.slider_image.alt }}" 
+         class="hero-bg lazy"
+         loading="lazy">
+    {% endif %}
+    
+    <!-- Overlay -->
+    <div class="hero-overlay" style="background-color: rgba({{ item.overlay_color.color|convert_rgb }}, {{ item.overlay_color.opacity/100 }});"></div>
+    
+    <!-- Content -->
+    <div class="hero-content">
+      <div class="hero-pattern">
+        <img src="{{ resize_image_url(item.image.src, 800, 760) }}" 
+             alt="{{ item.image.alt }}" 
+             loading="lazy">
+      </div>
+      <h1 class="hero-heading">{{ item.heading }}</h1>
+      <p class="hero-subheading">{{ item.subheading }}</p>
+      {% set href = item.button_link.url.href %}
+      {% if item.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+        {% set href = "mailto:" + href %}
+      {% endif %}
+      <a href="{{ href }}" 
+         class="hero-button"
+         {% if item.button_link.open_in_new_tab %}target="_blank"{% endif %}>
+        {{ item.button_text }}
+        <i class="fa-chevron-right"></i>
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+  
+  <!-- Navigation -->
+  {% if module.slider_items|length > 1 %}
+  <div class="hero-nav">
+    <button class="hero-prev" aria-label="Previous slide">‹</button>
+    <button class="hero-next" aria-label="Next slide">›</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Logo Section -->
+{% if module.logo_image.src %}
+<div class="hero-logo-section">
+  <div class="page-center">
+    <img src="{{ resize_image_url(module.logo_image.src, 2000, 111) }}" 
+         alt="{{ module.logo_image.alt }}" 
+         loading="lazy">
+  </div>
+</div>
+{% endif %}
+
+<script>
+// Simple slider functionality - 2KB vs 428KB RevSlider
+(function() {
+  const slider = document.querySelector('.simple-hero-slider');
+  if (!slider) return;
+  
+  const slides = slider.querySelectorAll('.hero-slide');
+  const prevBtn = slider.querySelector('.hero-prev');
+  const nextBtn = slider.querySelector('.hero-next');
+  let currentSlide = 0;
+  
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      // Load lazy images when slide becomes active
+      if (i === index) {
+        const lazyImg = slide.querySelector('img.lazy[data-src]');
+        if (lazyImg) {
+          lazyImg.src = lazyImg.dataset.src;
+          lazyImg.removeAttribute('data-src');
+          lazyImg.classList.remove('lazy');
+        }
+      }
+    });
+    currentSlide = index;
+  }
+  
+  function nextSlide() {
+    showSlide((currentSlide + 1) % slides.length);
+  }
+  
+  function prevSlide() {
+    showSlide((currentSlide - 1 + slides.length) % slides.length);
+  }
+  
+  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+  
+  // Auto-advance slides
+  if (slides.length > 1) {
+    setInterval(nextSlide, 6000);
+  }
+})();
+</script>
