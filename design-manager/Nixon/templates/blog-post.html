@@ -222,33 +222,32 @@ screenshotPath: ../images/template-previews/blog-post1.png
 		<div class="related-blog-feed-wrap">
 
 
-			{% module "related_post" path="../modules/related-blog-feed", label="Related Blog Feed" 
-         top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",
-        animation_settings={
-          "apply_animation" : false
-        },
-        button_settings={
-          "button" : {
-            "button_style" : "",
-            "button_text" : "",
-            "icon_settings" : {
-              "icon_type" : ""
-            }
-          }
-        },
-        posts_settings={
-          "author_image_height" : 20,
-          "author_image_width" : 25,
-          "background_image_settings" : {
-            "settings" : {
-              "background_image_height" : 200
-            }
-          }
-        },
-        style={
-          "override_style" : false
-        }
-      %}
+			{% module "related_posts_by_tags"
+			path="../modules/related-posts-by-tags", 
+			label="Related Posts by Tags",
+
+			top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",
+
+			post_count=3,
+			fallback_to_recent=true,
+
+			posts_display_settings={
+				"show_featured_image": true,
+				"show_title": true,
+				"show_description": true,
+				"description_length": 150,
+				"show_author": true,
+				"show_date": true,
+				"show_topics": false,
+				"show_read_more": true,
+				"read_more_text": "Read More"
+			},
+
+			layout_settings={
+				"column_layout": "col-md-4",
+				"container_width": "tw"
+			}
+		%}
 
 		</div>
 

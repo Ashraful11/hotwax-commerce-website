@@ -1,0 +1,63 @@
+[
+  {
+    "id": "trigger_type",
+    "name": "trigger_type",
+    "label": "Trigger Type",
+    "type": "choice",
+    "default": "onload",
+    "choices": [
+      ["onload", "On Page Load"],
+      ["scroll", "On Scroll"],
+      ["button", "On Button Click"]
+    ],
+    "help_text": "When should the confetti animation trigger?"
+  },
+  {
+    "id": "delay",
+    "name": "delay",
+    "label": "Delay (milliseconds)",
+    "type": "number",
+    "default": 500,
+    "help_text": "Delay before confetti starts (only for 'On Page Load')"
+  },
+  {
+    "id": "duration",
+    "name": "duration",
+    "label": "Duration (milliseconds)",
+    "type": "number",
+    "default": 3000,
+    "help_text": "How long the confetti animation lasts"
+  },
+  {
+    "id": "particle_count",
+    "name": "particle_count",
+    "label": "Particle Count",
+    "type": "number",
+    "default": 150,
+    "help_text": "Number of confetti particles (50-300 recommended)"
+  },
+  {
+    "id": "colors",
+    "name": "colors",
+    "label": "Confetti Colors",
+    "type": "text",
+    "default": "#ff0000,#00ff00,#0000ff,#ffff00,#ff00ff,#00ffff",
+    "help_text": "Comma-separated hex color codes"
+  },
+  {
+    "id": "button_selector",
+    "name": "button_selector",
+    "label": "Button CSS Selector",
+    "type": "text",
+    "default": ".celebration-trigger",
+    "help_text": "CSS selector for button trigger (only for 'On Button Click')"
+  },
+  {
+    "id": "scroll_percentage",
+    "name": "scroll_percentage",
+    "label": "Scroll Percentage",
+    "type": "number",
+    "default": 50,
+    "help_text": "Trigger when user scrolls this % down the page (only for 'On Scroll')"
+  }
+]

@@ -1,5 +1,7 @@
 {{ require_js(get_asset_url("../../js/isotope.pkgd.min.js")) }}
 {{ require_js(get_asset_url("../../js/imagesloaded.pkgd.min.js")) }}
+{{ require_js(get_asset_url("../../js/lazy-loading.js")) }}
+{{ require_css(get_asset_url("../../css/lazy-loading.css")) }}
 
 <div class="portfolio_wrap">
   <div class="prospect_wrapper">
@@ -8,7 +10,10 @@
       <article class="item portfolio_item_post portfolio_item_grid_post clearfix">
         <div class="post_media post_post_media post_posts_grid_post_media">
           <div class=" pic ">
-            <img src="{{ item.image.src }}"  alt="{{ item.image.alt }}">
+            <img data-src="{{ resize_image_url(item.image.src, 400, 300) }}" 
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3C/svg%3E"
+                 alt="{{ item.image.alt }}" 
+                 loading="lazy">
             <div class="hover-effect"></div> 
             <div class="links">
               {% set href = item.link.url.href %}

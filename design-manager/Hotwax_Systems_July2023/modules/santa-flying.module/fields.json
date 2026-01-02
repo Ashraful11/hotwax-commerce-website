@@ -1,0 +1,92 @@
+[
+  {
+    "id": "media_type",
+    "name": "media_type",
+    "label": "Media Type",
+    "type": "choice",
+    "default": "emoji",
+    "choices": [
+      ["emoji", "Emoji 🎅"],
+      ["image", "Image"],
+      ["video", "Video/GIF"]
+    ],
+    "help_text": "Choose what flies across the screen"
+  },
+  {
+    "id": "santa_image",
+    "name": "santa_image",
+    "label": "Santa Image",
+    "type": "image",
+    "help_text": "Upload your Santa image (PNG with transparent background recommended)"
+  },
+  {
+    "id": "santa_video",
+    "name": "santa_video",
+    "label": "Santa Video/GIF URL",
+    "type": "text",
+    "default": "",
+    "help_text": "Enter video or GIF URL"
+  },
+  {
+    "id": "animation_path",
+    "name": "animation_path",
+    "label": "Animation Path",
+    "type": "choice",
+    "default": "parabola",
+    "choices": [
+      ["straight", "Straight Line"],
+      ["parabola", "Parabolic Arc (Up & Down)"],
+      ["wave", "Wave (Smooth Zigzag)"],
+      ["zigzag", "Sharp Zigzag"]
+    ],
+    "help_text": "How Santa moves across the screen"
+  },
+  {
+    "id": "delay",
+    "name": "delay",
+    "label": "Delay (milliseconds)",
+    "type": "number",
+    "default": 2000,
+    "help_text": "Wait time before Santa appears"
+  },
+  {
+    "id": "duration",
+    "name": "duration",
+    "label": "Flight Duration (milliseconds)",
+    "type": "number",
+    "default": 8000,
+    "help_text": "How long Santa takes to fly across (5000-12000 recommended)"
+  },
+  {
+    "id": "santa_size",
+    "name": "santa_size",
+    "label": "Size (pixels)",
+    "type": "number",
+    "default": 100,
+    "help_text": "Width of Santa (height auto-adjusts)"
+  },
+  {
+    "id": "vertical_position",
+    "name": "vertical_position",
+    "label": "Starting Vertical Position (%)",
+    "type": "number",
+    "default": 20,
+    "help_text": "Starting height (0 = top, 50 = middle, 100 = bottom)"
+  },
+  {
+    "id": "repeat",
+    "name": "repeat",
+    "label": "Repeat Animation",
+    "type": "boolean",
+    "default": false,
+    "help_text": "Should Santa fly by multiple times?"
+  },
+  {
+    "id": "repeat_interval",
+    "name": "repeat_interval",
+    "label": "Repeat Interval (milliseconds)",
+    "type": "number",
+    "default": 30000,
+    "help_text": "Time between Santa flights (if repeat enabled)"
+  }
+]

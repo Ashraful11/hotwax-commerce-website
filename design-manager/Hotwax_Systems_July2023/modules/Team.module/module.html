@@ -1,5 +1,7 @@
 {{ require_js(get_asset_url("../../js/isotope.pkgd.min.js")) }}
 {{ require_js(get_asset_url("../../js/imagesloaded.pkgd.min.js")) }}
+{{ require_js(get_asset_url("../../js/lazy-loading.js")) }}
+{{ require_css(get_asset_url("../../css/lazy-loading.css")) }}
 
 <div class="team-mdl">
    <div class="prospect_grid isotope">
@@ -28,7 +30,11 @@
                               </div>
                            </a>
                            {% if item.image_field.src %}
-                           <img width="200" height="225" src="{{ item.image_field.src }}" alt="{{ item.title }}">
+                           <img data-src="{{ resize_image_url(item.image_field.src, 200, 225) }}" 
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='225'%3E%3C/svg%3E"
+                                width="200" height="225" 
+                                alt="{{ item.title }}" 
+                                loading="lazy">
                            {% endif %}
 
                         </div>

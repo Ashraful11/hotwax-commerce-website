@@ -1,0 +1,68 @@
+[
+  {
+    "id": "trigger_type",
+    "name": "trigger_type",
+    "label": "Trigger Type",
+    "type": "choice",
+    "default": "onload",
+    "choices": [
+      ["onload", "On Page Load"],
+      ["continuous", "Continuous Snow"]
+    ],
+    "help_text": "When should the Christmas magic happen?"
+  },
+  {
+    "id": "delay",
+    "name": "delay",
+    "label": "Delay (milliseconds)",
+    "type": "number",
+    "default": 500,
+    "help_text": "Delay before animation starts"
+  },
+  {
+    "id": "duration",
+    "name": "duration",
+    "label": "Duration (milliseconds)",
+    "type": "number",
+    "default": 5000,
+    "help_text": "How long the animation lasts (0 = infinite for continuous)"
+  },
+  {
+    "id": "particle_count",
+    "name": "particle_count",
+    "label": "Particle Count",
+    "type": "number",
+    "default": 100,
+    "help_text": "Number of snowflakes/particles (50-200 recommended)"
+  },
+  {
+    "id": "effect_style",
+    "name": "effect_style",
+    "label": "Effect Style",
+    "type": "choice",
+    "default": "snowfall",
+    "choices": [
+      ["snowfall", "Gentle Snowfall ❄️"],
+      ["festive", "Festive Confetti 🎄"],
+      ["magical", "Magical Stars ✨"],
+      ["ultimate", "Ultimate Christmas Mix 🎄❄️✨"]
+    ],
+    "help_text": "Choose your Christmas effect"
+  },
+  {
+    "id": "opacity",
+    "name": "opacity",
+    "label": "Particle Opacity (%)",
+    "type": "number",
+    "default": 100,
+    "help_text": "Control visibility: 100 = fully visible, 50 = subtle, 30 = very light"
+  },
+  {
+    "id": "particle_size",
+    "name": "particle_size",
+    "label": "Particle Size Scale (%)",
+    "type": "number",
+    "default": 100,
+    "help_text": "Scale size: 50 = half size, 100 = normal, 200 = double size"
+  }
+]

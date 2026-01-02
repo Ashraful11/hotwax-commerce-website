@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "content_types" : [ "LANDING_PAGE", "SITE_PAGE", "BLOG_LISTING", "BLOG_POST" ],
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 267987130083,
+  "label" : "Related Posts Filtered (TEST)",
+  "icon" : "../../Nixon/images/module-icons/blog-listings.svg",
+  "is_available_for_new_content" : true
+}

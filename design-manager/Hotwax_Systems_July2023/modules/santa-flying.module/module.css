@@ -1,0 +1,168 @@
+.santa-flying-module {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: visible;
+}
+
+.santa-sleigh {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.santa-sleigh img,
+.santa-sleigh video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.santa-sleigh.flying-straight {
+  animation: santaFlyStraight linear forwards;
+}
+
+.santa-sleigh.flying-parabola {
+  animation: santaFlyParabola ease-in-out forwards;
+}
+
+.santa-sleigh.flying-wave {
+  animation: santaFlyWave linear forwards;
+}
+
+.santa-sleigh.flying-zigzag {
+  animation: santaFlyZigzag linear forwards;
+}
+
+@keyframes santaFlyStraight {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0);
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+@keyframes santaFlyParabola {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0);
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(25vw) translateY(-80px);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-120px);
+  }
+  75% {
+    transform: translateX(75vw) translateY(-80px);
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+@keyframes santaFlyWave {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0);
+  }
+  5% {
+    opacity: 1;
+  }
+  12.5% {
+    transform: translateX(12.5vw) translateY(-40px);
+  }
+  25% {
+    transform: translateX(25vw) translateY(0);
+  }
+  37.5% {
+    transform: translateX(37.5vw) translateY(40px);
+  }
+  50% {
+    transform: translateX(50vw) translateY(0);
+  }
+  62.5% {
+    transform: translateX(62.5vw) translateY(-40px);
+  }
+  75% {
+    transform: translateX(75vw) translateY(0);
+  }
+  87.5% {
+    transform: translateX(87.5vw) translateY(40px);
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+@keyframes santaFlyZigzag {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0);
+  }
+  5% {
+    opacity: 1;
+  }
+  10% {
+    transform: translateX(10vw) translateY(-60px);
+  }
+  20% {
+    transform: translateX(20vw) translateY(0);
+  }
+  30% {
+    transform: translateX(30vw) translateY(60px);
+  }
+  40% {
+    transform: translateX(40vw) translateY(0);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-60px);
+  }
+  60% {
+    transform: translateX(60vw) translateY(0);
+  }
+  70% {
+    transform: translateX(70vw) translateY(60px);
+  }
+  80% {
+    transform: translateX(80vw) translateY(0);
+  }
+  90% {
+    transform: translateX(90vw) translateY(-60px);
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) translateY(0);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "global": false,
+  "host_template_types": ["PAGE", "BLOG_LISTING", "BLOG_POST"],
+  "module_id": null,
+  "label": "Split Screen Hero with Progressive Text",
+  "is_available_for_new_content": true,
+  "icon": "video",
+  "categories": ["MEDIA", "DESIGN"]
+}

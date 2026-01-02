@@ -1,6 +1,8 @@
 {% import "../../macros/macros.html" as macro %}
 {{ require_js(get_asset_url("../../js/isotope.pkgd.min.js")) }}
 {{ require_js(get_asset_url("../../js/imagesloaded.pkgd.min.js")) }}
+{{ require_js(get_asset_url("../../js/lazy-loading.js")) }}
+{{ require_css(get_asset_url("../../css/lazy-loading.css")) }}
 
 <div class="blog-listing-wrap posttopics-wrap {{ module.advanced_customization.css_class_selector }}" id="{{ module.advanced_customization.css_id_selector }}">
    <div class="prospect_wrapper">
@@ -15,7 +17,10 @@
                      <div class="floated_media_wrapper posts_grid_post_floated_media_wrapper post_posts_grid_post_floated_media_wrapper">	
                         <div class="post_media post_post_media post_posts_grid_post_media">
                            <div class="pic">
-                              <img src="{{ content.featured_image }}" alt="{{ content.name }}">
+                              <img data-src="{{ resize_image_url(content.featured_image, 400, 300) }}" 
+                                   src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3C/svg%3E"
+                                   alt="{{ content.name }}" 
+                                   loading="lazy">
                               <div class="hover-effect"></div>
                               <div class="links">
                                  <div id="fancy-{{loop.index}}" class="fancy-icon">

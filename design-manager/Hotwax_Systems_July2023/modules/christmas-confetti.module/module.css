@@ -1,0 +1,37 @@
+.christmas-confetti-module {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: visible;
+}
+
+.christmas-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  font-size: 24px;
+  user-select: none;
+}
+
+.christmas-particle.snowflake {
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.christmas-particle.festive {
+  font-size: 16px;
+}
+
+.christmas-particle.star {
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.christmas-particle.ultimate {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}

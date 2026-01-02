@@ -1,0 +1,111 @@
+<!-- Split Screen Hero with Progressive Text -->
+<section class="split-screen-hero hero-split">
+    <div class="split-scroll-container" data-module-id="{{ name }}">
+        <div class="split-sticky">
+            <!-- Left Side - Progressive Text -->
+            <div class="text-side">
+                <div class="text-content">
+                    {% for block in module.text_blocks %}
+                        {% if block.is_final_block %}
+                            <!-- Final CTA Block -->
+                            <div class="text-block final-block"
+                                 data-progress="{{ block.scroll_progress }}"
+                                 data-index="{{ loop.index0 }}">
+                                {{ block.text_content }}
+                            </div>
+                        {% else %}
+                            <!-- Progressive bold statements -->
+                            <div class="text-block bold-statement"
+                                 data-progress="{{ block.scroll_progress }}"
+                                 data-index="{{ loop.index0 }}">
+                                {{ block.text_content }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if module.cta_settings.show_summary %}
+                        <!-- Final Summary List -->
+                        <div class="text-block summary-block"
+                             data-progress="{{ module.cta_settings.summary_progress }}"
+                             data-index="summary">
+                            {% if module.cta_settings.summary_title %}
+                                <h3 class="summary-title">{{ module.cta_settings.summary_title }}</h3>
+                            {% endif %}
+                            <ul class="summary-list">
+                                {% for block in module.text_blocks %}
+                                    {% if not block.is_final_block %}
+                                        <li class="summary-item">{{ block.text_content|striptags }}</li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                            {% if module.cta_settings.show_cta %}
+                                <a href="{% if module.cta_settings.cta_url.url.href %}{{ module.cta_settings.cta_url.url.href }}{% else %}#{% endif %}"
+                                   class="cta-button"
+                                   {% if module.cta_settings.cta_url.url.type == 'EXTERNAL' %}
+                                       target="_blank" rel="noopener noreferrer"
+                                   {% endif %}>
+                                    {{ module.cta_settings.cta_text }}
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% elif module.cta_settings.show_cta %}
+                        <!-- CTA Button Only Block -->
+                        <div class="text-block final-block"
+                             data-progress="{{ module.cta_settings.cta_progress }}"
+                             data-index="cta">
+                            <a href="{% if module.cta_settings.cta_url.url.href %}{{ module.cta_settings.cta_url.url.href }}{% else %}#{% endif %}"
+                               class="cta-button"
+                               {% if module.cta_settings.cta_url.url.type == 'EXTERNAL' %}
+                                   target="_blank" rel="noopener noreferrer"
+                               {% endif %}>
+                                {{ module.cta_settings.cta_text }}
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right Side - Video -->
+            <div class="video-side">
+                {% if module.video_file %}
+                    <video class="scroll-video-split"
+                           data-module-id="{{ name }}"
+                           data-smoothness="{{ module.animation_settings.smoothness }}"
+                           data-min-scale="{{ module.animation_settings.min_scale }}"
+                           data-max-scale="{{ module.animation_settings.max_scale }}"
+                           style="object-fit: {{ module.video_fit|default('cover') }};"
+                           preload="auto"
+                           muted
+                           playsinline>
+                        <source src="{{ module.video_file }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% else %}
+                    <div class="video-placeholder">
+                        <p>Please upload a video in the module settings</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Module-specific highlight color */
+    .split-screen-hero .highlight {
+        {% if module.highlight_color.color %}
+        color: rgba({{ module.highlight_color.color|convert_rgb }}, {{ module.highlight_color.opacity / 100 }});
+        {% else %}
+        color: #FF6B6B;
+        {% endif %}
+    }
+
+    /* Module-specific video background color */
+    [data-module-id="{{ name }}"] .video-side {
+        {% if module.video_background_color.color %}
+        background: rgba({{ module.video_background_color.color|convert_rgb }}, {{ module.video_background_color.opacity / 100 }});
+        {% else %}
+        background: #000000;
+        {% endif %}
+    }
+</style>

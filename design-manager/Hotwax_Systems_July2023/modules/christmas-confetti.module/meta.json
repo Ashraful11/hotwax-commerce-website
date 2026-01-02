@@ -1,0 +1,8 @@
+{
+  "id": "christmas_confetti",
+  "label": "Christmas Confetti ❄️🎄",
+  "icon": "snowflake",
+  "content_types": ["SITE_PAGE"],
+  "host_template_types": ["PAGE"],
+  "is_available_for_new_content": true
+}

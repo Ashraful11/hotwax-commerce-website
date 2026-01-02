@@ -1,0 +1,9 @@
+{
+  "global": false,
+  "content_types": ["BLOG_POST", "BLOG_LISTING", "LANDING_PAGE", "SITE_PAGE"],
+  "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+  "label": "Related Posts by Tags",
+  "icon": "fontawesome-5.14.0:Tags:SOLID",
+  "is_available_for_new_content": true,
+  "smart_type": "NOT_SMART"
+}

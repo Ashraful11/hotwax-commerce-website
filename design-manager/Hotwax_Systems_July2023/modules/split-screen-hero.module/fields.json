@@ -1,0 +1,277 @@
+[
+  {
+    "id": "video_file",
+    "name": "video_file",
+    "label": "Video File (Upload MP4)",
+    "required": false,
+    "locked": false,
+    "type": "file",
+    "picker": "file",
+    "help_text": "Upload the video that will play on scroll (MP4 format recommended)"
+  },
+  {
+    "id": "video_fit",
+    "name": "video_fit",
+    "label": "Video Fit Mode",
+    "required": false,
+    "locked": false,
+    "type": "choice",
+    "choices": [
+      ["cover", "Cover (Fill screen, may crop video)"],
+      ["contain", "Contain (Show full video, may have bars)"],
+      ["fill", "Fill (Stretch to fit)"]
+    ],
+    "default": "cover",
+    "help_text": "How the video should fit in the container"
+  },
+  {
+    "id": "text_blocks",
+    "name": "text_blocks",
+    "label": "Progressive Text Blocks",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 10,
+      "default": 5
+    },
+    "children": [
+      {
+        "id": "text_content",
+        "name": "text_content",
+        "label": "Text Content",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "default": "<h2>Your <span class=\"highlight\">Bold</span> Statement</h2>",
+        "help_text": "Use <span class=\"highlight\">text</span> to highlight words"
+      },
+      {
+        "id": "scroll_progress",
+        "name": "scroll_progress",
+        "label": "Scroll Progress Threshold",
+        "required": true,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.01,
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "help_text": "When this text appears (0 = start, 1 = end)"
+      },
+      {
+        "id": "is_final_block",
+        "name": "is_final_block",
+        "label": "Is Final CTA Block?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": false,
+        "help_text": "Check if this block should show CTA button instead of text"
+      }
+    ],
+    "default": [
+      {
+        "text_content": "<h2><span class=\"highlight\">Manufacturing</span></h2>",
+        "scroll_progress": 0,
+        "is_final_block": false
+      },
+      {
+        "text_content": "<h2><span class=\"highlight\">Routing</span></h2>",
+        "scroll_progress": 0.2,
+        "is_final_block": false
+      },
+      {
+        "text_content": "<h2><span class=\"highlight\">Picking</span></h2>",
+        "scroll_progress": 0.4,
+        "is_final_block": false
+      },
+      {
+        "text_content": "<h2><span class=\"highlight\">Shipping</span></h2>",
+        "scroll_progress": 0.6,
+        "is_final_block": false
+      },
+      {
+        "text_content": "<h2><span class=\"highlight\">Invoicing</span></h2>",
+        "scroll_progress": 0.8,
+        "is_final_block": false
+      }
+    ]
+  },
+  {
+    "id": "cta_settings",
+    "name": "cta_settings",
+    "label": "CTA Button Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "show_cta",
+        "name": "show_cta",
+        "label": "Show CTA Button",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "cta_text",
+        "name": "cta_text",
+        "label": "CTA Button Text",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Get Started"
+      },
+      {
+        "id": "cta_url",
+        "name": "cta_url",
+        "label": "CTA Button URL",
+        "required": false,
+        "locked": false,
+        "type": "url"
+      },
+      {
+        "id": "cta_progress",
+        "name": "cta_progress",
+        "label": "CTA Scroll Progress",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.01,
+        "min": 0,
+        "max": 1,
+        "default": 0.93
+      },
+      {
+        "id": "show_summary",
+        "name": "show_summary",
+        "label": "Show Final Summary List",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "default": true,
+        "help_text": "Show all text items as a list at the end"
+      },
+      {
+        "id": "summary_progress",
+        "name": "summary_progress",
+        "label": "Summary Scroll Progress",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.01,
+        "min": 0,
+        "max": 1,
+        "default": 0.85,
+        "help_text": "When to show the summary list"
+      },
+      {
+        "id": "summary_title",
+        "name": "summary_title",
+        "label": "Summary Title (Optional)",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "",
+        "help_text": "Optional title above the summary list"
+      }
+    ],
+    "default": {
+      "show_cta": true,
+      "cta_text": "Get Started",
+      "cta_progress": 0.93,
+      "show_summary": true,
+      "summary_progress": 0.85,
+      "summary_title": ""
+    }
+  },
+  {
+    "id": "animation_settings",
+    "name": "animation_settings",
+    "label": "Animation Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "smoothness",
+        "name": "smoothness",
+        "label": "Animation Smoothness",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.01,
+        "min": 0.01,
+        "max": 0.5,
+        "default": 0.1,
+        "help_text": "Lower = smoother but slower (0.1 recommended)"
+      },
+      {
+        "id": "min_scale",
+        "name": "min_scale",
+        "label": "Video Start Scale",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.05,
+        "min": 0.5,
+        "max": 1,
+        "default": 0.9,
+        "help_text": "Initial video scale at scroll start"
+      },
+      {
+        "id": "max_scale",
+        "name": "max_scale",
+        "label": "Video End Scale",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "slider",
+        "step": 0.05,
+        "min": 1,
+        "max": 2,
+        "default": 1.2,
+        "help_text": "Final video scale at scroll end"
+      }
+    ],
+    "default": {
+      "smoothness": 0.1,
+      "min_scale": 0.9,
+      "max_scale": 1.2
+    }
+  },
+  {
+    "id": "highlight_color",
+    "name": "highlight_color",
+    "label": "Highlight Text Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "default": {
+      "color": "#FF6B6B",
+      "opacity": 100
+    },
+    "help_text": "Color for highlighted text spans"
+  },
+  {
+    "id": "video_background_color",
+    "name": "video_background_color",
+    "label": "Video Background Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "default": {
+      "color": "#000000",
+      "opacity": 100
+    },
+    "help_text": "Background color behind the video"
+  }
+]

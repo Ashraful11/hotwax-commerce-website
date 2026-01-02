@@ -1,0 +1,253 @@
+[
+  {
+    "id": "top_content",
+    "name": "top_content",
+    "label": "Top Content / Heading",
+    "required": false,
+    "locked": false,
+    "type": "richtext",
+    "default": "<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Explore more insights on similar topics</p>"
+  },
+  {
+    "id": "post_count",
+    "name": "post_count",
+    "label": "Number of Posts to Display",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "display": "text",
+    "step": 1,
+    "min": 1,
+    "max": 12,
+    "default": 3
+  },
+  {
+    "id": "fallback_to_recent",
+    "name": "fallback_to_recent",
+    "label": "Fallback to Recent Posts",
+    "required": false,
+    "locked": false,
+    "type": "boolean",
+    "display": "checkbox",
+    "help_text": "If no posts with matching tags are found, show recent posts instead",
+    "default": true
+  },
+  {
+    "id": "posts_display_settings",
+    "name": "posts_display_settings",
+    "label": "Display Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "show_featured_image",
+        "name": "show_featured_image",
+        "label": "Show Featured Image",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "show_title",
+        "name": "show_title",
+        "label": "Show Title",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "show_description",
+        "name": "show_description",
+        "label": "Show Description",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "description_length",
+        "name": "description_length",
+        "label": "Description Length (characters)",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "text",
+        "step": 10,
+        "min": 50,
+        "max": 500,
+        "default": 150,
+        "visibility": {
+          "controlling_field": "show_description",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "id": "show_author",
+        "name": "show_author",
+        "label": "Show Author",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "show_date",
+        "name": "show_date",
+        "label": "Show Publish Date",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "show_topics",
+        "name": "show_topics",
+        "label": "Show Topic Tags",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": false
+      },
+      {
+        "id": "show_read_more",
+        "name": "show_read_more",
+        "label": "Show Read More Button",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "checkbox",
+        "default": true
+      },
+      {
+        "id": "read_more_text",
+        "name": "read_more_text",
+        "label": "Read More Button Text",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": "Read More",
+        "visibility": {
+          "controlling_field": "show_read_more",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        }
+      }
+    ],
+    "default": {
+      "show_featured_image": true,
+      "show_title": true,
+      "show_description": true,
+      "description_length": 150,
+      "show_author": true,
+      "show_date": true,
+      "show_topics": false,
+      "show_read_more": true,
+      "read_more_text": "Read More"
+    }
+  },
+  {
+    "id": "layout_settings",
+    "name": "layout_settings",
+    "label": "Layout Settings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "column_layout",
+        "name": "column_layout",
+        "label": "Column Layout",
+        "required": false,
+        "locked": false,
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          ["col-md-12", "1 Column (Full Width)"],
+          ["col-md-6", "2 Columns"],
+          ["col-md-4", "3 Columns"],
+          ["col-md-3", "4 Columns"]
+        ],
+        "default": "col-md-4"
+      },
+      {
+        "id": "container_width",
+        "name": "container_width",
+        "label": "Container Width",
+        "required": false,
+        "locked": false,
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          ["tw", "Theme Width (Default)"],
+          ["cw", "Custom Width"],
+          ["fw", "Full Width"]
+        ],
+        "default": "tw"
+      },
+      {
+        "id": "container_max_width",
+        "name": "container_max_width",
+        "label": "Custom Max Width (px)",
+        "required": false,
+        "locked": false,
+        "type": "number",
+        "display": "text",
+        "step": 50,
+        "min": 500,
+        "max": 2000,
+        "default": 1200,
+        "visibility": {
+          "controlling_field": "container_width",
+          "controlling_value_regex": "cw",
+          "operator": "EQUAL"
+        }
+      }
+    ],
+    "default": {
+      "column_layout": "col-md-4",
+      "container_width": "tw"
+    }
+  },
+  {
+    "id": "advanced_customization",
+    "name": "advanced_customization",
+    "label": "Advanced Customization",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "css_class_selector",
+        "name": "css_class_selector",
+        "label": "Custom CSS Class",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "css_id_selector",
+        "name": "css_id_selector",
+        "label": "Custom CSS ID",
+        "required": false,
+        "locked": false,
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "default": {
+      "css_class_selector": "",
+      "css_id_selector": ""
+    }
+  }
+]
