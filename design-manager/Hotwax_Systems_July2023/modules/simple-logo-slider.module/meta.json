@@ -1,0 +1,8 @@
+{
+  "id": "simple_logo_slider",
+  "label": "Simple Logo Slider",
+  "icon": "image",
+  "content_types": ["SITE_PAGE", "BLOG_POST"],
+  "host_template_types": ["PAGE", "BLOG_LISTING", "BLOG_POST"],
+  "is_available_for_new_content": true
+}

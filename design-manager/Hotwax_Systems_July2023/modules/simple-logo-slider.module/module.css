@@ -1,0 +1,108 @@
+/* Simple Logo Slider - Lightweight CSS */
+.simple-logo-slider {
+  padding: 60px 0;
+  background: #f8f9fa;
+  overflow: hidden;
+}
+
+.logo-slider-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-slider-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.logo-slider-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-slider-track {
+  display: flex;
+  gap: 20px;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+.logo-slide {
+  flex: 0 0 auto;
+  width: 200px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo-slide:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.logo-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.logo-slide:hover .logo-img {
+  filter: grayscale(0%);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .simple-logo-slider {
+    padding: 40px 0;
+  }
+  
+  .logo-slider-title {
+    font-size: 20px;
+  }
+  
+  .logo-slide {
+    width: 150px;
+    height: 80px;
+    padding: 15px;
+  }
+  
+  .logo-slider-track {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-slide {
+    width: 120px;
+    height: 60px;
+    padding: 10px;
+  }
+  
+  .logo-slider-track {
+    gap: 10px;
+  }
+}

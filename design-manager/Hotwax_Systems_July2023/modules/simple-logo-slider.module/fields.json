@@ -1,0 +1,101 @@
+[
+  {
+    "id": "section_title",
+    "name": "section_title",
+    "label": "Section Title",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "LEADING ENTERPRISES THAT TRUST HOTWAX SYSTEMS"
+  },
+  {
+    "id": "enable_auto_scroll",
+    "name": "enable_auto_scroll",
+    "label": "Enable Auto Scroll",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true
+  },
+  {
+    "id": "scroll_speed",
+    "name": "scroll_speed",
+    "label": "Scroll Speed",
+    "help_text": "Speed of auto-scroll (1-5, where 1 is slowest)",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "display_width": null,
+    "min": 1,
+    "max": 5,
+    "step": 0.5,
+    "default": 1
+  },
+  {
+    "id": "logo_items",
+    "name": "logo_items",
+    "label": "Logo Items",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "sorting_label_field": "logo_image",
+      "default": null
+    },
+    "children": [
+      {
+        "id": "logo_image",
+        "name": "logo_image",
+        "label": "Logo Image",
+        "required": true,
+        "locked": false,
+        "responsive": true,
+        "resizable": false,
+        "show_loading": false,
+        "type": "image",
+        "display_width": null,
+        "default": {
+          "size_type": "auto_custom_max",
+          "src": "",
+          "alt": "Company Logo",
+          "loading": "lazy",
+          "width": 200,
+          "height": 100,
+          "max_width": 200,
+          "max_height": 100
+        }
+      },
+      {
+        "id": "logo_link",
+        "name": "logo_link",
+        "label": "Logo Link (Optional)",
+        "required": false,
+        "locked": false,
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS"],
+        "show_advanced_rel_options": true,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": true,
+          "no_follow": false
+        }
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
+  }
+]

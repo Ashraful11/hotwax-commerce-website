@@ -1,0 +1,108 @@
+<!-- Simple Logo Slider - Lightweight Performance -->
+<div class="simple-logo-slider">
+  {% if module.section_title %}
+  <div class="logo-slider-header">
+    <h2 class="logo-slider-title">{{ module.section_title }}</h2>
+  </div>
+  {% endif %}
+  
+  <div class="logo-slider-container">
+    <div class="logo-slider-track">
+      {% for logo in module.logo_items %}
+      <div class="logo-slide">
+        {% if logo.logo_link.url.href %}
+          {% set href = logo.logo_link.url.href %}
+          {% if logo.logo_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set href = "mailto:" + href %}
+          {% endif %}
+          <a href="{{ href }}" 
+             {% if logo.logo_link.open_in_new_tab %}target="_blank"{% endif %}
+             {% if logo.logo_link.no_follow %}rel="nofollow"{% endif %}
+             class="logo-link">
+            <img src="{{ resize_image_url(logo.logo_image.src, 200, 100, high_quality=false) }}" 
+                 alt="{{ logo.logo_image.alt }}" 
+                 loading="lazy"
+                 class="logo-img">
+          </a>
+        {% else %}
+          <img src="{{ resize_image_url(logo.logo_image.src, 200, 100, high_quality=false) }}" 
+               alt="{{ logo.logo_image.alt }}" 
+               loading="lazy"
+               class="logo-img">
+        {% endif %}
+      </div>
+      {% endfor %}
+      
+      <!-- Duplicate for seamless loop -->
+      {% for logo in module.logo_items %}
+      <div class="logo-slide">
+        {% if logo.logo_link.url.href %}
+          {% set href = logo.logo_link.url.href %}
+          {% if logo.logo_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set href = "mailto:" + href %}
+          {% endif %}
+          <a href="{{ href }}" 
+             {% if logo.logo_link.open_in_new_tab %}target="_blank"{% endif %}
+             {% if logo.logo_link.no_follow %}rel="nofollow"{% endif %}
+             class="logo-link">
+            <img src="{{ resize_image_url(logo.logo_image.src, 200, 100, high_quality=false) }}" 
+                 alt="{{ logo.logo_image.alt }}" 
+                 loading="lazy"
+                 class="logo-img">
+          </a>
+        {% else %}
+          <img src="{{ resize_image_url(logo.logo_image.src, 200, 100, high_quality=false) }}" 
+               alt="{{ logo.logo_image.alt }}" 
+               loading="lazy"
+               class="logo-img">
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+// Simple logo slider - 1KB vs heavy carousel libraries
+(function() {
+  const sliders = document.querySelectorAll('.simple-logo-slider');
+  
+  sliders.forEach(slider => {
+    const track = slider.querySelector('.logo-slider-track');
+    const slides = slider.querySelectorAll('.logo-slide');
+    const slideCount = slides.length / 2; // Half because we duplicated
+    
+    if (slideCount <= 1) return;
+    
+    let currentPosition = 0;
+    const slideWidth = slides[0].offsetWidth + 20; // Include gap
+    const speed = {{ module.scroll_speed|default(1) }};
+    
+    function animate() {
+      currentPosition -= speed;
+      
+      // Reset when we've scrolled through all original slides
+      if (Math.abs(currentPosition) >= slideWidth * slideCount) {
+        currentPosition = 0;
+      }
+      
+      track.style.transform = `translateX(${currentPosition}px)`;
+      requestAnimationFrame(animate);
+    }
+    
+    // Start animation if auto-scroll enabled
+    {% if module.enable_auto_scroll %}
+    animate();
+    {% endif %}
+    
+    // Pause on hover
+    slider.addEventListener('mouseenter', () => {
+      track.style.animationPlayState = 'paused';
+    });
+    
+    slider.addEventListener('mouseleave', () => {
+      track.style.animationPlayState = 'running';
+    });
+  });
+})();
+</script>

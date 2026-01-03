@@ -83,6 +83,30 @@
     "display_width" : null,
     "default" : "Your Partner In Better OFBiz Innovation"
   }, {
+    "id" : "heading_color",
+    "name" : "heading_color",
+    "label" : "Heading Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#ffffff",
+      "opacity" : 100
+    }
+  }, {
+    "id" : "subheading_color",
+    "name" : "subheading_color",
+    "label" : "Subheading Color",
+    "required" : false,
+    "locked" : false,
+    "type" : "color",
+    "display_width" : null,
+    "default" : {
+      "color" : "#ffffff",
+      "opacity" : 100
+    }
+  }, {
     "id" : "9d2872c2-da20-3c78-da80-2957cf618318",
     "name" : "image",
     "label" : "Pattern Image",

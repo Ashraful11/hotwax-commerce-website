@@ -4,13 +4,13 @@
   <div class="hero-slide {% if loop.first %}active{% endif %}" data-slide="{{ loop.index0 }}">
     <!-- Hero Background -->
     {% if loop.first %}
-    <img src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=true) }}" 
+    <img src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=false) }}" 
          alt="{{ item.slider_image.alt }}" 
          class="hero-bg"
          loading="eager" 
          fetchpriority="high">
     {% else %}
-    <img data-src="{{ resize_image_url(item.slider_image.src, 1920, 1080) }}" 
+    <img data-src="{{ resize_image_url(item.slider_image.src, 1920, 1080, high_quality=false) }}" 
          alt="{{ item.slider_image.alt }}" 
          class="hero-bg lazy"
          loading="lazy">
@@ -22,12 +22,12 @@
     <!-- Content -->
     <div class="hero-content">
       <div class="hero-pattern">
-        <img src="{{ resize_image_url(item.image.src, 800, 760) }}" 
+        <img src="{{ resize_image_url(item.image.src, 400, 380, high_quality=false) }}" 
              alt="{{ item.image.alt }}" 
              loading="lazy">
       </div>
-      <h1 class="hero-heading">{{ item.heading }}</h1>
-      <p class="hero-subheading">{{ item.subheading }}</p>
+      <h1 class="hero-heading" style="color: rgba({{ item.heading_color.color|convert_rgb }}, {{ item.heading_color.opacity/100 }});">{{ item.heading }}</h1>
+      <p class="hero-subheading" style="color: rgba({{ item.subheading_color.color|convert_rgb }}, {{ item.subheading_color.opacity/100 }});">{{ item.subheading }}</p>
       {% set href = item.button_link.url.href %}
       {% if item.button_link.url.type is equalto "EMAIL_ADDRESS" %}
         {% set href = "mailto:" + href %}
@@ -42,7 +42,7 @@
   </div>
   {% endfor %}
   
-  <!-- Navigation -->
+  <!-- Navigation - Single set outside loop -->
   {% if module.slider_items|length > 1 %}
   <div class="hero-nav">
     <button class="hero-prev" aria-label="Previous slide">‹</button>
@@ -51,13 +51,15 @@
   {% endif %}
 </div>
 
-<!-- Logo Section -->
+<!-- Logo Section with proper gradient -->
 {% if module.logo_image.src %}
-<div class="hero-logo-section">
-  <div class="page-center">
-    <img src="{{ resize_image_url(module.logo_image.src, 2000, 111) }}" 
-         alt="{{ module.logo_image.alt }}" 
-         loading="lazy">
+<div class="bt_image">
+  <div class="bt_logo_image">
+    <div class="page-center">
+      <img src="{{ resize_image_url(module.logo_image.src, 1200, 67, high_quality=false) }}" 
+           alt="{{ module.logo_image.alt }}" 
+           loading="lazy">
+    </div>
   </div>
 </div>
 {% endif %}
