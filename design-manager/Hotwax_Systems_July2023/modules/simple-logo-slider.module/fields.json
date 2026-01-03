@@ -11,6 +11,57 @@
     "default": "LEADING ENTERPRISES THAT TRUST HOTWAX SYSTEMS"
   },
   {
+    "id": "title_font_size",
+    "name": "title_font_size",
+    "label": "Title Font Size (px)",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "display_width": null,
+    "min": 10,
+    "max": 40,
+    "step": 1,
+    "default": 14
+  },
+  {
+    "id": "title_color",
+    "name": "title_color",
+    "label": "Title Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#333333",
+      "opacity": 100
+    }
+  },
+  {
+    "id": "logo_max_height",
+    "name": "logo_max_height",
+    "label": "Logo Max Height (px)",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "display_width": null,
+    "min": 30,
+    "max": 120,
+    "step": 5,
+    "default": 60
+  },
+  {
+    "id": "enable_grayscale",
+    "name": "enable_grayscale",
+    "label": "Enable Grayscale Effect",
+    "help_text": "Makes logos grayscale by default, color on hover",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": false
+  },
+  {
     "id": "enable_auto_scroll",
     "name": "enable_auto_scroll",
     "label": "Enable Auto Scroll",
@@ -25,15 +76,42 @@
     "id": "scroll_speed",
     "name": "scroll_speed",
     "label": "Scroll Speed",
-    "help_text": "Speed of auto-scroll (1-5, where 1 is slowest)",
+    "help_text": "Speed of auto-scroll (0.5-5, where 0.5 is slowest)",
     "required": false,
     "locked": false,
     "type": "number",
     "display_width": null,
-    "min": 1,
+    "min": 0.5,
     "max": 5,
     "step": 0.5,
     "default": 1
+  },
+  {
+    "id": "logo_gap",
+    "name": "logo_gap",
+    "label": "Gap Between Logos (px)",
+    "help_text": "Space between each logo",
+    "required": false,
+    "locked": false,
+    "type": "number",
+    "display_width": null,
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "default": 40
+  },
+  {
+    "id": "background_color",
+    "name": "background_color",
+    "label": "Background Color",
+    "required": false,
+    "locked": false,
+    "type": "color",
+    "display_width": null,
+    "default": {
+      "color": "#ffffff",
+      "opacity": 0
+    }
   },
   {
     "id": "logo_items",
