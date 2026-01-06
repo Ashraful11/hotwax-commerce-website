@@ -16,14 +16,14 @@ screenshotPath: ../images/template-previews/blog-post1.png
 	<div class="body-container body-container--blog-post">
 
 		{% module "post_page_settings" path="../modules/1-core/post-page-settings", export_to_template_context=True, label="Post Page Settings" %}
-		{% set commentText = widget_data.post_page_settings.comment_text %}
+		{# {% set commentText = widget_data.post_page_settings.comment_text %} #}
 		{% set shareTitle = widget_data.post_page_settings.share_section.share_title_text %}
 		{% set topicTitle = widget_data.post_page_settings.topic_title_text %}
 
 		{% set byline_featureImg = widget_data.post_page_settings.byline_section.feature_image %}
 		{% set byline_author = widget_data.post_page_settings.byline_section.author %}
 		{% set byline_date = widget_data.post_page_settings.byline_section.date %}
-		{% set byline_comment = widget_data.post_page_settings.byline_section.comment %}
+		{# {% set byline_comment = widget_data.post_page_settings.byline_section.comment %} #}
 
 		{% set postTags = widget_data.post_page_settings.tags %}
 		{% set authorSection = widget_data.post_page_settings.bottom_author_section %}
@@ -99,6 +99,7 @@ screenshotPath: ../images/template-previews/blog-post1.png
 								{{ content.publish_date_local_time.strftime('%e %b, %Y') }}
 							</div>
 							{% endif %}
+							{# COMMENT COUNT SECTION DISABLED
 							{% if byline_comment %}
 							<div class="comments">
 								<span class="comments-icon color-pri"> {% icon name="comments" style="SOLID" unicode="f086" icon_set="fontawesome-5.14.0" %} </span>
@@ -118,6 +119,7 @@ screenshotPath: ../images/template-previews/blog-post1.png
 								</span>
 							</div>
 							{% endif %}
+							#}
 						</div>
 						<div class="blog-post__body">
 							{{ content.post_body }}
@@ -152,8 +154,8 @@ screenshotPath: ../images/template-previews/blog-post1.png
 									</div>
 									{% endif %}
 								</div>
-							</div> 
-						</div>	
+							</div>
+						</div>
 						{% endif %}
 						<div class="post-page__social">
 							<div class="share_text">
@@ -162,23 +164,23 @@ screenshotPath: ../images/template-previews/blog-post1.png
 							<ul>
 								{% if facebook %}
 								<li class="grd">
-									<a href="http://www.facebook.com/share.php?u={{ content.absolute_url }}" target="_blank" class="facebook tertiary"> 
+									<a href="http://www.facebook.com/share.php?u={{ content.absolute_url }}" target="_blank" class="facebook tertiary">
 										{% icon name="Facebook F" style="REGULAR" unicode="f09a" icon_set="fontawesome-5.14.0" %} </a>
 								</li>
 								{% endif %}
 								{% if twitter %}
 								<li class="grd">
-									<a href="https://twitter.com/intent/tweet?text={{ content.name | striptags }}&url={{content.absolute_url}}" target="_blank" class="twitter tertiary"> 
+									<a href="https://twitter.com/intent/tweet?text={{ content.name | striptags }}&url={{content.absolute_url}}" target="_blank" class="twitter tertiary">
 										{% icon name="Twitter" style="REGULAR" unicode="f099" icon_set="fontawesome-5.14.0" %} </a>
 								</li>{% endif %}
 								{% if mail %}
 								<li class="grd">
-									<a href="mailto:?subject={{content.absolute_url}}" class="Email tertiary"> 
+									<a href="mailto:?subject={{content.absolute_url}}" class="Email tertiary">
 										{% icon name="Envelope" style="REGULAR" unicode="f0e0" icon_set="fontawesome-5.14.0" %} </a>
 								</li>{% endif %}
 								{% if tumblr %}
 								<li class="grd">
-									<a href="http://www.tumblr.com/share/link?url={{ content.absolute_url }}" target="_blank" class="tumblr tertiary"> 
+									<a href="http://www.tumblr.com/share/link?url={{ content.absolute_url }}" target="_blank" class="tumblr tertiary">
 										{% icon name="Tumblr" style="REGULAR" unicode="f173" icon_set="fontawesome-5.14.0" %} </a>
 								</li>{% endif %}
 								{% if whatsapp %}
@@ -193,20 +195,12 @@ screenshotPath: ../images/template-previews/blog-post1.png
 								</li>{% endif %}
 								{% if linkedin %}
 								<li class="grd">
-									<a href="http://www.linkedin.com/shareArticle?mini=true&url={{ content.absolute_url }}" target="_blank" class="linkedin tertiary"> 
+									<a href="http://www.linkedin.com/shareArticle?mini=true&url={{ content.absolute_url }}" target="_blank" class="linkedin tertiary">
 										{% icon name="LinkedIn In" style="REGULAR" unicode="f0e1" icon_set="fontawesome-5.14.0" %} </a>
 								</li>{% endif %}
 							</ul>
 						</div>
 
-						{% if group.allow_comments %}
-						<div class="blog-comments">
-							{% module 'blog_comments'
-            path='@hubspot/blog_comments',
-            label="Blog comments"
-          %}
-						</div>
-						{% endif %}
 					</article>
 
 				</div>
@@ -222,32 +216,33 @@ screenshotPath: ../images/template-previews/blog-post1.png
 		<div class="related-blog-feed-wrap">
 
 
-			{% module "related_posts_by_tags"
-			path="../modules/1-custom/related-posts-by-tags", 
-			label="Related Posts by Tags",
-
-			top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",
-
-			post_count=3,
-			fallback_to_recent=true,
-
-			posts_display_settings={
-				"show_featured_image": true,
-				"show_title": true,
-				"show_description": true,
-				"description_length": 150,
-				"show_author": true,
-				"show_date": true,
-				"show_topics": false,
-				"show_read_more": true,
-				"read_more_text": "Read More"
-			},
-
-			layout_settings={
-				"column_layout": "col-md-4",
-				"container_width": "tw"
-			}
-		%}
+			{% module "related-posts-by-tags" path="/design-manager/Hotwax_Systems_July2023/modules/related-posts-by-tags.module", label="Related Blog Feed"
+         top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",
+        animation_settings={
+          "apply_animation" : false
+        },
+        button_settings={
+          "button" : {
+            "button_style" : "",
+            "button_text" : "",
+            "icon_settings" : {
+              "icon_type" : ""
+            }
+          }
+        },
+        posts_settings={
+          "author_image_height" : 20,
+          "author_image_width" : 25,
+          "background_image_settings" : {
+            "settings" : {
+              "background_image_height" : 200
+            }
+          }
+        },
+        style={
+          "override_style" : false
+        }
+      %}
 
 		</div>
 
