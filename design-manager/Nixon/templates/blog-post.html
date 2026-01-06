@@ -15,7 +15,7 @@ screenshotPath: ../images/template-previews/blog-post1.png
 <main id="main-content" class="body-container-wrapper">
 	<div class="body-container body-container--blog-post">
 
-		{% module "post_page_settings" path="../modules/post-page-settings", export_to_template_context=True, label="Post Page Settings" %}
+		{% module "post_page_settings" path="../modules/1-core/post-page-settings", export_to_template_context=True, label="Post Page Settings" %}
 		{% set commentText = widget_data.post_page_settings.comment_text %}
 		{% set shareTitle = widget_data.post_page_settings.share_section.share_title_text %}
 		{% set topicTitle = widget_data.post_page_settings.topic_title_text %}
@@ -223,7 +223,7 @@ screenshotPath: ../images/template-previews/blog-post1.png
 
 
 			{% module "related_posts_by_tags"
-			path="../modules/related-posts-by-tags", 
+			path="../modules/4-content/related-posts-by-tags", 
 			label="Related Posts by Tags",
 
 			top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",

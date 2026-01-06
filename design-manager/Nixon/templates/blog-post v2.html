@@ -15,7 +15,7 @@ screenshotPath: ../images/template-previews/blog-post2.png
 <main id="main-content" class="body-container-wrapper">
 	<div class="body-container body-container--blog-post">
 
-		{% module "post_page_settings" path="../modules/post-page-settings", export_to_template_context=True, label="Post Page Settings" %}
+		{% module "post_page_settings" path="../modules/1-core/post-page-settings", export_to_template_context=True, label="Post Page Settings" %}
 		{% set commentText = widget_data.post_page_settings.comment_text %}
 		{% set shareTitle = widget_data.post_page_settings.share_section.share_title_text %}
 		{% set topicTitle = widget_data.post_page_settings.topic_title_text %}
@@ -282,7 +282,7 @@ screenshotPath: ../images/template-previews/blog-post2.png
 		<div class="related-blog-feed-wrap">
 
 
-			{% module "related_post" path="../modules/related-blog-feed", label="Related Blog Feed" 
+			{% module "related_post" path="../modules/4-content/related-blog-feed", label="Related Blog Feed" 
          top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti.</p>",
         animation_settings={
           "apply_animation" : false
@@ -312,7 +312,7 @@ screenshotPath: ../images/template-previews/blog-post2.png
 
 		</div>
 
-		{% module "bottom_pane" path="../modules/bottom-pane", label="Bottom Pane"
+		{% module "bottom_pane" path="../modules/4-content/bottom-pane", label="Bottom Pane"
 		top_content = {{ context.top_content || '<h2>Subscribe To Our Newsletter</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br> Etiam eu turpis molestie, dictum est a, mattis tellus. <br>Maecenas eget condimentum velit.</p>' }},
         subscription_form={
           "form_id" : context.form_id || '8f7d5d94-3d26-4664-9dd1-4563afde3d88',
