@@ -84,7 +84,26 @@ docs/
 ├── CODEBASE-ANALYSIS-REPORT.md (Technical deep-dive)
 ├── ARCHITECTURE-DIAGRAM.md     (Visual diagrams)
 ├── CLEANUP-ACTION-ITEMS.md     (Cleanup details)
-└── README-ANALYSIS.md          (Navigation guide)
+├── README-ANALYSIS.md          (Navigation guide)
+│
+├── deployment-records/         (Historical deployment logs)
+│   ├── DEPLOYMENT-LOG.md
+│   ├── DEPLOYMENT-RECORD-2024-12-19.md
+│   ├── DEPLOYMENT-RECORD-2026-01-02-PERFORMANCE.md
+│   ├── DEPLOYMENT-IMAGE-OPTIMIZATION.md
+│   ├── DEPLOYMENT-RECORD-IMAGE-OPTIMIZATION.md
+│   └── DEPLOYMENT-RECORD-MINIFICATION-FIX.md
+│
+├── module-guides/              (Module-specific guides)
+│   ├── CHRISTMAS-CONFETTI-GUIDE.md
+│   ├── CONFETTI-MODULE-SUMMARY.md
+│   └── CONFETTI-MODULES-SUMMARY.md
+│
+└── archive/                    (Previous planning documents)
+    ├── IMPLEMENTATION-CHECKLIST.md
+    ├── PHASE-1-DOCUMENTATION.md
+    ├── PHASE-2-MODULES.md
+    └── REORGANIZATION-PLAN.md
 ```
 
 ## Related Files
