@@ -214,5 +214,41 @@
       "color": "#f9fafb",
       "opacity": 100
     }
+  },
+  {
+    "name": "advanced_customization",
+    "label": "Advanced customization",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "css_class_selector",
+        "label": "CSS class selector",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "display_width": null,
+        "help_text": "Add custom CSS classes to this module (space-separated)"
+      },
+      {
+        "name": "css_id_selector",
+        "label": "CSS id selector",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "display_width": null,
+        "help_text": "Add a custom CSS ID to this module"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": {}
   }
 ]

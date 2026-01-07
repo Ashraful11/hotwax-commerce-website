@@ -1,29 +1,69 @@
-[ {
-  "id" : "c00b527c-57bc-0146-efa0-774d22808560",
-  "name" : "tags_group",
-  "label" : "Tags Group",
-  "required" : false,
-  "locked" : false,
-  "occurrence" : {
-    "min" : null,
-    "max" : null,
-    "sorting_label_field" : null,
-    "default" : null
+[
+  {
+    "id": "c00b527c-57bc-0146-efa0-774d22808560",
+    "name": "tags_group",
+    "label": "Tags Group",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": null,
+      "default": null
+    },
+    "children": [
+      {
+        "id": "24db56ef-efcf-fa6a-a36a-d09c5a33e7d5",
+        "name": "category_text",
+        "label": "Category Text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": []
   },
-  "children" : [ {
-    "id" : "24db56ef-efcf-fa6a-a36a-d09c5a33e7d5",
-    "name" : "category_text",
-    "label" : "Category Text",
-    "required" : false,
-    "locked" : false,
-    "allow_new_line" : false,
-    "type" : "text",
-    "display_width" : null
-  } ],
-  "tab" : "CONTENT",
-  "expanded" : false,
-  "group_occurrence_meta" : null,
-  "type" : "group",
-  "display_width" : null,
-  "default" : [ ]
-} ]
+  {
+    "name": "advanced_customization",
+    "label": "Advanced customization",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "css_class_selector",
+        "label": "CSS class selector",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "display_width": null,
+        "help_text": "Add custom CSS classes to this module (space-separated)"
+      },
+      {
+        "name": "css_id_selector",
+        "label": "CSS id selector",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "display_width": null,
+        "help_text": "Add a custom CSS ID to this module"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": {}
+  }
+]

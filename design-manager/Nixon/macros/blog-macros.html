@@ -1,0 +1,337 @@
+{# ==========================================
+   REUSABLE BLOG POST MACROS
+   ==========================================
+
+   Created: January 2026
+   Purpose: DRY improvements for blog modules
+   Usage: {% import "@hubspot/Nixon/macros/blog-macros.html" as blog_macros %}
+#}
+
+{# ==========================================
+   MACRO: Render Blog Post Card
+   ==========================================
+   Renders a complete blog post card with configurable display options
+
+   Parameters:
+   - post: HubSpot blog post object
+   - settings: Object with display settings
+     - show_featured_image (default: true)
+     - show_title (default: true)
+     - show_description (default: true)
+     - description_length (default: 150)
+     - show_author (default: true)
+     - show_date (default: true)
+     - show_tags (default: false)
+     - show_read_more (default: true)
+     - read_more_text (default: "Read More")
+   - css_class: Optional CSS class for the card wrapper
+#}
+{% macro render_post_card(post, settings={}, css_class="post-card") %}
+  {% set defaults = {
+    "show_featured_image": true,
+    "show_title": true,
+    "show_description": true,
+    "description_length": 150,
+    "show_author": true,
+    "show_date": true,
+    "show_tags": false,
+    "show_read_more": true,
+    "read_more_text": "Read More"
+  } %}
+  {% set config = defaults|merge(settings) %}
+
+  <div class="{{ css_class }}">
+    <div class="post-card-inner">
+
+      {# Featured Image #}
+      {% if config.show_featured_image and post.featured_image %}
+      <div class="post-image">
+        <a href="{{ post.absolute_url }}" aria-label="Read: {{ post.name|striptags }}">
+          <img src="{{ post.featured_image }}"
+               alt="{{ post.featured_image_alt_text|default(post.name|striptags) }}"
+               loading="lazy">
+        </a>
+      </div>
+      {% endif %}
+
+      <div class="post-content">
+
+        {# Post Title #}
+        {% if config.show_title %}
+        <h3 class="post-title">
+          <a href="{{ post.absolute_url }}">{{ post.name|striptags }}</a>
+        </h3>
+        {% endif %}
+
+        {# Post Description/Excerpt #}
+        {% if config.show_description %}
+        <p class="post-description">
+          {% if post.post_list_content %}
+            {{ post.post_list_content|striptags|truncate(config.description_length, true, '...') }}
+          {% elif post.post_summary %}
+            {{ post.post_summary|striptags|truncate(config.description_length, true, '...') }}
+          {% endif %}
+        </p>
+        {% endif %}
+
+        {# Meta Information (Author + Date) #}
+        {% if config.show_author or config.show_date %}
+        <div class="post-meta">
+          {# Author #}
+          {% if config.show_author and post.blog_post_author %}
+          <span class="post-author">
+            {% if post.blog_post_author.avatar %}
+            <img src="{{ post.blog_post_author.avatar }}"
+                 alt="{{ post.blog_post_author.display_name }}"
+                 class="author-avatar"
+                 loading="lazy">
+            {% endif %}
+            <span class="author-name">{{ post.blog_post_author.display_name }}</span>
+          </span>
+          {% endif %}
+
+          {# Publish Date #}
+          {% if config.show_date %}
+          <span class="post-date">
+            {{ post.publish_date_localized }}
+          </span>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {# Tags #}
+        {% if config.show_tags and post.tag_list %}
+        <div class="post-tags">
+          {% for tag in post.tag_list %}
+          <a href="{{ blog_tag_url(group.id, tag.slug) }}" class="tag-badge">
+            {{ tag.name }}
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {# Read More Button #}
+        {% if config.show_read_more %}
+        <div class="post-button">
+          <a href="{{ post.absolute_url }}" class="read-more-btn">
+            {{ config.read_more_text }}
+          </a>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Calculate Reading Time
+   ==========================================
+   Calculates estimated reading time for content
+
+   Parameters:
+   - content_body: HTML content to analyze
+   - words_per_minute (default: 200): Average reading speed
+
+   Returns: String like "5 min read"
+#}
+{% macro reading_time(content_body, words_per_minute=200) %}
+  {%- set word_count = content_body|striptags|wordcount -%}
+  {%- set minutes = (word_count / words_per_minute)|round(0, 'ceil') -%}
+  {%- if minutes == 0 -%}
+    Less than 1 min read
+  {%- elif minutes == 1 -%}
+    1 min read
+  {%- else -%}
+    {{ minutes }} min read
+  {%- endif -%}
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Render Post Meta
+   ==========================================
+   Renders author and date metadata consistently
+
+   Parameters:
+   - post: HubSpot blog post object
+   - show_author (default: true)
+   - show_date (default: true)
+   - show_avatar (default: true)
+   - css_class: Optional CSS class
+#}
+{% macro render_post_meta(post, show_author=true, show_date=true, show_avatar=true, css_class="post-meta") %}
+  <div class="{{ css_class }}">
+    {% if show_author and post.blog_post_author %}
+    <span class="post-author">
+      {% if show_avatar and post.blog_post_author.avatar %}
+      <img src="{{ post.blog_post_author.avatar }}"
+           alt="{{ post.blog_post_author.display_name }}"
+           class="author-avatar"
+           loading="lazy">
+      {% endif %}
+      <span class="author-name">{{ post.blog_post_author.display_name }}</span>
+    </span>
+    {% endif %}
+
+    {% if show_date %}
+    <span class="post-date">
+      <time datetime="{{ post.publish_date }}">
+        {{ post.publish_date_localized }}
+      </time>
+    </span>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Render Tag List
+   ==========================================
+   Renders post tags with proper linking
+
+   Parameters:
+   - post: HubSpot blog post object
+   - tag_type: "tags" or "topics" (default: "tags")
+   - css_class: Optional CSS class
+#}
+{% macro render_tag_list(post, tag_type="tags", css_class="post-tags") %}
+  {% if tag_type == "tags" and post.tag_list %}
+    <div class="{{ css_class }}">
+      {% for tag in post.tag_list %}
+      <a href="{{ blog_tag_url(group.id, tag.slug) }}" class="tag-badge">
+        {{ tag.name }}
+      </a>
+      {% endfor %}
+    </div>
+  {% elif tag_type == "topics" and post.topic_list %}
+    <div class="{{ css_class }}">
+      {% for topic in post.topic_list %}
+      <a href="{{ blog_topic_url(group.id, topic.slug) }}" class="tag-badge">
+        {{ topic.name }}
+      </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Filter Posts by Tag
+   ==========================================
+   Filters a list of posts to find those matching current post's tags
+
+   Parameters:
+   - all_posts: Array of blog posts to search through
+   - current_post: The current post object
+   - limit (default: 3): Maximum number of posts to return
+
+   Returns: Array of matching posts
+#}
+{% macro filter_posts_by_tags(all_posts, current_post, limit=3) %}
+  {%- set current_tags = current_post.tag_list -%}
+  {%- set matching_posts = [] -%}
+
+  {%- if current_tags|length > 0 -%}
+    {%- for post in all_posts -%}
+      {# Skip the current post itself #}
+      {%- if post.id != current_post.id -%}
+
+        {# Check if this post shares any tags #}
+        {%- set has_matching_tag = false -%}
+        {%- for post_tag in post.tag_list -%}
+          {%- for current_tag in current_tags -%}
+            {%- if post_tag.slug == current_tag.slug -%}
+              {%- set has_matching_tag = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+
+        {# Add to results if match found and under limit #}
+        {%- if has_matching_tag and matching_posts|length < limit -%}
+          {%- do matching_posts.append(post) -%}
+        {%- endif -%}
+
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {{- matching_posts -}}
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Render Container Wrapper
+   ==========================================
+   Generates consistent container wrapper markup
+
+   Parameters:
+   - container_width: "tw" (theme width), "cw" (custom width), "fw" (full width)
+   - max_width: Custom max-width in pixels (for "cw" type)
+   - css_class: Additional CSS classes
+#}
+{% macro container_start(container_width="tw", max_width=1200, css_class="") %}
+  {%- if container_width == "tw" -%}
+  <div class="page-center {{ css_class }}">
+  {%- elif container_width == "cw" -%}
+  <div class="page-center {{ css_class }}" style="max-width: {{ max_width }}px;">
+  {%- elif container_width == "fw" -%}
+  <div class="custom-fullwidth {{ css_class }}">
+  {%- else -%}
+  <div class="page-center {{ css_class }}">
+  {%- endif -%}
+{% endmacro %}
+
+{% macro container_end() %}
+  </div>
+{% endmacro %}
+
+
+{# ==========================================
+   MACRO: Render Social Share Buttons
+   ==========================================
+   Generates social sharing buttons for a blog post
+
+   Parameters:
+   - post: HubSpot blog post object
+   - platforms: Array of platforms ["facebook", "twitter", "linkedin", "email"]
+   - css_class: Optional CSS class
+#}
+{% macro social_share_buttons(post, platforms=["facebook", "twitter", "linkedin"], css_class="social-share") %}
+  <div class="{{ css_class }}">
+    {% for platform in platforms %}
+      {% if platform == "facebook" %}
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ post.absolute_url|urlencode }}"
+           target="_blank"
+           rel="noopener"
+           class="share-btn share-facebook"
+           aria-label="Share on Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+      {% elif platform == "twitter" %}
+        <a href="https://twitter.com/intent/tweet?url={{ post.absolute_url|urlencode }}&text={{ post.name|urlencode }}"
+           target="_blank"
+           rel="noopener"
+           class="share-btn share-twitter"
+           aria-label="Share on Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+      {% elif platform == "linkedin" %}
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ post.absolute_url|urlencode }}"
+           target="_blank"
+           rel="noopener"
+           class="share-btn share-linkedin"
+           aria-label="Share on LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      {% elif platform == "email" %}
+        <a href="mailto:?subject={{ post.name|urlencode }}&body={{ post.absolute_url|urlencode }}"
+           class="share-btn share-email"
+           aria-label="Share via Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endmacro %}
