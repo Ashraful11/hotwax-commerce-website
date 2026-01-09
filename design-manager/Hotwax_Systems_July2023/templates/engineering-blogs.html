@@ -216,31 +216,28 @@ screenshotPath: ../images/template-previews/blog-post1.png
 		<div class="related-blog-feed-wrap">
 
 
-			{% module "related-posts-by-tags" path="/design-manager/Hotwax_Systems_July2023/modules/related-posts-by-tags.module", label="Related Blog Feed"
-         top_content="<h2 style='text-align: center;'><strong>Related Blogs</strong></h2><p style='text-align: center;'>Related blogs to guide your tech strategy.</p>",
-        animation_settings={
-          "apply_animation" : false
+			{% module "related-engineering-blogs" path="../modules/1-custom/related-engineering-blogs.module", label="Related Engineering Blogs",
+         top_content="<h2 style='text-align: center;'><strong>Related Engineering Blogs</strong></h2><p style='text-align: center;'>Discover more technical insights on similar topics.</p>",
+        post_count=3,
+        post_limit=50,
+        posts_display_settings={
+          "show_featured_image": true,
+          "show_title": true,
+          "show_description": true,
+          "description_length": 150,
+          "show_author": true,
+          "show_date": true,
+          "show_tags": true,
+          "show_read_more": true,
+          "read_more_text": "Read More"
         },
-        button_settings={
-          "button" : {
-            "button_style" : "",
-            "button_text" : "",
-            "icon_settings" : {
-              "icon_type" : ""
-            }
-          }
+        layout_settings={
+          "column_layout": "col-md-4",
+          "container_width": "tw"
         },
-        posts_settings={
-          "author_image_height" : 20,
-          "author_image_width" : 25,
-          "background_image_settings" : {
-            "settings" : {
-              "background_image_height" : 200
-            }
-          }
-        },
-        style={
-          "override_style" : false
+        advanced_customization={
+          "css_class_selector": "",
+          "css_id_selector": ""
         }
       %}
 

@@ -1,4 +1,4 @@
-{# Related Posts by Tags - Using Native HubSpot Tag Function #}
+{# Related Posts by Tags - TRUE Tag-Based Filtering (Not Topics) #}
 
 {# Macro to format each post card #}
 {% macro render_post(post, count, total, module) %}
@@ -85,12 +85,12 @@
             </div>
             {% endif %}
 
-            {# Topic Tags #}
-            {% if module.posts_display_settings.show_topics and post.topic_list %}
+            {# Tags (actual tags, not topics) #}
+            {% if module.posts_display_settings.show_topics and post.tag_list %}
             <div class="related-post-topics">
-              {% for topic in post.topic_list %}
-              <a href="{{ blog_tag_url(group.id, topic.slug) }}" class="topic-tag">
-                {{ topic.name }}
+              {% for tag in post.tag_list %}
+              <a href="{{ blog_tag_url(group.id, tag.slug) }}" class="topic-tag">
+                {{ tag.name }}
               </a>
               {% endfor %}
             </div>
@@ -118,9 +118,70 @@
 
 {% endmacro %}
 
-{# Use native HubSpot related_blog_posts function with our macro #}
-{% related_blog_posts
-  limit=module.post_count,
-  post_formatter="render_post",
-  no_wrapper=True
-%}
+{# TRUE TAG-BASED FILTERING WITH RELEVANCE SORTING #}
+{# Get current post's tags #}
+{% set current_tags = content.tag_list %}
+
+{# Only proceed if current post has tags #}
+{% if current_tags|length > 0 %}
+
+  {# Fetch recent blog posts (search through more posts to find matches) #}
+  {% set all_posts = blog_recent_posts('default', 50) %}
+
+  {# Array to store matching posts with their match counts #}
+  {% set posts_with_scores = [] %}
+
+  {# Loop through posts and count matching tags #}
+  {% for post in all_posts %}
+    {# Skip the current post itself #}
+    {% if post.id != content.id %}
+
+      {# Count how many tags match #}
+      {% set match_count = 0 %}
+      {% for post_tag in post.tag_list %}
+        {% for current_tag in current_tags %}
+          {% if post_tag.slug == current_tag.slug %}
+            {% set match_count = match_count + 1 %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      {# If at least one tag matches, add to array with match count #}
+      {% if match_count > 0 %}
+        {% do posts_with_scores.append({'post': post, 'score': match_count}) %}
+      {% endif %}
+
+    {% endif %}
+  {% endfor %}
+
+  {# Sort posts by match count (highest first) using bubble sort #}
+  {% if posts_with_scores|length > 1 %}
+    {% for i in range(posts_with_scores|length - 1) %}
+      {% for j in range(posts_with_scores|length - 1 - i) %}
+        {% if posts_with_scores[j].score < posts_with_scores[j + 1].score %}
+          {# Swap elements #}
+          {% set temp = posts_with_scores[j] %}
+          {% do posts_with_scores.__setitem__(j, posts_with_scores[j + 1]) %}
+          {% do posts_with_scores.__setitem__(j + 1, temp) %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
+
+  {# Get top N posts (limit to post_count) #}
+  {% set matching_posts = [] %}
+  {% for item in posts_with_scores %}
+    {% if matching_posts|length < module.post_count %}
+      {% do matching_posts.append(item.post) %}
+    {% endif %}
+  {% endfor %}
+
+  {# Only render if we found matching posts #}
+  {% if matching_posts|length > 0 %}
+    {# Loop through matching posts and render them using the macro #}
+    {% for post in matching_posts %}
+      {{ render_post(post, loop.index, matching_posts|length, module) }}
+    {% endfor %}
+  {% endif %}
+
+{% endif %}
