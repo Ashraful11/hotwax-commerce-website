@@ -18,14 +18,6 @@ img {
   contain-intrinsic-size: 300px 200px;
 }
 
-img[loading="lazy"] {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-img[loading="lazy"].loaded {
-  opacity: 1;
-}
 
 /* 4. Font Display Optimization */
 @font-face {
