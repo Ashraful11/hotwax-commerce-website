@@ -1,7 +1,7 @@
 /* Critical Performance Optimizations for HotWax Systems */
 
 /* 1. Critical Path CSS - Above the fold content */
-.hero-section, .header-container-wrap, .fixed-header {
+.hero-section, .fixed-header {
   contain: layout style paint;
   will-change: auto;
 }
